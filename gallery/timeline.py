@@ -17,7 +17,7 @@ def draw_timeline(ax):
     records=sum(int(r[k]) for r in counts for k in ["before_24h","from_notice_minute_24h"])
     ax.set(xlim=(0,1),ylim=(0,1));ax.axis("off")
     ax.plot([0,1],[.99,.99],color=GRID,lw=.7)
-    label(ax,0,.905,"A1",11.3,INK,"bold")
+    label(ax,0,.905,"a1",11.3,INK,"bold")
     label(ax,.055,.906,"Measurement · information time",7.4,BLUE,"bold")
     label(ax,.956,.907,"FROZEN + PLANNED",5.95,BLUE,"bold",ha="right")
     draw_icon(ax,[.966,.849,.033,.13],"A1",BLUE,"#59BDD3")

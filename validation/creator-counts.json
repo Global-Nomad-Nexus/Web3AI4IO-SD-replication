@@ -1,0 +1,35 @@
+{
+  "registry_sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+  "platforms": {
+    "clanker": {
+      "tokens": 1535,
+      "missing_creator": 0,
+      "distinct_addresses": 275,
+      "addresses_with_one_creation": 168,
+      "single_creation_address_fraction": 0.610909090909091,
+      "top_1pct_addresses": 3,
+      "creations_by_top_1pct": 900,
+      "top_1pct_creation_fraction": 0.5863192182410424
+    },
+    "four.meme": {
+      "tokens": 35777,
+      "missing_creator": 0,
+      "distinct_addresses": 1359,
+      "addresses_with_one_creation": 315,
+      "single_creation_address_fraction": 0.23178807947019867,
+      "top_1pct_addresses": 14,
+      "creations_by_top_1pct": 5198,
+      "top_1pct_creation_fraction": 0.1452888727394695
+    },
+    "pump.fun": {
+      "tokens": 330061,
+      "missing_creator": 0,
+      "distinct_addresses": 98477,
+      "addresses_with_one_creation": 79851,
+      "single_creation_address_fraction": 0.8108593884866517,
+      "top_1pct_addresses": 985,
+      "creations_by_top_1pct": 156786,
+      "top_1pct_creation_fraction": 0.475021283944483
+    }
+  }
+}

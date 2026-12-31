@@ -1,4 +1,4 @@
-"""Render the editable Figure 3 page using draw.io's pinned Graph renderer and Inkscape."""
+"""Render the editable diagrams.net page using draw.io's pinned Graph renderer and Inkscape."""
 import argparse
 import base64
 import hashlib
@@ -42,7 +42,7 @@ def checked_assets(cache):
             raise ValueError(f"Unexpected cached draw.io asset: {name}")
 
 
-def flatten(svg):
+def flatten(svg, expected_count):
     """Inline plot vectors using the positions exported from the draw.io graph."""
     outer = ET.fromstring(svg)
     count = 0
@@ -68,8 +68,8 @@ def flatten(svg):
             parent.remove(image)
             parent.insert(pos, layer)
             count += 1
-    if count != 7:
-        raise ValueError(f"Expected seven vector groups, found {count}")
+    if count != expected_count:
+        raise ValueError(f"Expected {expected_count} vector groups, found {count}")
     return outer
 
 
@@ -79,6 +79,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path, help="Output SVG path (a sibling PDF is also written)")
     parser.add_argument("--assets", type=Path, default=Path("cache/drawio-26.2.2/js"))
     parser.add_argument("--chromium", help="Optional installed Chromium executable")
+    parser.add_argument("--expected-panels",type=int,default=7,help="Number of separately placed SVG images")
     args = parser.parse_args()
     checked_assets(args.assets)
     with sync_playwright() as pw:
@@ -88,7 +89,15 @@ def main():
         page.set_content('<html><body><div id="canvas"></div></body></html>')
         for name in SCRIPTS:
             page.add_script_tag(path=str(args.assets / name))
-        svg = flatten(page.evaluate(RENDER, args.diagram.read_text(encoding="utf8")))
+        tree = ET.parse(args.diagram)
+        node = tree.getroot().find("diagram")
+        if node.find("mxGraphModel") is None:
+            import zlib
+            from urllib.parse import unquote
+            raw = zlib.decompress(base64.b64decode(node.text), -15).decode("ascii")
+            node.text = None
+            node.append(ET.fromstring(unquote(raw)))
+        svg = flatten(page.evaluate(RENDER, ET.tostring(tree.getroot(),encoding="unicode")), args.expected_panels)
         browser.close()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(svg).write(args.out, encoding="utf-8", xml_declaration=True)

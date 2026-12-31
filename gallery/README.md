@@ -1,5 +1,7 @@
 # Six ways to study market formation
 
+Figures 3 and 4 and the six-part Figure 5 have individually downloadable panels, diagrams.net masters and independent plotting instructions. [Publication artwork](artwork/README.md)
+
 Open `explore.html` in a browser to change the launch date and inspect what information was public at a chosen instant. The reader, the [full vector gallery](fig_reuse_gallery.svg) and their inputs work offline. Both the pooled and daily indices count successful creations on Pump.fun, Clanker and Four.meme V2. The reader needs no Python, account or API key.
 
 | Panel | What researchers can read or design |
@@ -23,20 +25,20 @@ python gallery/build_reader.py
 
 The first command produces a vector PDF, editable SVG and PNG for each chart in `figures/panels/`, as well as a standalone calendar and a composition proof. The editable diagrams.net master arranges these seven components into one six-panel gallery (A contains A1 and A2). The archived teaching values for D and E are explicit in [illustrative_examples.json](illustrative_examples.json). The marks and dimensional source icons are authored with Matplotlib vector paths. Their geometry does not alter chart axes or ribbon widths. The second command rebuilds `gallery/explore.html` from local evidence and the HTML template.
 
-## Assemble Figure 3 in draw.io
+## Assemble Figure 5 in draw.io
 
-Open [figure3.drawio](figure3.drawio) in draw.io to move and align the panel groups. Each group embeds the full vector chart. Change the data or the marks in its Matplotlib source, then regenerate the panel and reassemble. The editable page and the article use the same lettering, units and geometry. Shallow layers distinguish semantic icons and policy feedback. Probability, time and ribbon width remain on flat quantitative scales.
+Open [fig_reuse_gallery.drawio](fig_reuse_gallery.drawio) in draw.io to move and align the panel groups. Each group embeds the full vector chart. Change the data or the marks in its Matplotlib source, then regenerate the panel and reassemble. The editable page and the article use the same lettering, units and geometry. Shallow layers distinguish semantic icons and policy feedback. Probability, time and ribbon width remain on flat quantitative scales.
 
 To reproduce the print file, install Inkscape and Playwright for Python. Use `python -m playwright install chromium` or pass `--chromium /path/to/chromium` for an existing local installation. The exporter verifies the pinned draw.io renderer, runs it locally, and flattens the nested vector groups for print. Only the public renderer assets are retrieved. The diagram is processed on the local computer.
 
 ```sh
-python gallery/assemble_drawio.py --panels figures/panels --out figures/figure3.drawio
-python gallery/export_drawio.py figures/figure3.drawio --out figures/fig_reuse_gallery.svg
+python gallery/assemble_drawio.py --panels figures/panels --out figures/fig_reuse_gallery.drawio
+python gallery/export_drawio.py figures/fig_reuse_gallery.drawio --out figures/fig_reuse_gallery.svg
 ```
 
 The article's four original October panels are pinned to the original data and PDF coordinates. The two earlier Solana displays retain their September pilot denominators. For a later event week, first reproduce the original figures from the fixed snapshot. Show the new observations in separate, dated panels with their own source revision, time coverage and denominators. A change in the measurement definition or follow-up schedule requires an explicit caption before comparing the two.
 
-The [preservation check](../reproduce/PRESERVE-FIGURES.md) compares the six original drawing streams, the seven original table blocks and the 42 printed source table row counts in the compiled paper.
+The [preservation check](../reproduce/PRESERVE-FIGURES.md) locates the authors’ original six figures and 22 tables, checks the 80 published comparison cells and reconciles the 42 inventory row counts in the compiled paper.
 
 ## Audit the compact inputs
 

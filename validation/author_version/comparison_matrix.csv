@@ -1,0 +1,11 @@
+resource,year,reference_key,cohort,chains,platforms,terms,repeated_metadata,social,context,open
+Howell et al.,2020,howell2020ico,◦,1b,N/A,✓,✗,◦,◦,✗
+Chartalist,2022,shamsi2022chartalist,✗,3,✗,✗,✗,✗,✗,✓
+Cernera et al.,2023,cernera2023token,✓,2,✗,✗,✗,✗,✗,✗
+EX-Graph,2024,wang2024exgraph,✗,1,✗,✗,✗,◦,✗,✓
+SolRPDS,2025,alhaidari2025solrpds,✗,1,✗,✗,✗,✗,✗,◦
+CoinVibe,2025,long2025coinclip,✗,1,1,◦,✗,✓,✗,◦
+MELT,2026,hu2026melt,✗,1,1,◦,✗,◦,◦,✓
+MemeChain,2026,mongardini2026memechain,✗,4,◦,✗,✗,◦,✗,◦
+Meme Coin Factories,2026,szwajcok2026factories,✓,1,1,◦,✗,✓,✗,◦
+This dataset,2026,,✓,3,3,✓,✓a,✓,✓,✓

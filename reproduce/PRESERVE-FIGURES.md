@@ -1,6 +1,8 @@
 # Reproduce the inherited figures and tables
 
-The manuscript retains a September Solana pilot and a separate October three-platform cohort. The [source manifest](../validation/figure-lineage.json) records the exact Git blob for each original PDF. The two historical sources are the [September pilot manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper/tree/ea4d3eb11dcc4984fe88d8ee87e2262d675486bb) and the [October-cohort manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper/tree/6ceeaa1f81430abc0053a6218b5be658e7bbc0fe).
+The author-supplied 31-page `output.pdf` is the visual reference for this edition. Its six numbered figures contain eight native PDF drawings. A ninth drawing is original Table 3, a worked example linking one launch to five data layers and prediction markets. The article preserves the original 22 tables in 25 parts, including the continuations of Tables 8, 11 and 19. The reference file's SHA-256 and the expected drawing fingerprints are in the [figure manifest](author_version/author-figure-forms.json) and [table manifest](../validation/author-tables.json).
+
+The earlier GitHub manuscripts document the September Solana pilot and October cohort at different stages. The [historical manifest](../validation/figure-lineage.json) records the exact Git blobs of six earlier artwork files. The two historical sources are the [September pilot manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper/tree/ea4d3eb11dcc4984fe88d8ee87e2262d675486bb) and the [October-cohort manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper/tree/6ceeaa1f81430abc0053a6218b5be658e7bbc0fe).
 
 | Source asset | What the original figure represents |
 |---|---|
@@ -19,7 +21,26 @@ The existing PDF audit environment includes PyMuPDF. From the replication root, 
 python reproduce/verify_preserved_material.py --paper /path/to/paper --pdf /path/to/main.pdf > preservation.json
 ```
 
-A successful exit requires six exact Git blobs and six corresponding original page-drawing streams invoked as forms in the compiled PDF. The output lists page numbers, so a reader can open each image to inspect its placement and legibility. It also checks the seven inherited LaTeX table environments byte for byte, locates their printed captions and reads back all 42 filename–row-count pairs from the two printed inventory tables. Font substitution, clipping or layout require visual review. Equality of the original drawing stream is a test for this pdfLaTeX build; an exporter that redraws the figure can require a separate geometry check. The existing [four-panel numerical audit](REBUILD.md) addresses measured values independently of embedding and checks 74 values against the original PDF positions.
+The [compiled edition receipt](../validation/author-layout.json) gives source and revised page numbers for all original figures, tables and continuations. To regenerate it with the full audit, append `--summary validation/author-layout.json` to the command above.
+
+For the current source, the JSON receipt includes these checks.
+
+| Check | Evidence in the compiled article |
+|---|---|
+| Five main figures and three main tables | Numbered captions are counted up to the bibliography. Appendix captions have a separate sequence. |
+| Author figures 1–6 | Original Figures 1–3 retain their numbers. All four empirical panels from original Figures 4 and 5 must appear together on the single page bearing the new Figure 4 caption. The full original Figure 6 roadmap must appear in the appendix. |
+| The comparison and worked example | The verifier locates the main Table 1 header, reads each cell by its row and column, and compares the 80 printed values with the [author comparison matrix](../validation/author_version/comparison_matrix.csv). The merged main Table 2 is identified separately. The exact original Table 3 drawing must appear on the same page as its archived caption. |
+| All 22 original tables | Each archived plate and its retained native drawings must be invoked by a printed page. The [table checker](author_tables.py) returns separate source and revised page numbers for all 25 parts. |
+| Earlier Git artwork and inventories | Six original assets are checked against their Git blobs. Five inherited LaTeX table environments remain byte-identical, even when moved between sections. Two approved replacements carry a separate status. All 42 printed filenames and row counts are verified. |
+
+The unchanged command also recognizes the earlier edition without the author-table archive and applies its original six-asset, seven-table-environment checks. Independently, the [numerical reconstruction](REBUILD.md) compares 74 empirical values with the four original panel geometries. PDF preservation and data reconstruction answer different questions. The frozen data check covers 15 core plus 27 ecosystem tables. The author edition also describes a 15-plus-31 product inventory with six one-second Parquet files. The presence of its original illustrations and printed examples verifies what that edition contained.
+
+For figure-only reproduction and editable panel assets, see the [gallery](../gallery/README.md). If you have the author reference PDF, the following optional commands extract the vector material used for the original figure panels and the table archive.
+
+```sh
+python reproduce/author_version/author_figure_forms.py extract /path/to/output.pdf --out work/author-forms
+python reproduce/author_tables.py extract /path/to/output.pdf --out work/author-tables.pdf --manifest work/author-tables.json
+```
 
 ## Compare a later observation window
 

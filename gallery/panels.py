@@ -5,14 +5,14 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, PathPatch, Recta
 from matplotlib.ticker import PercentFormatter
 from symbols import draw_icon
 
-INK = "#1C2438"
+INK = "#19324D"
 MUTED = "#4C596C"
 GRID = "#D6DCE5"
 BLUE = "#3C5488"
 SKY = "#59BDD3"
-TEAL = "#008979"
+TEAL = "#007F78"
 CORAL = "#DB5132"
-PLUM = "#8B55AC"
+PLUM = "#7950A8"
 PALE = "#E6F5F3"
 PINK = "#FCEBE8"
 GOLD = "#E6A62B"
@@ -36,7 +36,7 @@ def panel(ax, letter, method, title, status):
     observed = status == "RECORDED"
     color = BLUE if observed else PLUM
     ax.plot([0,1],[.99,.99], color=GRID, lw=.7)
-    label(ax,0,.915,letter,11.3,INK,"bold")
+    label(ax,0,.915,letter.lower(),11.3,INK,"bold")
     label(ax,.105,.916,method,7.4,color,"bold")
     label(ax,.918,.916,status,5.95,color,"bold",ha="right")
     draw_icon(ax,[.933,.853,.067,.126],letter,color,SKY if observed else "#F6BFCA")

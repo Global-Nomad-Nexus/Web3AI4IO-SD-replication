@@ -1,0 +1,56 @@
+{
+  "numeric": {
+    "source_daily_sha256": "249dfb8f83ff360ca721a48d00098683eb969571d198269dc7e9ddc03b841a8e",
+    "launches": {
+      "Pump.fun": 330061,
+      "Clanker": 1535,
+      "Four.meme V2": 35777
+    },
+    "curve_vertices": 38,
+    "max_vertex_error_pdf_points": 6.864818149665552e-05,
+    "at_500_million": {
+      "relative_price": 3.506632067225253,
+      "sol_raised": 26.17801047120419
+    },
+    "at_sellout": {
+      "tokens_sold_millions": 793.1,
+      "relative_price": 14.695814013094305,
+      "sol_raised": 85.00535905680601
+    }
+  },
+  "figures": {
+    "1": {
+      "authored_source_sha256": "e9305fcf0542e34337956cde663276e424a51a0fea7c74aab01658539ab874c9",
+      "layers": [
+        "header",
+        "a",
+        "b",
+        "c",
+        "legend"
+      ],
+      "visual_144dpi": {
+        "width_px": 936,
+        "height_px": 379,
+        "mean_channel_difference": 0.0,
+        "fraction_of_channels_differing_by_over_16": 0.0
+      }
+    },
+    "2": {
+      "authored_source_sha256": "f9c7949f8df0a2105cbb991bbbd9530243ce3e6e15a5f30dfbaaa455e5d0fb99",
+      "layers": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "legend"
+      ],
+      "visual_144dpi": {
+        "width_px": 936,
+        "height_px": 820,
+        "mean_channel_difference": 8.425404766868181e-05,
+        "fraction_of_channels_differing_by_over_16": 0.0
+      }
+    }
+  }
+}
