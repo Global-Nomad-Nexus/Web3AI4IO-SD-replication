@@ -6,6 +6,8 @@ Replication code for *A five-layer data resource for token launches across three
 
 The [prospective 210-address pilot](release/trade-followup.md) specifies how to adjudicate venue links, first trades and observation gaps before choosing a follow-up route.
 
+Read the [42-table rights register](release/rights_manifest.csv) and [dataset card](release/metadata/README.md) for the distinction between the paper inventory and the 19 tables eligible for this candidate distribution. The [release check](release/governance.md#file-level-review-and-reproducible-dry-run) can be repeated without Hugging Face credentials.
+
 ## Compare the three platforms offline
 
 Run from the repository root. Both commands use the Python standard library and require no API keys. The first reads 21 counts derived from chain-qualified launch records. It calculates each platform’s share and the Herfindahl–Hirschman index, the sum of the squared shares across the three observed platforms. This is a measure of issuance concentration within the cohort. A conclusion about market power would also require a relevant market definition.

@@ -1,0 +1,3746 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@type": "sc:Dataset",
+  "@id": "catalogue-edition",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "A five-layer data resource for token launches across three blockchain ecosystems",
+  "description": "Governance-reviewed distribution of 19 admitted study tables, with a catalogue of all 42 study tables and 511 column definitions. The publication date refers to the January 2027 GitHub catalogue edition. The package is an offline review candidate with no HF publication date.",
+  "url": "https://github.com/sunshineluyao/Web3AI4IO-SD-replication",
+  "license": "https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/release/rights_manifest.csv",
+  "dateCreated": "2027-01-01",
+  "datePublished": "2027-01-01",
+  "version": "1.0.0-rc.1",
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Shilin Ou"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Yutian Wang"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Luyao Zhang"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Xuewen Yu"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Lingfang Li"
+    },
+    {
+      "@type": "sc:Person",
+      "name": "Lin William Cong"
+    }
+  ],
+  "citeAs": "A five-layer data resource for token launches across three blockchain ecosystems. Study source 379fa57b. Use the component terms and source attributions in metadata/rights_manifest.csv.",
+  "keywords": [
+    "token issuance",
+    "market formation",
+    "research data governance"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly",
+      "name": "data/ecosystem/solana/layer2/rpc_transaction_counts_hourly.csv",
+      "description": "One hour of transaction estimates and sampling uncertainty",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer2/rpc_transaction_counts_hourly.csv",
+      "sha256": "d35d4995ef0a64742c31830347e8c26f2b402ff090810831e23ebe4040568033",
+      "creditText": "Web3AI4IO (NatureSD research team); Solana public JSON-RPC",
+      "conditionsOfAccess": "Credit Solana RPC and NatureSD. Retain the selection, seed, population, formulas and uncertainty. Daily count agreement is supported; hourly peaks are unvalidated. Full count/fee analysis remains local evidence.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored sampling plan, factual counts and calculations; recorded permission for the counts product"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection",
+      "name": "data/ecosystem/solana/layer2/rpc_hourly_sample_selection.csv",
+      "description": "One sampled finalized block slot in a given hour",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer2/rpc_hourly_sample_selection.csv",
+      "sha256": "0d482c2f57ed64afbe5192488f66bdec729047c4a6fc914812301892fd9232cb",
+      "creditText": "Web3AI4IO (NatureSD research team); Solana public JSON-RPC",
+      "conditionsOfAccess": "Credit Solana RPC and NatureSD. Retain the selection, seed, population, formulas and uncertainty. Daily count agreement is supported; hourly peaks are unvalidated. Full count/fee analysis remains local evidence.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored sampling plan, factual counts and calculations; recorded permission for the counts product"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks",
+      "name": "data/ecosystem/solana/layer2/rpc_transaction_count_sample_blocks.csv",
+      "description": "Transaction outcomes in one sampled finalized block",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer2/rpc_transaction_count_sample_blocks.csv",
+      "sha256": "0dd38f894a725693fd59ea632089119057c5e97a0ea459ce9756f4272772d38b",
+      "creditText": "Web3AI4IO (NatureSD research team); Solana public JSON-RPC",
+      "conditionsOfAccess": "Credit Solana RPC and NatureSD. Retain the selection, seed, population, formulas and uncertainty. Daily count agreement is supported; hourly peaks are unvalidated. Full count/fee analysis remains local evidence.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored sampling plan, factual counts and calculations; recorded permission for the counts product"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer3-news-facts",
+      "name": "data/ecosystem/solana/layer3/news_facts.csv",
+      "description": "One source-attributed, selected announcement or news fact",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer3/news_facts.csv",
+      "sha256": "0cc3fceb538b7932ed5c86329421046e2a659daef7ac46380a5047d609fc1093",
+      "creditText": "Web3AI4IO (NatureSD research team); Solana Daily News, Kamino and Blockworks 0xResearch",
+      "conditionsOfAccess": "Retain report dates, statistical periods, source URLs and verification scope. Publisher statistics are attributed, not independently recomputed. Include authored facts only; exclude source articles, images and social posts.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer4-mechanism-facts",
+      "name": "data/ecosystem/solana/layer4/mechanism-facts.csv",
+      "description": "One curated statement about a platform rule or configuration",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer4/mechanism-facts.csv",
+      "sha256": "4bc284ec5f6034cc1bbc95ff07e69a2f1dfadda8276cd502edc67ff1b44af31e",
+      "creditText": "Web3AI4IO (NatureSD research team); Pump.fun documentation authors",
+      "conditionsOfAccess": "Retain record IDs, fixed-version source citations, applicability and document dates. Include independently written facts; exclude third-party source-text and image copies. Document dates do not establish on-chain activation.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2",
+      "name": "data/ecosystem/solana/layer4/mechanism-facts-window-l2.csv",
+      "description": "One rule statement selected from the Pump.fun rule master for the market-data window",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer4/mechanism-facts-window-l2.csv",
+      "sha256": "29716cc9ece24f0b911a1368c02285bb37356d7f15df58c357b83f62b211ed63",
+      "creditText": "Web3AI4IO (NatureSD research team); Pump.fun documentation authors",
+      "conditionsOfAccess": "Retain record IDs, fixed-version source citations, applicability and document dates. Include independently written facts; exclude third-party source-text and image copies. Document dates do not establish on-chain activation.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3",
+      "name": "data/ecosystem/solana/layer4/mechanism-facts-window-l3.csv",
+      "description": "One rule statement selected from the Pump.fun rule master for the news window",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/solana/layer4/mechanism-facts-window-l3.csv",
+      "sha256": "5a8c8ca857f01c0c1511298208b376bea97fca7c6e0b634de6e1c9e3652f1221",
+      "creditText": "Web3AI4IO (NatureSD research team); Pump.fun documentation authors",
+      "conditionsOfAccess": "Retain record IDs, fixed-version source citations, applicability and document dates. Include independently written facts; exclude third-party source-text and image copies. Document dates do not establish on-chain activation.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily",
+      "name": "data/ecosystem/shared/layer5/coinmetrics_assets_daily.csv",
+      "description": "One provider observation for one reference asset and day",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/coinmetrics_assets_daily.csv",
+      "sha256": "4794bf762fc5f7aa741f3ce54c96f41254b72faf21ea95efd9ce6fb2c155b989",
+      "creditText": "Coin Metrics Community Data (https://docs.coinmetrics.io/packages/coin-metrics-community-data)",
+      "conditionsOfAccess": "Credit Coin Metrics; link the license and identify transformations. Keep current and estimated supply definitions separate. Do not sum asset volumes into global volume or impute the SOL current-supply field.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "CC BY-NC 4.0"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-coinspectrum-global",
+      "name": "data/ecosystem/shared/layer5/coinspectrum_global.csv",
+      "description": "One archived aggregate-market snapshot",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/coinspectrum_global.csv",
+      "sha256": "fd3c5f33d7d669a1284cef9f72350b2822f27f3e4d57a546ef0c2215fedb633c",
+      "creditText": "CoinSpectrum (https://coin-spectrum.com/); CC BY 4.0",
+      "conditionsOfAccess": "Credit CoinSpectrum, link the license, identify extraction, and retain both generation and archive-capture timestamps and the snapshot-only scope.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "CC BY 4.0"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-coinspectrum-assets",
+      "name": "data/ecosystem/shared/layer5/coinspectrum_assets.csv",
+      "description": "One reference asset in a dated archived snapshot",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/coinspectrum_assets.csv",
+      "sha256": "b3019c778fd42a16e7a89652e45a518ceef6fcdbd3550e183d45bb31b969f9df",
+      "creditText": "CoinSpectrum (https://coin-spectrum.com/); CC BY 4.0",
+      "conditionsOfAccess": "Credit CoinSpectrum, link the license and identify extraction. Preserve the category, source time and archive time; no volume or daily-history coverage is implied.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "CC BY 4.0"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-macro-observations",
+      "name": "data/ecosystem/shared/layer5/macro_observations.csv",
+      "description": "One series and economic reference date in the retained vintage",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/macro_observations.csv",
+      "sha256": "210cc49e4b4b0c066570fcc0d276a77e581228615a58ed5d988e0ddc9790d6bc",
+      "creditText": "Federal Reserve Bank of New York (EFFR); U.S. Bureau of Labor Statistics (CPI and unemployment); formatted by the NatureSD research team",
+      "conditionsOfAccess": "Keep both agency attributions, series, units, dates and modification disclosure. Accompany EFFR with both notices in rights_review.md; no extra restrictions. BLS statistical values are U.S. public domain.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "New York Fed Reference Rates conditions (206 EFFR observations); U.S. public-domain BLS statistics (18 observations)"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-treasury-10y",
+      "name": "data/ecosystem/shared/layer5/treasury_10y.csv",
+      "description": "One reference date of the ten-year Treasury par yield",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/treasury_10y.csv",
+      "sha256": "6c97181e71164e89404cf3c1a6bd3d7c809e0bde234b2767a4c64cf0b7cc992a",
+      "creditText": "U.S. Department of the Treasury",
+      "conditionsOfAccess": "Retain Treasury attribution, retrieval date and transformation details. The basis covers official par-yield values, not upstream third-party quotations.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "U.S. public-domain federal statistical observations"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-shared-layer5-bls-initial-release",
+      "name": "data/ecosystem/shared/layer5/bls_initial_release.csv",
+      "description": "One initially published BLS observation for one series and reference month",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/shared/layer5/bls_initial_release.csv",
+      "sha256": "473f881852bc1e61b34a99e9aaf377c7d91048ad461d6a4f35767cfe5c882be3",
+      "creditText": "U.S. Bureau of Labor Statistics",
+      "conditionsOfAccess": "Cite BLS, identify the series, snapshot/version and extraction date. Reference months are not publication dates; archived release documents may contain later corrections.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "U.S. public-domain federal statistical observations"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-base-layer2-chain-metrics",
+      "name": "data/ecosystem/base/layer2/chain_metrics.csv",
+      "description": "One Base chain metric per provider day",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/base/layer2/chain_metrics.csv",
+      "sha256": "b373d8b8e07d1eea8d1b3a00cf7b3aba84f8137216d07af406b186854a97b301",
+      "creditText": "Source: growthepie, https://www.growthepie.com. Selected and normalized by the NatureSD research team.",
+      "conditionsOfAccess": "Source: growthepie, https://www.growthepie.com. Identify Base/date filtering and retain provider definitions. Source license does not automatically cover metrics with a different upstream provider.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "CC BY 4.0 for this October 2026 snapshot"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-base-layer3-news-facts",
+      "name": "data/ecosystem/base/layer3/news_facts.csv",
+      "description": "One source-attributed, selected announcement or news fact",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/base/layer3/news_facts.csv",
+      "sha256": "e295583cf0cb203615c514b71f8761e00e6c3625f6f77cdc1c20a115cb4a4bd8",
+      "creditText": "Web3AI4IO (NatureSD research team); Base, Aave, Aero, Uniswap and the cited primary sources",
+      "conditionsOfAccess": "Retain primary/report URLs, publisher, date precision and verification notes. Preserve plans, testnet scope and reported-claim status. Third-party article text, images, community posts and interactions are not included.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-base-layer4-mechanism-facts",
+      "name": "data/ecosystem/base/layer4/mechanism-facts.csv",
+      "description": "One curated statement about a platform rule or configuration",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/base/layer4/mechanism-facts.csv",
+      "sha256": "f7b0023abda40edbf30f10c9b2136cabc97a37e46ca9c595113ac3fde9e59d38",
+      "creditText": "Web3AI4IO (NatureSD research team); Clanker contracts and SDK authors",
+      "conditionsOfAccess": "Retain record IDs, source commits, applicability, units and document dates. Distinguish code rules, SDK defaults and configurable options. Source-history index is provenance, not verified deployment history. Third-party source-code copies remain local evidence.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-bsc-layer3-news-facts",
+      "name": "data/ecosystem/bsc/layer3/news_facts.csv",
+      "description": "One source-attributed, selected announcement or news fact",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/bsc/layer3/news_facts.csv",
+      "sha256": "694a674ae343556490d41f0c608114200e256f634867fb66fc10e7e35937c9bc",
+      "creditText": "Web3AI4IO (NatureSD research team); BNB Chain, PancakeSwap, GitHub release authors and Blockworks",
+      "conditionsOfAccess": "Retain source/date precision, testnet and scheduled-event labels, the publisher attribution and the reported 30-day period. The 4.7x turnover statistic was not independently recomputed. Coverage is partial. Exclude source text, PDFs, images, posts and interactions.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms",
+      "name": "data/ecosystem/bsc/layer4/four_meme_mechanisms.csv",
+      "description": "One reviewed and included platform-rule statement",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/bsc/layer4/four_meme_mechanisms.csv",
+      "sha256": "e2658c49786088cc22688d13ea8b390d6f2bd865edcb7e6b1f99a90f6affa622",
+      "creditText": "Web3AI4IO (NatureSD research team); Four.meme documentation authors",
+      "conditionsOfAccess": "Retain IDs, version_scope, evidence_type, source sections and commits. No historical deployment applicability, effective interval or actual dividend execution is asserted. Source-code copies and fee images remain local evidence.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/ecosystem-bsc-layer4-four-meme-timeline",
+      "name": "data/ecosystem/bsc/layer4/four_meme_timeline.csv",
+      "description": "One dated documentary source for Four.meme",
+      "encodingFormat": "text/csv",
+      "contentUrl": "data/ecosystem/bsc/layer4/four_meme_timeline.csv",
+      "sha256": "13c8a4aa0c3ef271b86a7b6f1cf68c0c856752b218ef167c5f3d7258f6c24fe2",
+      "creditText": "Web3AI4IO (NatureSD research team); Four.meme documentation authors",
+      "conditionsOfAccess": "Retain date precision and planned-versus-observed distinctions. The FM02 conflict note is source provenance, not an included generic tax rule. Historical activation and execution evidence are excluded.",
+      "license": {
+        "@type": "sc:CreativeWork",
+        "name": "Project-authored factual compilation; source-specific citations; no additional licence for third-party expression"
+      }
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/table-catalogue",
+      "name": "metadata/table_catalogue.csv",
+      "description": "One governance and schema entry per study table.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "metadata/table_catalogue.csv",
+      "sha256": "78d977bbf592813fc4ceaeeeaca969e6c245c7611ab06c255ee3588a632e4177"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "files/field-catalogue",
+      "name": "metadata/fields.csv",
+      "description": "One field definition per column per study table.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "metadata/fields.csv",
+      "sha256": "03ce9636704a2dc12999d1a6566fa22568b7a367efdbc5db99e59ca3c06d2375"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly",
+      "name": "ecosystem-solana-layer2-rpc-transaction-counts-hourly",
+      "description": "One hour of transaction estimates and sampling uncertainty",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/hour-start-utc"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/hour-start-utc",
+          "name": "hour_start_utc",
+          "description": "Inclusive UTC start of the candle or sampling stratum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "hour_start_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/hour-end-utc",
+          "name": "hour_end_utc",
+          "description": "Exclusive UTC end of the candle or sampling stratum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "hour_end_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/population-blocks",
+          "name": "population_blocks",
+          "description": "Number of produced blocks in the provider-returned hourly sampling frame.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "population_blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/sampled-blocks",
+          "name": "sampled_blocks",
+          "description": "Number of sampled blocks in the hour, equal to 50.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "sampled_blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/sampling-fraction",
+          "name": "sampling_fraction",
+          "description": "Sampled blocks divided by hourly frame size, block inclusion probability under uniform sampling.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "sampling_fraction"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/transaction-count-estimate",
+          "name": "transaction_count_estimate",
+          "description": "Hourly transaction count estimated total, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "transaction_count_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/transaction-count-standard-error",
+          "name": "transaction_count_standard_error",
+          "description": "Hourly transaction count estimated standard error, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "transaction_count_standard_error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/transaction-count-ci95-low",
+          "name": "transaction_count_ci95_low",
+          "description": "Hourly transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "transaction_count_ci95_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/transaction-count-ci95-high",
+          "name": "transaction_count_ci95_high",
+          "description": "Hourly transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "transaction_count_ci95_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/successful-transaction-count-estimate",
+          "name": "successful_transaction_count_estimate",
+          "description": "Hourly successful transaction count estimated total, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "successful_transaction_count_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/successful-transaction-count-standard-error",
+          "name": "successful_transaction_count_standard_error",
+          "description": "Hourly successful transaction count estimated standard error, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "successful_transaction_count_standard_error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/successful-transaction-count-ci95-low",
+          "name": "successful_transaction_count_ci95_low",
+          "description": "Hourly successful transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "successful_transaction_count_ci95_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/successful-transaction-count-ci95-high",
+          "name": "successful_transaction_count_ci95_high",
+          "description": "Hourly successful transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "successful_transaction_count_ci95_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/failed-transaction-count-estimate",
+          "name": "failed_transaction_count_estimate",
+          "description": "Hourly failed transaction count estimated total, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "failed_transaction_count_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/failed-transaction-count-standard-error",
+          "name": "failed_transaction_count_standard_error",
+          "description": "Hourly failed transaction count estimated standard error, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "failed_transaction_count_standard_error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/failed-transaction-count-ci95-low",
+          "name": "failed_transaction_count_ci95_low",
+          "description": "Hourly failed transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "failed_transaction_count_ci95_low"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/failed-transaction-count-ci95-high",
+          "name": "failed_transaction_count_ci95_high",
+          "description": "Hourly failed transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "failed_transaction_count_ci95_high"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/tps-estimate",
+          "name": "tps_estimate",
+          "description": "Estimated hourly transaction total divided by 3,600 seconds.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "tps_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/failed-transaction-share-estimate",
+          "name": "failed_transaction_share_estimate",
+          "description": "Estimated failed count divided by estimated total count, a fraction.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "failed_transaction_share_estimate"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-counts-hourly/sample-transaction-count",
+          "name": "sample_transaction_count",
+          "description": "Sum of returned transaction counts across sampled blocks in the hour.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-counts-hourly"
+            },
+            "extract": {
+              "column": "sample_transaction_count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection",
+      "name": "ecosystem-solana-layer2-rpc-hourly-sample-selection",
+      "description": "One sampled finalized block slot in a given hour",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/hour-start-utc"
+        },
+        {
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/slot"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/hour-start-utc",
+          "name": "hour_start_utc",
+          "description": "Inclusive UTC start of the candle or sampling stratum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection"
+            },
+            "extract": {
+              "column": "hour_start_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/slot",
+          "name": "slot",
+          "description": "Solana ledger slot identifying the sampled finalized block.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection"
+            },
+            "extract": {
+              "column": "slot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/population-blocks",
+          "name": "population_blocks",
+          "description": "Number of produced blocks in the provider-returned hourly sampling frame.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection"
+            },
+            "extract": {
+              "column": "population_blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/sample-size",
+          "name": "sample_size",
+          "description": "Number of sampled blocks in the hour, equal to 50.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection"
+            },
+            "extract": {
+              "column": "sample_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-hourly-sample-selection/inclusion-probability",
+          "name": "inclusion_probability",
+          "description": "Sampled blocks divided by hourly frame size, block inclusion probability under uniform sampling.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-hourly-sample-selection"
+            },
+            "extract": {
+              "column": "inclusion_probability"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks",
+      "name": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks",
+      "description": "Transaction outcomes in one sampled finalized block",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/hour-start-utc"
+        },
+        {
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/slot"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/hour-start-utc",
+          "name": "hour_start_utc",
+          "description": "Inclusive UTC start of the candle or sampling stratum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "hour_start_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/slot",
+          "name": "slot",
+          "description": "Solana ledger slot identifying the sampled finalized block.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "slot"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/block-time-utc",
+          "name": "block_time_utc",
+          "description": "Ledger blockTime converted to UTC.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "block_time_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/population-blocks",
+          "name": "population_blocks",
+          "description": "Number of produced blocks in the provider-returned hourly sampling frame.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "population_blocks"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/sample-size",
+          "name": "sample_size",
+          "description": "Number of sampled blocks in the hour, equal to 50.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "sample_size"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/transaction-count",
+          "name": "transaction_count",
+          "description": "Number of returned transactions in the sampled block, including votes and failures.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "transaction_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/successful-transaction-count",
+          "name": "successful_transaction_count",
+          "description": "Number of sampled-block transactions with successful execution status.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "successful_transaction_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/failed-transaction-count",
+          "name": "failed_transaction_count",
+          "description": "Number of sampled-block transactions with an execution error.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "failed_transaction_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer2-rpc-transaction-count-sample-blocks/vote-program-reference-transaction-count",
+          "name": "vote_program_reference_transaction_count",
+          "description": "Number of transactions referencing the Vote program in account keys, a proxy for vote activity.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer2-rpc-transaction-count-sample-blocks"
+            },
+            "extract": {
+              "column": "vote_program_reference_transaction_count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer3-news-facts",
+      "name": "ecosystem-solana-layer3-news-facts",
+      "description": "One source-attributed, selected announcement or news fact",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer3-news-facts/fact-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/fact-id",
+          "name": "Fact ID",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Fact ID"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/chain",
+          "name": "Chain",
+          "description": "Blockchain ecosystem associated with this record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Chain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/organization-or-protocol",
+          "name": "Organization or protocol",
+          "description": "Organization, protocol or subject described by the publication.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Organization or protocol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/event-type",
+          "name": "Event type",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Event type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/fact-status",
+          "name": "Fact status",
+          "description": "Recorded status or type of the claim and its supporting evidence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Fact status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/independently-written-fact",
+          "name": "Independently written fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Independently written fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/report-date",
+          "name": "Report date",
+          "description": "Publication date of the report or announcement.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Report date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/source-organization",
+          "name": "Source organization",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Source organization"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/source-url",
+          "name": "Source URL",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Source URL"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/verification-status",
+          "name": "Verification status",
+          "description": "Recorded status or type of the claim and its supporting evidence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Verification status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/scope-of-fact",
+          "name": "Scope of fact",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Scope of fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/primary-verification-source",
+          "name": "Primary verification source",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Primary verification source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer3-news-facts/verification-date-utc",
+          "name": "Verification date (UTC)",
+          "description": "Time/date of collection or source review.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer3-news-facts"
+            },
+            "extract": {
+              "column": "Verification date (UTC)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer4-mechanism-facts",
+      "name": "ecosystem-solana-layer4-mechanism-facts",
+      "description": "One curated statement about a platform rule or configuration",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer4-mechanism-facts/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/category",
+          "name": "category",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/rule-name",
+          "name": "rule_name",
+          "description": "Name linking documentary versions of the same mechanism rule.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "rule_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/applicability",
+          "name": "applicability",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/document-date-utc",
+          "name": "document_date_utc",
+          "description": "Date/time associated with the cited document or Git commit, documentary chronology.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "document_date_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/source",
+          "name": "source",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts/supplementary-information",
+          "name": "supplementary_information",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "supplementary_information"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2",
+      "name": "ecosystem-solana-layer4-mechanism-facts-window-l2",
+      "description": "One rule statement selected from the Pump.fun rule master for the market-data window",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "ecosystem-solana-layer4-mechanism-facts/record-id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/category",
+          "name": "category",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/rule-name",
+          "name": "rule_name",
+          "description": "Name linking documentary versions of the same mechanism rule.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "rule_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/applicability",
+          "name": "applicability",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/document-date-utc",
+          "name": "document_date_utc",
+          "description": "Date/time associated with the cited document or Git commit, documentary chronology.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "document_date_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/source",
+          "name": "source",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l2/supplementary-information",
+          "name": "supplementary_information",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l2"
+            },
+            "extract": {
+              "column": "supplementary_information"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3",
+      "name": "ecosystem-solana-layer4-mechanism-facts-window-l3",
+      "description": "One rule statement selected from the Pump.fun rule master for the news window",
+      "key": [
+        {
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          },
+          "references": {
+            "field": {
+              "@id": "ecosystem-solana-layer4-mechanism-facts/record-id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/category",
+          "name": "category",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/rule-name",
+          "name": "rule_name",
+          "description": "Name linking documentary versions of the same mechanism rule.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "rule_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/applicability",
+          "name": "applicability",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/document-date-utc",
+          "name": "document_date_utc",
+          "description": "Date/time associated with the cited document or Git commit, documentary chronology.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "document_date_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/source",
+          "name": "source",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-solana-layer4-mechanism-facts-window-l3/supplementary-information",
+          "name": "supplementary_information",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-solana-layer4-mechanism-facts-window-l3"
+            },
+            "extract": {
+              "column": "supplementary_information"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily",
+      "name": "ecosystem-shared-layer5-coinmetrics-assets-daily",
+      "description": "One provider observation for one reference asset and day",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/asset"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/observation-time-utc"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/asset",
+          "name": "asset",
+          "description": "Asset identifier or name, preserving the provider convention.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "asset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/observation-time-utc",
+          "name": "observation_time_utc",
+          "description": "UTC time assigned to the provider observation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "observation_time_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/market-cap-current-usd",
+          "name": "market_cap_current_usd",
+          "description": "Coin Metrics current-supply capitalization in USD, SOL is blank in this snapshot.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "market_cap_current_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/market-cap-estimated-usd",
+          "name": "market_cap_estimated_usd",
+          "description": "Coin Metrics estimated-supply capitalization in USD.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "market_cap_estimated_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/reported-spot-volume-usd-1d",
+          "name": "reported_spot_volume_usd_1d",
+          "description": "Coin Metrics provider-reported daily per-asset spot volume in USD.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "reported_spot_volume_usd_1d"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinmetrics-assets-daily/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinmetrics-assets-daily"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-coinspectrum-global",
+      "name": "ecosystem-shared-layer5-coinspectrum-global",
+      "description": "One archived aggregate-market snapshot",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/generated-at-utc"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/archive-capture-utc"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/generated-at-utc",
+          "name": "generated_at_utc",
+          "description": "UTC generation timestamp reported by CoinSpectrum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-global"
+            },
+            "extract": {
+              "column": "generated_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/archive-capture-utc",
+          "name": "archive_capture_utc",
+          "description": "UTC timestamp of the Internet Archive capture.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-global"
+            },
+            "extract": {
+              "column": "archive_capture_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/total-market-cap-usd",
+          "name": "total_market_cap_usd",
+          "description": "Provider-reported capitalization in USD for the stated asset or global universe.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-global"
+            },
+            "extract": {
+              "column": "total_market_cap_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-global"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-global/archive-url",
+          "name": "archive_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-global"
+            },
+            "extract": {
+              "column": "archive_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-coinspectrum-assets",
+      "name": "ecosystem-shared-layer5-coinspectrum-assets",
+      "description": "One reference asset in a dated archived snapshot",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/asset"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/generated-at-utc"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/generated-at-utc",
+          "name": "generated_at_utc",
+          "description": "UTC generation timestamp reported by CoinSpectrum.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "generated_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/archive-capture-utc",
+          "name": "archive_capture_utc",
+          "description": "UTC timestamp of the Internet Archive capture.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "archive_capture_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/asset",
+          "name": "asset",
+          "description": "Asset identifier or name, preserving the provider convention.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "asset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/symbol",
+          "name": "symbol",
+          "description": "Provider-reported asset ticker.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "symbol"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/price-usd",
+          "name": "price_usd",
+          "description": "Provider-reported asset price in USD.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "price_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/market-cap-usd",
+          "name": "market_cap_usd",
+          "description": "Provider-reported capitalization in USD for the stated asset or global universe.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "market_cap_usd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/circulating-supply",
+          "name": "circulating_supply",
+          "description": "Provider-reported circulating amount in asset units.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "circulating_supply"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/rank",
+          "name": "rank",
+          "description": "Provider-reported market rank at the snapshot time.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-coinspectrum-assets/archive-url",
+          "name": "archive_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-coinspectrum-assets"
+            },
+            "extract": {
+              "column": "archive_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-macro-observations",
+      "name": "ecosystem-shared-layer5-macro-observations",
+      "description": "One series and economic reference date in the retained vintage",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-macro-observations/series"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-macro-observations/observation-date"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/series",
+          "name": "series",
+          "description": "Provider series identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "series"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/observation-date",
+          "name": "observation_date",
+          "description": "Reference date, monthly series use the first day of the reference month.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "observation_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/value",
+          "name": "value",
+          "description": "Observed metric value, interpreted with unit and series/metric.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/unit",
+          "name": "unit",
+          "description": "Unit of the observation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/frequency",
+          "name": "frequency",
+          "description": "Temporal frequency of the series.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "frequency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/publication-timestamp-utc",
+          "name": "publication_timestamp_utc",
+          "description": "Actual historical publication timestamp when known, blank where unavailable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "publication_timestamp_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/revision-indicator",
+          "name": "revision_indicator",
+          "description": "Provider-supplied revision indicator, blank if absent.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "revision_indicator"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-macro-observations/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-macro-observations"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-treasury-10y",
+      "name": "ecosystem-shared-layer5-treasury-10y",
+      "description": "One reference date of the ten-year Treasury par yield",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-treasury-10y/series"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-treasury-10y/observation-date"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-treasury-10y/observation-date",
+          "name": "observation_date",
+          "description": "Reference date, monthly series use the first day of the reference month.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-treasury-10y"
+            },
+            "extract": {
+              "column": "observation_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-treasury-10y/series",
+          "name": "series",
+          "description": "Provider series identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-treasury-10y"
+            },
+            "extract": {
+              "column": "series"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-treasury-10y/value-percent",
+          "name": "value_percent",
+          "description": "Treasury 10-year interpolated par yield, in percent.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-treasury-10y"
+            },
+            "extract": {
+              "column": "value_percent"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-treasury-10y/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-treasury-10y"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-shared-layer5-bls-initial-release",
+      "name": "ecosystem-shared-layer5-bls-initial-release",
+      "description": "One initially published BLS observation for one series and reference month",
+      "key": [
+        {
+          "@id": "ecosystem-shared-layer5-bls-initial-release/series"
+        },
+        {
+          "@id": "ecosystem-shared-layer5-bls-initial-release/observation-date"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/series",
+          "name": "series",
+          "description": "Provider series identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "series"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/observation-date",
+          "name": "observation_date",
+          "description": "Reference date, monthly series use the first day of the reference month.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "observation_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/initial-value",
+          "name": "initial_value",
+          "description": "Value transcribed from the consulted BLS archived release, archive revisions may be present.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "initial_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/unit",
+          "name": "unit",
+          "description": "Unit of the observation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/release-embargo-end-local",
+          "name": "release_embargo_end_local",
+          "description": "Scheduled BLS release embargo end with America/New_York UTC offset.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "release_embargo_end_local"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/release-embargo-end-utc",
+          "name": "release_embargo_end_utc",
+          "description": "Scheduled BLS embargo end converted to UTC.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "release_embargo_end_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-shared-layer5-bls-initial-release/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-shared-layer5-bls-initial-release"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-base-layer2-chain-metrics",
+      "name": "ecosystem-base-layer2-chain-metrics",
+      "description": "One Base chain metric per provider day",
+      "key": [
+        {
+          "@id": "ecosystem-base-layer2-chain-metrics/chain-id"
+        },
+        {
+          "@id": "ecosystem-base-layer2-chain-metrics/date-utc"
+        },
+        {
+          "@id": "ecosystem-base-layer2-chain-metrics/metric"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/chain",
+          "name": "chain",
+          "description": "Blockchain ecosystem associated with this record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "chain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/chain-id",
+          "name": "chain_id",
+          "description": "Numeric EVM chain identifier, Base is 8453.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "chain_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/date-utc",
+          "name": "date_utc",
+          "description": "UTC calendar date of the provider daily aggregate.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "date_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/metric",
+          "name": "metric",
+          "description": "Research label for the provider-defined network aggregate.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "metric"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/value",
+          "name": "value",
+          "description": "Observed metric value, interpreted with unit and series/metric.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/unit",
+          "name": "unit",
+          "description": "Unit of the observation.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/source-metric",
+          "name": "source_metric",
+          "description": "Provider metric identifier or field used for the aggregate.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "source_metric"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/source",
+          "name": "source",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/source-updated-at-utc",
+          "name": "source_updated_at_utc",
+          "description": "Provider-reported update timestamp for the downloaded dataset.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "source_updated_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/retrieved-at-utc",
+          "name": "retrieved_at_utc",
+          "description": "Time/date of collection or source review.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "retrieved_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer2-chain-metrics/source-sha256",
+          "name": "source_sha256",
+          "description": "SHA-256 digest of the original downloaded source bytes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer2-chain-metrics"
+            },
+            "extract": {
+              "column": "source_sha256"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-base-layer3-news-facts",
+      "name": "ecosystem-base-layer3-news-facts",
+      "description": "One source-attributed, selected announcement or news fact",
+      "key": [
+        {
+          "@id": "ecosystem-base-layer3-news-facts/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/publication-date",
+          "name": "publication_date",
+          "description": "Publication date of the report or announcement.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "publication_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/publisher",
+          "name": "publisher",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "publisher"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/subject",
+          "name": "subject",
+          "description": "Organization, protocol or subject described by the publication.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/event-time-or-period",
+          "name": "event_time_or_period",
+          "description": "Reported event time, scheduled time or statistical period.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "event_time_or_period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/primary-source-url",
+          "name": "primary_source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "primary_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/report-source-url",
+          "name": "report_source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "report_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/published-at-utc",
+          "name": "published_at_utc",
+          "description": "Publication timestamp when established by the source, blank where unknown.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "published_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/date-basis",
+          "name": "date_basis",
+          "description": "How the associated date was established and what it denotes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "date_basis"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/evidence-status",
+          "name": "evidence_status",
+          "description": "Recorded status or type of the claim and its supporting evidence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "evidence_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/verification-note",
+          "name": "verification_note",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "verification_note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer3-news-facts/observed-at-utc",
+          "name": "observed_at_utc",
+          "description": "Time/date of collection or source review.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer3-news-facts"
+            },
+            "extract": {
+              "column": "observed_at_utc"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-base-layer4-mechanism-facts",
+      "name": "ecosystem-base-layer4-mechanism-facts",
+      "description": "One curated statement about a platform rule or configuration",
+      "key": [
+        {
+          "@id": "ecosystem-base-layer4-mechanism-facts/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/category",
+          "name": "category",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/rule-name",
+          "name": "rule_name",
+          "description": "Name linking documentary versions of the same mechanism rule.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "rule_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/applicability",
+          "name": "applicability",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/document-date-utc",
+          "name": "document_date_utc",
+          "description": "Date/time associated with the cited document or Git commit, documentary chronology.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "document_date_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/source",
+          "name": "source",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-base-layer4-mechanism-facts/supplementary-information",
+          "name": "supplementary_information",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-base-layer4-mechanism-facts"
+            },
+            "extract": {
+              "column": "supplementary_information"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-bsc-layer3-news-facts",
+      "name": "ecosystem-bsc-layer3-news-facts",
+      "description": "One source-attributed, selected announcement or news fact",
+      "key": [
+        {
+          "@id": "ecosystem-bsc-layer3-news-facts/record-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/record-id",
+          "name": "record_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "record_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/publication-date",
+          "name": "publication_date",
+          "description": "Publication date of the report or announcement.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "publication_date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/publisher",
+          "name": "publisher",
+          "description": "Attributed provider or publication, mechanism source fields also carry fixed-version citations.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "publisher"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/subject",
+          "name": "subject",
+          "description": "Organization, protocol or subject described by the publication.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "subject"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/fact",
+          "name": "fact",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "fact"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/event-time-or-period",
+          "name": "event_time_or_period",
+          "description": "Reported event time, scheduled time or statistical period.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "event_time_or_period"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/primary-source-url",
+          "name": "primary_source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "primary_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/report-source-url",
+          "name": "report_source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "report_source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/published-at-utc",
+          "name": "published_at_utc",
+          "description": "Publication timestamp when established by the source, blank where unknown.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "published_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/date-basis",
+          "name": "date_basis",
+          "description": "How the associated date was established and what it denotes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "date_basis"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/evidence-status",
+          "name": "evidence_status",
+          "description": "Recorded status or type of the claim and its supporting evidence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "evidence_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/verification-note",
+          "name": "verification_note",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "verification_note"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/observed-at-utc",
+          "name": "observed_at_utc",
+          "description": "Time/date of collection or source review.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "observed_at_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer3-news-facts/inclusion-decision",
+          "name": "inclusion_decision",
+          "description": "Recorded inclusion decision, released rows use confirmed_inclusion.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer3-news-facts"
+            },
+            "extract": {
+              "column": "inclusion_decision"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-bsc-layer4-four-meme-mechanisms",
+      "name": "ecosystem-bsc-layer4-four-meme-mechanisms",
+      "description": "One reviewed and included platform-rule statement",
+      "key": [
+        {
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/fact-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/fact-id",
+          "name": "fact_id",
+          "description": "Stable identifier for this authored record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "fact_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/topic",
+          "name": "topic",
+          "description": "Authored thematic classification of the mechanism or event.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "topic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/statement",
+          "name": "statement",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "statement"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/source-id",
+          "name": "source_id",
+          "description": "Identifier of the cited source in the original research collection.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/evidence-type",
+          "name": "evidence_type",
+          "description": "Recorded status or type of the claim and its supporting evidence.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "evidence_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/target-window-start-utc",
+          "name": "target_window_start_utc",
+          "description": "Inclusive start of the target research window.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "target_window_start_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/target-window-end-exclusive-utc",
+          "name": "target_window_end_exclusive_utc",
+          "description": "Exclusive end of the target research window.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "target_window_end_exclusive_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/target-window-applicability",
+          "name": "target_window_applicability",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "target_window_applicability"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/deployment-time-utc",
+          "name": "deployment_time_utc",
+          "description": "Verified on-chain activation time when available, blank where unknown.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "deployment_time_utc"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/remaining",
+          "name": "remaining",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "remaining"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/version-scope",
+          "name": "version_scope",
+          "description": "Conditions and evidence scope governing use of the record.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "version_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/source-section",
+          "name": "source_section",
+          "description": "Section or line locator within the cited source.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "source_section"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/source-commit",
+          "name": "source_commit",
+          "description": "Pinned Git commit identifier for the cited source version.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "source_commit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/inclusion-decision",
+          "name": "inclusion_decision",
+          "description": "Recorded inclusion decision, released rows use confirmed_inclusion.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "inclusion_decision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-mechanisms/decision-basis",
+          "name": "decision_basis",
+          "description": "Authored supporting detail, review result or applicable qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-mechanisms"
+            },
+            "extract": {
+              "column": "decision_basis"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "ecosystem-bsc-layer4-four-meme-timeline",
+      "name": "ecosystem-bsc-layer4-four-meme-timeline",
+      "description": "One dated documentary source for Four.meme",
+      "key": [
+        {
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/source-id"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/source-id",
+          "name": "source_id",
+          "description": "Identifier of the cited source in the original research collection.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "source_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/date",
+          "name": "date",
+          "description": "Source date, interpreted using date_meaning.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "date"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/date-meaning",
+          "name": "date_meaning",
+          "description": "How the associated date was established and what it denotes.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "date_meaning"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/record",
+          "name": "record",
+          "description": "Independently authored factual statement or source-history description.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "record"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/source-url",
+          "name": "source_url",
+          "description": "Source or archive locator used for the record, preserve the complete URL or cited locator.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "source_url"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/deployment-verified",
+          "name": "deployment_verified",
+          "description": "Recorded evidence status for deployment timing or historical coverage.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "deployment_verified"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "ecosystem-bsc-layer4-four-meme-timeline/complete-history",
+          "name": "complete_history",
+          "description": "Recorded evidence status for deployment timing or historical coverage.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/ecosystem-bsc-layer4-four-meme-timeline"
+            },
+            "extract": {
+              "column": "complete_history"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "table-catalogue",
+      "name": "table-catalogue",
+      "description": "One governance and schema entry per study table.",
+      "key": [
+        {
+          "@id": "table-catalogue/component"
+        },
+        {
+          "@id": "table-catalogue/path"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/component",
+          "name": "component",
+          "description": "Core or ecosystem portion of the frozen study.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "component"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/path",
+          "name": "path",
+          "description": "Table path in the study inventory. Only admitted files have a payload path.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/layer",
+          "name": "layer",
+          "description": "Study layer number or auxiliary prediction-market linkage.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "layer"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/record-unit",
+          "name": "record_unit",
+          "description": "Meaning of one row.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "record_unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/primary-key",
+          "name": "primary_key",
+          "description": "Ordered key column names, serialized as a JSON array.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "primary_key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/source-rows",
+          "name": "source_rows",
+          "description": "Rows in the source study table, including out-of-package tables.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "source_rows"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/canonical-sha256",
+          "name": "canonical_sha256",
+          "description": "SHA-256 of the uncompressed canonical study CSV.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "canonical_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/decision",
+          "name": "decision",
+          "description": "Reviewed policy: direct, derived_only or code_only.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "decision"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/allow-canonical-csv",
+          "name": "allow_canonical_csv",
+          "description": "Whether the exact frozen CSV may be included.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "allow_canonical_csv"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/package-path",
+          "name": "package_path",
+          "description": "CSV path in this package. Empty for catalogue-only tables.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "package_path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "table-catalogue/alias-of",
+          "name": "alias_of",
+          "description": "Name of the canonical record population represented under another filename, when applicable.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/table-catalogue"
+            },
+            "extract": {
+              "column": "alias_of"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "field-catalogue",
+      "name": "field-catalogue",
+      "description": "One field definition per column per study table.",
+      "key": [
+        {
+          "@id": "field-catalogue/component"
+        },
+        {
+          "@id": "field-catalogue/path"
+        },
+        {
+          "@id": "field-catalogue/field"
+        }
+      ],
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/component",
+          "name": "component",
+          "description": "Study component.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "component"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/path",
+          "name": "path",
+          "description": "Canonical study table path.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "path"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/field",
+          "name": "field",
+          "description": "Column heading exactly as stored.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "field"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/reader-type",
+          "name": "reader_type",
+          "description": "Type used by the CSV reader profile.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "reader_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/description",
+          "name": "description",
+          "description": "Meaning or source definition of the field.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "description"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/key-part",
+          "name": "key_part",
+          "description": "Membership in the row identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "key_part"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/missing-value",
+          "name": "missing_value",
+          "description": "How to interpret empty fields, including the relevant coverage or state records.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "missing_value"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rai:dataCollection": "The study identifies successful Pump.fun, Clanker and Four.meme V2 creations from normalized native instructions and event evidence. It links historical metadata and reviewed prediction-market context by chain, platform and time. Ecosystem tables add provider market series, sampled block statistics, selected public announcements, rule records and macroeconomic observations.",
+  "rai:dataCollectionType": [
+    "Software Collection",
+    "Document analysis",
+    "Web API",
+    "Manual Human Curator"
+  ],
+  "rai:dataCollectionMissingData": "A missing join, unsuccessful metadata request, unobserved trade and verified zero represent different states. The 4,668-token Solana metadata subset has 18,672 scheduled observations. The study does not observe all subsequent trades. Bounds on document or source coverage are given for each layer.",
+  "rai:dataAnnotationProtocol": "Prediction-market relevance and links were reviewed for explicit target, validity period and uncertainty. Rule and news summaries identify their documentary source and scope. These labels do not record individual information exposure or sentiment.",
+  "rai:dataLimitations": [
+    "The common 8–14 October 2026 UTC issuance cohort counts 367,373 successful creations across three selected protocols. Eligibility depends on the observed versions. Source observation windows differ and can extend beyond that week.",
+    "The catalogue covers all 42 study tables. The staged files comprise only the rows and columns permitted by the rights register. A catalogue entry cannot be used as a record of a trade or read as permission to redistribute the underlying source.",
+    "First trades, day-30 activity, execution costs and fee-policy counterfactuals require further data. Their gallery panels illustrate designs. The single-cell BNB/USDC hourly-return difference in the independent reconstruction is recorded in the validation report.",
+    "31 December 2026 UTC is the target cutoff for a proposed extension of ecosystem data. Coverage in the frozen study follows source-specific windows ending in October 2026 or earlier. The current candidate has no later follow-up observations."
+  ],
+  "rai:dataBiases": [
+    "The selected platform is nested within its network. This cohort cannot separate platform effects from blockchain effects or represent all token issuance.",
+    "Historical metadata follow-up is limited to Solana. Coverage and retrieval failure can select which descriptions are observed. News, rule records and eligible prediction-market mappings are selected sources.",
+    "Document dates, service disruptions, economic reference periods and actual public release times refer to different clocks. Retrospective revisions can introduce look-ahead bias."
+  ],
+  "rai:personalSensitiveInformation": "The study registry can contain public role addresses, transaction identifiers, metadata references, social links or creator-selected text. Addresses can be linked across public records. They do not establish a verified individual or membership in a community. Do not resolve wallet ownership, infer sensitive attributes or target individuals. Publication permission is determined per table.",
+  "rai:dataUseCases": [
+    "Compare launch counts and issuance shares in the fixed cohort with the replication code. Use released contextual files to establish the timing, provenance and scope of potential explanatory variables.",
+    "Separate observation, explanatory hypotheses, prediction designs, causal assumptions and policy objectives. Restrict causal interpretation to designs with independently justified exposure, pre-periods, comparisons and assumptions."
+  ],
+  "rai:dataSocialImpact": "The resource can reduce the barrier to auditing public-market measures. Uniform launch-count denominators make comparisons interpretable. Treating addresses as people, public information as observed exposure or issuer shares as proof of market power can stigmatize groups or misdirect policy. Consult relevant rights holders before extensions involving Indigenous or community-governed information.",
+  "rai:hasSyntheticData": false,
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8"
+    }
+  ],
+  "prov:wasGeneratedBy": [
+    {
+      "@id": "https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/e82adf2c622ea1308e0b1fda70f44da5e839d88d"
+    }
+  ]
+}

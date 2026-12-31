@@ -1,0 +1,29 @@
+{
+  "rai:dataCollection": "The study identifies successful Pump.fun, Clanker and Four.meme V2 creations from normalized native instructions and event evidence. It links historical metadata and reviewed prediction-market context by chain, platform and time. Ecosystem tables add provider market series, sampled block statistics, selected public announcements, rule records and macroeconomic observations.",
+  "rai:dataCollectionType": [
+    "Software Collection",
+    "Document analysis",
+    "Web API",
+    "Manual Human Curator"
+  ],
+  "rai:dataCollectionMissingData": "A missing join, unsuccessful metadata request, unobserved trade and verified zero represent different states. The 4,668-token Solana metadata subset has 18,672 scheduled observations. The study does not observe all subsequent trades. Bounds on document or source coverage are given for each layer.",
+  "rai:dataAnnotationProtocol": "Prediction-market relevance and links were reviewed for explicit target, validity period and uncertainty. Rule and news summaries identify their documentary source and scope. These labels do not record individual information exposure or sentiment.",
+  "rai:dataLimitations": [
+    "The common 8–14 October 2026 UTC issuance cohort counts 367,373 successful creations across three selected protocols. Eligibility depends on the observed versions. Source observation windows differ and can extend beyond that week.",
+    "The catalogue covers all 42 study tables. The staged files comprise only the rows and columns permitted by the rights register. A catalogue entry cannot be used as a record of a trade or read as permission to redistribute the underlying source.",
+    "First trades, day-30 activity, execution costs and fee-policy counterfactuals require further data. Their gallery panels illustrate designs. The single-cell BNB/USDC hourly-return difference in the independent reconstruction is recorded in the validation report.",
+    "31 December 2026 UTC is the target cutoff for a proposed extension of ecosystem data. Coverage in the frozen study follows source-specific windows ending in October 2026 or earlier. The current candidate has no later follow-up observations."
+  ],
+  "rai:dataBiases": [
+    "The selected platform is nested within its network. This cohort cannot separate platform effects from blockchain effects or represent all token issuance.",
+    "Historical metadata follow-up is limited to Solana. Coverage and retrieval failure can select which descriptions are observed. News, rule records and eligible prediction-market mappings are selected sources.",
+    "Document dates, service disruptions, economic reference periods and actual public release times refer to different clocks. Retrospective revisions can introduce look-ahead bias."
+  ],
+  "rai:personalSensitiveInformation": "The study registry can contain public role addresses, transaction identifiers, metadata references, social links or creator-selected text. Addresses can be linked across public records. They do not establish a verified individual or membership in a community. Do not resolve wallet ownership, infer sensitive attributes or target individuals. Publication permission is determined per table.",
+  "rai:dataUseCases": [
+    "Compare launch counts and issuance shares in the fixed cohort with the replication code. Use released contextual files to establish the timing, provenance and scope of potential explanatory variables.",
+    "Separate observation, explanatory hypotheses, prediction designs, causal assumptions and policy objectives. Restrict causal interpretation to designs with independently justified exposure, pre-periods, comparisons and assumptions."
+  ],
+  "rai:dataSocialImpact": "The resource can reduce the barrier to auditing public-market measures. Uniform launch-count denominators make comparisons interpretable. Treating addresses as people, public information as observed exposure or issuer shares as proof of market power can stigmatize groups or misdirect policy. Consult relevant rights holders before extensions involving Indigenous or community-governed information.",
+  "rai:hasSyntheticData": false
+}

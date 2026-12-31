@@ -1,0 +1,36 @@
+name: Dataset governance dry run
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'release/**'
+      - '.github/workflows/data-governance.yml'
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+    steps:
+      - name: Fetch this public revision anonymously
+        shell: bash
+        run: |
+          git init -q .
+          git -c credential.helper= fetch --quiet --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Install the metadata validator
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gov-venv"
+          "$RUNNER_TEMP/gov-venv/bin/python" -m pip install --disable-pip-version-check -r release/requirements-governance.txt
+      - name: Verify rights, stage eligible tables and validate metadata
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/gov-venv/bin/python" release/dry_run.py --out "$RUNNER_TEMP/dataset-candidate"

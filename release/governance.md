@@ -14,9 +14,18 @@ The [table manifest](table_manifest.csv) fixes the name, row count, canonical CS
 
 The gallery calendar displays each record on its own clock. An event may be public to all readers while operationally affecting a single chain. The recorded chain or platform is the exposure scope. A common macroeconomic release supplies a shared time reference and does not establish equal exposure or a causal effect.
 
-## Conditions for a dataset release
+## File-level review and reproducible dry run
 
-* **Findability and interoperability.** The versioned table manifest, dictionaries and input provenance let readers trace a number to a source and revision. The archived core has [draft Croissant metadata](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/pilots/shilin_v2/reproduction/p4_sealed/configs/croissant.json) and [responsible-use metadata](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/pilots/shilin_v2/reproduction/p4_sealed/configs/rai_metadata.json). The combined release still needs a descriptor covering the actual allowed files, record sets and field references, an official validator result, and a persistent version identifier.
-* **Permissions and attribution.** The [core rights register](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/pilots/shilin_v2/reproduction/p4_sealed/configs/source_rights.csv) separates local retention, derived publication and raw redistribution. The [ecosystem inventory](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/ecosystem-context/metadata/inventory.csv) records source attribution, conditions and permission evidence. Resolve each file against the intended distribution, retain required notices and exclude unapproved payloads from any hosted package. The root MIT license applies to software.
-* **Responsible reuse.** Record the selected protocols, coverage gaps, failed requests, timing precision, token-address and wallet-identity limits in the dataset card. Reassess authority, collective benefit, responsibility and ethics where Indigenous peoples or community-governed data may be implicated. No community endorsement or CARE certification has been established.
-* **Release decision.** Retain the independent verification reports and original tolerances, including unresolved differences. Reconcile manuscript, code and allowed file versions before a publication workflow receives permission to push. This repository contains no publication credentials. The earlier Hugging Face dataset is a separate artifact until file-level version correspondence is established.
+The [rights register](rights_manifest.csv) records a decision for each of the 42 canonical table hashes. Seven source tables can be redistributed under their documented terms. Twelve canonical tables may be distributed as the team's derived records. Six need a narrower derivative and separate review, and seventeen currently have a code-and-documentation route. The [rights review](rights_review.md) provides the evidence and the notices that must travel with the candidate package.
+
+The [dataset card](metadata/README.md), [Croissant descriptor](metadata/croissant.json) and [responsible-use metadata](metadata/rai_metadata.json) describe the candidate distribution. The complete source inventory and field dictionary remain available for all 42 tables. Relative file references in the descriptor and card resolve inside the staged package. The GitHub metadata edition and a hosted dataset distribution have separate publication histories.
+
+The following commands use Python 3.12 and run without Hugging Face credentials. They retrieve only eligible pinned CSVs anonymously, stage their source-specific attribution, and validate the package with the official Croissant reader. For locally restored inputs, add `--tables /path/to/restored` to the last command. The output directory must be new.
+
+```sh
+python3 -m venv .venv-governance
+.venv-governance/bin/python -m pip install -r release/requirements-governance.txt
+.venv-governance/bin/python release/dry_run.py --out build/dataset-candidate
+```
+
+The [GitHub Actions dry run](../.github/workflows/data-governance.yml) records checks and the package manifest digest in its job summary. The runner removes its temporary files after the job. A separate publishing decision would be needed to upload a version, validate access as a reader, or assign a permanent dataset identifier. The software licence does not replace the redistribution terms of component data.
