@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market formation at issuance · Data reader</title>
+<style>
+:root{font:100%/1.5 system-ui,sans-serif;color:#143c40;background:#fbfcf9}body{max-width:52rem;margin:0 auto;padding:2rem 1rem}h1,h2{line-height:1.15}h1{font-size:clamp(1.9rem,5vw,3rem)}h2{font-size:1.4rem;margin:0 0 1rem}section{margin:2rem 0;border-top:2px solid #147166;padding:1.2rem 0}label{display:block;font-weight:600}select{font:inherit;max-width:100%;margin:.4rem 0;padding:.4rem;background:white}table{border-collapse:collapse;width:100%}td,th{padding:.5rem;text-align:left;border-bottom:1px solid #c6d6cf}th{font-weight:650}a{color:#125d55}caption{text-align:left;font-weight:650}#summary{font-weight:600;color:#165f53}header p{max-width:43rem}
+</style>
+<header><h1>Market formation at issuance</h1><p>Explore where tokens launched across three platforms, then inspect the public information available at a selected instant during the same week.</p></header>
+<main><section><h2>Where did issuance concentrate?</h2><label for="day">Launch period in UTC</label><select id="day"><option>All seven days</option><option>2026-10-08</option><option>2026-10-09</option><option>2026-10-10</option><option>2026-10-11</option><option>2026-10-12</option><option>2026-10-13</option><option>2026-10-14</option></select><p id="summary" aria-live="polite"></p><table><thead><tr><th scope="col">Platform</th><th scope="col">Successful creations</th><th scope="col">Share</th></tr></thead><tbody id="shares"></tbody></table>
+<p>The issuance concentration index sums the squared platform shares. Across three platforms, equal shares give one third and a single platform capturing all launches gives one.</p></section>
+<section><h2>What could a participant have known?</h2><label for="clock">Example launch time in UTC</label><select id="clock"><option value="2026-10-09T13:48:00Z">9 Oct at 13:48:00</option><option value="2026-10-10T00:00:00Z">10 Oct at 00:00:00</option><option value="2026-10-14T12:30:00Z">14 Oct at 12:30:00</option></select><table><thead><tr><th scope="col">Record</th><th scope="col">Public by this time?</th><th scope="col">Documented scope</th></tr></thead><tbody><tr><th scope="row">Base bridge notice</th><td id="bridge"></td><td>Withdrawals through the Base bridge</td></tr><tr><th scope="row">September US inflation</th><td id="cpi"></td><td>Public macroeconomic information across all three venues</td></tr></tbody></table><p>Publication establishes when a record was accessible. Whether a trader saw the release or relied on the bridge requires separate evidence.</p></section></main>
+<footer><a href="fig_reuse_gallery.svg">View the full six-panel gallery</a> · <a href="README.md">Definitions and source records</a></footer>
+<script>
+const data = {"rows":{"All seven days":{"total":367373,"hhi":0.8167,"groups":{"Pump.fun":330061,"Clanker":1535,"Four.meme V2":35777}},"2026-10-08":{"total":61916,"hhi":0.8138,"groups":{"Pump.fun":55508,"Clanker":197,"Four.meme V2":6211}},"2026-10-09":{"total":52380,"hhi":0.8362,"groups":{"Pump.fun":47691,"Clanker":241,"Four.meme V2":4448}},"2026-10-10":{"total":53814,"hhi":0.8446,"groups":{"Pump.fun":49262,"Clanker":185,"Four.meme V2":4367}},"2026-10-11":{"total":47059,"hhi":0.8366,"groups":{"Pump.fun":42857,"Clanker":219,"Four.meme V2":3983}},"2026-10-12":{"total":56842,"hhi":0.776,"groups":{"Pump.fun":49578,"Clanker":241,"Four.meme V2":7023}},"2026-10-13":{"total":48468,"hhi":0.8137,"groups":{"Pump.fun":43456,"Clanker":221,"Four.meme V2":4791}},"2026-10-14":{"total":46894,"hhi":0.8023,"groups":{"Pump.fun":41709,"Clanker":231,"Four.meme V2":4954}}},"instants":["2026-10-09T13:48:04.839000+00:00","2026-10-14T12:30:00+00:00"]};
+const day = document.getElementById('day');
+const clock = document.getElementById('clock');
+function redrawShares() {
+  const row = data.rows[day.value];
+  const body = document.getElementById('shares');
+  body.replaceChildren();
+  for (const [platform, amount] of Object.entries(row.groups)) {
+    const cells = [platform, amount.toLocaleString('en-US'), (100 * amount / row.total).toFixed(2) + '%'];
+    const tr = document.createElement('tr');
+    cells.forEach((value, index) => {
+      const cell = document.createElement(index === 0 ? 'th' : 'td');
+      if (index === 0) cell.scope = 'row';
+      cell.textContent = value;
+      tr.append(cell);
+    });
+    body.append(tr);
+  }
+  document.getElementById('summary').textContent = row.total.toLocaleString('en-US') + ' launches · Issuance HHI ' + row.hhi.toFixed(4);
+}
+function redrawPublications() {
+  ['bridge', 'cpi'].forEach((id, index) => {
+    document.getElementById(id).textContent = Date.parse(clock.value) >= Date.parse(data.instants[index]) ? 'Yes' : 'No';
+  });
+}
+day.addEventListener('change', redrawShares);
+clock.addEventListener('change', redrawPublications);
+redrawShares();
+redrawPublications();
+</script></html>

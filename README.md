@@ -1,85 +1,62 @@
-<div align="center">
+# Token launches across three blockchain ecosystems
 
-# Web3AI4IO
+Replication code for *A five-layer data resource for token launches across three blockchain ecosystems*. The October 2026 creation cohort contains 367,373 launches on Pump.fun (Solana), Clanker (Base) and Four.meme V2 (BNB Smart Chain). The five layers connect launch records to market and network activity, dated news, platform rules and macroeconomic series. Each layer has its own observation dates. First trades and day-30 activity require additional follow-up.
 
-### Trustworthy AI and Causal Inference for Token Launch Platforms
+[Manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper) · [Frozen source, 379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) · [Table inventory](release/table_manifest.csv) · [Data governance and permissions](release/governance.md)
 
-<p>
-  <a href="docs/publications/README.md"><img alt="Publication status and official conference information" src="https://img.shields.io/badge/Paper-Publication_Status-8B1E3F?style=for-the-badge"></a>
-  <a href="docs/publications/README.md"><img alt="Publication archive" src="https://img.shields.io/badge/Publication_Archive-Details-4B5563?style=for-the-badge"></a>
-  <a href="https://huggingface.co/datasets/kl41r3/web3ai4io-multichain-launchpad"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/Dataset-Hugging_Face-FFD21E?style=for-the-badge"></a>
-</p>
+The [prospective 210-address pilot](release/trade-followup.md) specifies how to adjudicate venue links, first trades and observation gaps before choosing a follow-up route.
 
-<p>
-  <a href="#research-overview">Overview</a> ·
-  <a href="#research-output">Paper</a> ·
-  <a href="#reproducibility">Reproducibility</a> ·
-  <a href="#repository-structure">Repository</a>
-</p>
+## Compare the three platforms offline
 
-</div>
+Run from the repository root. Both commands use the Python standard library and require no API keys. The first reads 21 counts derived from chain-qualified launch records. It calculates each platform’s share and the Herfindahl–Hirschman index, the sum of the squared shares across the three observed platforms. This is a measure of issuance concentration within the cohort. A conclusion about market power would also require a relevant market definition.
 
----
-
-## Official publication links
-
-- [NeurIPS 2026 venue information](https://neurips.cc/Conferences/2026/CallForPapers)
-
-A public paper record has not yet been verified. The conference page provides venue information only.
-- [Citation and publication details](docs/publications/README.md) · [BibTeX](CITATION.bib)
-
-## Research overview
-
-Web3AI4IO is a provenance-aware research artifact for studying token launch platforms across heterogeneous blockchain ecosystems. It combines four-chain dataset construction, entity and event identification checks, empirical applications, calibrated experiments, and manuscript-artifact verification under a shared evidence contract.
-
-The repository preserves chain-specific evidence boundaries instead of treating Solana, Base, BNB Chain, and TRON data as directly interchangeable. Bulk tables are hosted separately on Hugging Face to keep the Git repository focused on schemas, code, compact summaries, and reproducibility materials.
-
-## Research output
-
-| Output | Description | Access |
-|---|---|:---:|
-| Manuscript | *Trustworthy AI and Causal Inference for Token Launch Platforms: Evidence, Stakeholders, and Market Design* | [Publication status](docs/publications/README.md) |
-| Publication archive | Official paper links and citation | [Open](docs/publications/README.md) |
-| Public dataset | `kl41r3/web3ai4io-multichain-launchpad` | [Hugging Face](https://huggingface.co/datasets/kl41r3/web3ai4io-multichain-launchpad) |
-
-## Reproducibility
-
-```text
-uv sync --frozen
-make reproduce
+```sh
+python3 reproduce/compare_issuance.py
+python3 reproduce/plan_event_week.py 2026-10-14 2026-10-16
 ```
 
-This regenerates empirical tables and figures from archived summaries, writes the artifact manifest and checksums, and checks manuscript numbers. It does not re-query chain data or call a model API.
+The second command reads the [frozen scope and coverage receipt](validation/creation_coverage.csv). It marks three completed chain-days on 14 October for reuse and flags the six later chain-days for acquisition and verification. Under the same creation definition, a researcher can cache accepted days and query overlapping windows incrementally. For a new protocol version or changed factory address, verify the scope again. This command plans issuance coverage. Rule versions, economic release vintages and trading follow-up carry separate evidence requirements.
 
-| Command | Output |
-|---|---|
-| `make reproduce` | Archived summaries, tables, figures, checksums, and tests |
-| `make figures` | Empirical charts in `../paper/figs` |
-| `make tables` | `tab_data_scope.tex` and `tab_claim_evidence.tex` |
-| `make paper` | Compile the adjacent manuscript |
-| `make verify` | Check files, checksums, sample counts, and identity controls |
-| `make all` | Reproduce the artifact, then compile the manuscript |
+| Workload | What can be measured |
+| --- | --- |
+| Historical collection | The [archived formal invocation](validation/collection-invocation.json) records 437 network requests, 7,900 RPC elements and 4,682 seconds. These figures describe that invocation only. |
+| Reader’s comparison | After a clone, the concentration calculation reads one 574-byte CSV locally. |
+| Repeat event window | The planner reports the chain-days that still require acquisition. Query volume and elapsed time for a future window can be measured once those dates are acquired. |
 
-See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) and [`DATA_CARD.md`](DATA_CARD.md) for the full protocol.
+## Restore the 15 core and 27 ecosystem tables
 
-## Repository structure
+Use Python 3.11 or newer for the reader tools. Provide a writable volume with space for multiple gigabytes. The first command downloads the selected, checksum-pinned dependencies from the historical source and reuses verified cached files on subsequent runs. The second assembles the published CSVs into a new output directory, restoring split files and the creation-events alias. Existing output directories are preserved.
 
-```text
-dataset/           builders, schemas, event layer, release manifests
-identification/    event registry, design checks, S1–S5 experiments
-application/       PumpSwap applications, prompts, and plots
-reproduction/      paper tables, figures, manifest, and tests
-data/              local source pointers; generated tables are gitignored
-docs/publications/ official links, citation, and publication status
+```sh
+python3 reproduce/fetch_inputs.py --cache work/source --scope all
+python3 reproduce/tables.py restore --source work/source --out work/tables --scope all
 ```
 
-With local source bundles present, rebuild the canonical dataset with:
+For the four original manuscript panels only, use `--scope panels` in both commands. To regenerate the ecosystem tables from their 493 archived inputs and compare the results with the frozen CSVs, run the following after fetching the ecosystem scope. Inspect `verification.json` for byte equality and the original field-level comparison. The command returns a nonzero exit status when any table misses its declared criterion, after writing all output files.
 
-```text
-dataset/.venv/bin/python dataset/scripts/build_solana_core.py
-dataset/.venv/bin/python dataset/scripts/build_crosschain_core.py
-dataset/.venv/bin/python dataset/scripts/build_events.py
-PYTHONPATH=dataset/src dataset/.venv/bin/python -m pytest dataset/tests
+```sh
+python3 reproduce/tables.py rebuild-ecosystem --source work/source --out work/eco-rebuilt
 ```
 
-Canonical Parquet output is written under `data/canonical/`. See [`dataset/README.md`](dataset/README.md) for the schema and build details.
+For **independent reconstruction**, follow the [native input replay and PDF verification procedure](reproduce/REBUILD.md). It pins the 1.89 GB evidence capsule and separates values derived from it from six preserved market input tables.
+
+## Verification relative to the frozen release
+
+| Evidence | Independent result |
+| --- | --- |
+| [15 core CSVs](validation/core-rebuild.json) | Eight distinct tables are regenerated, one file aliases the creation table, and six market tables are preserved inputs. All 15 match the frozen reference in rows, schema, bytes and SHA-256. |
+| [27 ecosystem CSVs](validation/ecosystem-rebuild.json) | Of 27 rebuilt tables, 25 are byte-identical and the Solana hourly RPC estimate passes its original numeric tolerance. One BNB/USDC hourly log return differs in its last digit under the published exact-match rule. |
+| [Four original manuscript panels](validation/paper-panels.json) | The 74 derived counts and timing statistics agree with the original PDF marks within 0.01 point. The original PDFs are pinned separately in the audit instructions. |
+
+## Recalculate the four empirical figure panels
+
+Set up the pinned plotting dependency in a virtual environment. The script derives the figure values from the restored or independently reconstructed core tables and the frozen mapping review. It compares 74 values to the figure reference and writes four new PDFs.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r reproduce/requirements-figures.txt
+python reproduce/panels.py --core work/tables/core --source work/source --out work/panels
+```
+
+The [six-panel reuse gallery](gallery/README.md) gives readers three worked applications and three designs requiring additional evidence. The observed panels use the release as supplied. The prediction, causal and policy-learning examples identify follow-up, credible comparisons and policy support that a future dataset would need.

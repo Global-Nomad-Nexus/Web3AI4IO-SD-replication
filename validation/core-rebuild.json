@@ -1,0 +1,185 @@
+{
+  "source_revision": "379fa57b7a29d1a69693ab3b8d17f3943933acb8",
+  "capsule_sha256": "d2e6cfd069cfde8ef5ecc507d4a397375d7975eb56b13ee3c535fc47ddc20fc0",
+  "verified_at_utc": "2026-12-31T21:38:04.289562+00:00",
+  "verifier_python": "3.14.2",
+  "starting_evidence": "Frozen normalized native instruction/receipt envelopes, six market input CSVs and historical metadata summaries.",
+  "pipeline_status": "passed",
+  "successful_network_requests_reported_by_worker": 0,
+  "pipeline_elapsed_seconds": 710.244,
+  "pipeline_validation_checks": 35,
+  "pipeline_failed_checks": [],
+  "blocked_controls": {
+    "network": 2,
+    "outside_file": 1
+  },
+  "tables": [
+    {
+      "table": "context_daily.csv",
+      "origin": "derived table",
+      "rows": 266,
+      "expected_rows": 266,
+      "columns_match": true,
+      "bytes": 89483,
+      "sha256": "da3aa272e57d986b4dded4c7e7303b795df2ed49c7005dd6ea8d2b2625851280",
+      "expected_sha256": "da3aa272e57d986b4dded4c7e7303b795df2ed49c7005dd6ea8d2b2625851280",
+      "passes": true
+    },
+    {
+      "table": "creation_events.csv",
+      "origin": "derived table",
+      "rows": 367373,
+      "expected_rows": 367373,
+      "columns_match": true,
+      "bytes": 607586242,
+      "sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+      "expected_sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+      "passes": true
+    },
+    {
+      "table": "metadata_coverage.csv",
+      "origin": "derived table",
+      "rows": 18672,
+      "expected_rows": 18672,
+      "columns_match": true,
+      "bytes": 8284852,
+      "sha256": "44e9a390161ec84b10f1fedce373e15592b4b3738c990c734959c4d2902c2751",
+      "expected_sha256": "44e9a390161ec84b10f1fedce373e15592b4b3738c990c734959c4d2902c2751",
+      "passes": true
+    },
+    {
+      "table": "metadata_observations.csv",
+      "origin": "derived table",
+      "rows": 133888,
+      "expected_rows": 133888,
+      "columns_match": true,
+      "bytes": 97163287,
+      "sha256": "7f84e26f5cab95f5b0e368f27ac72266921671b22b13598f28a1c4017625995a",
+      "expected_sha256": "7f84e26f5cab95f5b0e368f27ac72266921671b22b13598f28a1c4017625995a",
+      "passes": true
+    },
+    {
+      "table": "pm_activity.csv",
+      "origin": "capsule input",
+      "rows": 60,
+      "expected_rows": 60,
+      "columns_match": true,
+      "bytes": 8725,
+      "sha256": "c56f06d5dd5ffd5973ad8e2f1b98c1cfa7baf948e7fa5a5b42343a7108d1a24b",
+      "expected_sha256": "c56f06d5dd5ffd5973ad8e2f1b98c1cfa7baf948e7fa5a5b42343a7108d1a24b",
+      "passes": true
+    },
+    {
+      "table": "pm_candidate_catalogue.csv",
+      "origin": "capsule input",
+      "rows": 445,
+      "expected_rows": 445,
+      "columns_match": true,
+      "bytes": 149007,
+      "sha256": "e0b9b5f7654c57dcf1284837cbaeb236d9f5827d5ebc8ceb1f08b54197323f77",
+      "expected_sha256": "e0b9b5f7654c57dcf1284837cbaeb236d9f5827d5ebc8ceb1f08b54197323f77",
+      "passes": true
+    },
+    {
+      "table": "pm_mapping.csv",
+      "origin": "capsule input",
+      "rows": 28,
+      "expected_rows": 28,
+      "columns_match": true,
+      "bytes": 19050,
+      "sha256": "4e3235e534d4cb158c57d33d8eae1d7a4f50858934f424f6e12ec93257b862c3",
+      "expected_sha256": "4e3235e534d4cb158c57d33d8eae1d7a4f50858934f424f6e12ec93257b862c3",
+      "passes": true
+    },
+    {
+      "table": "pm_markets.csv",
+      "origin": "capsule input",
+      "rows": 60,
+      "expected_rows": 60,
+      "columns_match": true,
+      "bytes": 42405,
+      "sha256": "8dc290b32516840442ab46e1ab737e4f40694b06c69d1ea931bf9663ea96c2e1",
+      "expected_sha256": "8dc290b32516840442ab46e1ab737e4f40694b06c69d1ea931bf9663ea96c2e1",
+      "passes": true
+    },
+    {
+      "table": "pm_match_status.csv",
+      "origin": "derived table",
+      "rows": 6156902,
+      "expected_rows": 6156902,
+      "columns_match": true,
+      "bytes": 1307300329,
+      "sha256": "c2c9878c53b11e83d11128c0a1d677cd2a7e0aa7d7fcb7055ef10c4dc4baf63f",
+      "expected_sha256": "c2c9878c53b11e83d11128c0a1d677cd2a7e0aa7d7fcb7055ef10c4dc4baf63f",
+      "passes": true
+    },
+    {
+      "table": "pm_outcomes.csv",
+      "origin": "capsule input",
+      "rows": 120,
+      "expected_rows": 120,
+      "columns_match": true,
+      "bytes": 48940,
+      "sha256": "4dc907ea5a8801072e28d0f421db1bfe73dfc30eb448fe46f4fa7a9a1f778091",
+      "expected_sha256": "4dc907ea5a8801072e28d0f421db1bfe73dfc30eb448fe46f4fa7a9a1f778091",
+      "passes": true
+    },
+    {
+      "table": "pm_prices.csv",
+      "origin": "capsule input",
+      "rows": 175054,
+      "expected_rows": 175054,
+      "columns_match": true,
+      "bytes": 98258867,
+      "sha256": "145dc042cd7f77f9e2fde8f94e6e646bd90c959b16f69641f974a8d35690e0a1",
+      "expected_sha256": "145dc042cd7f77f9e2fde8f94e6e646bd90c959b16f69641f974a8d35690e0a1",
+      "passes": true
+    },
+    {
+      "table": "registry.csv",
+      "origin": "byte-identical alias of derived creation_events",
+      "rows": 367373,
+      "expected_rows": 367373,
+      "columns_match": true,
+      "bytes": 607586242,
+      "sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+      "expected_sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+      "passes": true
+    },
+    {
+      "table": "token_expectations_at_creation.csv",
+      "origin": "derived table",
+      "rows": 6156902,
+      "expected_rows": 6156902,
+      "columns_match": true,
+      "bytes": 2856616970,
+      "sha256": "d719a0e5f7e850c4c2dea1f7522fbd98e45ef97aff27005db4b09ade8b5a2dcb",
+      "expected_sha256": "d719a0e5f7e850c4c2dea1f7522fbd98e45ef97aff27005db4b09ade8b5a2dcb",
+      "passes": true
+    },
+    {
+      "table": "token_id_crosswalk.csv",
+      "origin": "derived table",
+      "rows": 4668,
+      "expected_rows": 4668,
+      "columns_match": true,
+      "bytes": 756710,
+      "sha256": "4813392ae3b170b31a22b5da0631e77ea51c6083c07583df723c88cea1d85560",
+      "expected_sha256": "4813392ae3b170b31a22b5da0631e77ea51c6083c07583df723c88cea1d85560",
+      "passes": true
+    },
+    {
+      "table": "token_metadata_status.csv",
+      "origin": "derived table",
+      "rows": 367373,
+      "expected_rows": 367373,
+      "columns_match": true,
+      "bytes": 68974841,
+      "sha256": "7557d2bdceb3c334a3bd54ba00ed93b520c49484dd244532e513fe7cff709d47",
+      "expected_sha256": "7557d2bdceb3c334a3bd54ba00ed93b520c49484dd244532e513fe7cff709d47",
+      "passes": true
+    }
+  ],
+  "byte_identical": 15,
+  "meets_all_table_criteria": 15
+}
