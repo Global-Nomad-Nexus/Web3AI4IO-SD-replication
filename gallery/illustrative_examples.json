@@ -1,0 +1,55 @@
+{
+  "evidence_class": "deterministic teaching values; no token, pool or platform measurements",
+  "prediction": {
+    "target": "any qualifying trade at token age [29,30) days",
+    "bins": [
+      {
+        "forecast": 0.1,
+        "active": 2,
+        "total": 20
+      },
+      {
+        "forecast": 0.3,
+        "active": 4,
+        "total": 20
+      },
+      {
+        "forecast": 0.5,
+        "active": 8,
+        "total": 20
+      },
+      {
+        "forecast": 0.7,
+        "active": 14,
+        "total": 20
+      },
+      {
+        "forecast": 0.9,
+        "active": 16,
+        "total": 20
+      }
+    ]
+  },
+  "did": {
+    "hours": [
+      -3,
+      -2,
+      -1,
+      1
+    ],
+    "event": "0; periods -3 to -1 precede the notice, +1 follows it",
+    "unit": "trades per pool-hour",
+    "exposed": [
+      6,
+      7,
+      8,
+      6
+    ],
+    "comparison": [
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

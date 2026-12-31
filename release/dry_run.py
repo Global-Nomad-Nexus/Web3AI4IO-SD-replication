@@ -91,6 +91,9 @@ def build(args, package, work):
                 raise ValueError(f"Row count mismatch: {name}")
         expected.add(target.relative_to(package))
     subprocess.run([sys.executable, str(HERE / "build_metadata.py"), "--out", str(package)], check=True)
+    for filename in ("README.md", "croissant.json", "rai_metadata.json"):
+        if (package / filename).read_bytes() != (HERE / "metadata" / filename).read_bytes():
+            raise ValueError(f"Checked-in metadata differs from the staged package: {filename}")
     auditdir = package / "metadata"
     auditdir.mkdir(exist_ok=True)
     shutil.copyfile(HERE / "rights_manifest.csv", auditdir / "rights_manifest.csv")

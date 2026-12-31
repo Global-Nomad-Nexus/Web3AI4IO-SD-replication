@@ -85,6 +85,13 @@ def prepare(core, ecosystem):
         "series": cpi["series"], "reference_month": cpi["observation_date"][:7],
         "public_utc": cpi["release_embargo_end_utc"], "url": cpi["source_url"]
     }
+    with Path(__file__).with_name("calendar_inputs.csv").open(encoding="utf-8", newline="") as f:
+        calendar = {row["id"]: row for row in csv.DictReader(f)}
+    plan = calendar["planned_ecosystem"]
+    if plan["start_utc"] or plan["evidence_class"] != "planned" or plan["kind"] != "planned_target":
+        raise ValueError("The future ecosystem endpoint has no frozen observations")
+    if any(calendar[k]["evidence_class"] != "frozen" for k in ("cohort", "bridge", "cpi")):
+        raise ValueError("Creation, bridge and CPI examples require frozen evidence")
     return days, {"source_revision": SOURCE_REVISION, "cpi_release": cpi_release,
             "fee_mentions": rules, "contextual_mappings": network, "event_example": event}
 

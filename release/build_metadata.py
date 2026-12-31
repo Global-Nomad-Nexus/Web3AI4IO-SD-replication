@@ -79,7 +79,18 @@ FIELD_COLUMNS = {
     "component": "Study component.", "path": "Canonical study table path.",
     "field": "Column heading exactly as stored.", "reader_type": "Type used by the CSV reader profile.",
     "description": "Meaning or source definition of the field.", "key_part": "Membership in the row identifier.",
-    "missing_value": "How to interpret empty fields, including the relevant coverage or state records."
+    "missing_value": "How to interpret empty fields, including the relevant coverage or state records.",
+    "interpretive_type": "Scientific interpretation of a stored value, including date or flag encodings.",
+    "dictionary_evidence": "Frozen source of the variable definitions.",
+    "scope_evidence": "Frozen source of the table scope.",
+    "frequency": "Native sampling, event or documentary cadence of the table.",
+    "unit": "Physical, economic or representational unit at the stated row scope.",
+    "field_clock": "Meaning of the field's time or the clock of its parent table.",
+    "sample_scope": "Observed population or covered calendar interval of the source table.",
+    "range_kind": "Whether the value domain is measured, defined by design, or left unasserted.",
+    "value_domain": "Range or constraint with its source qualification.",
+    "example": "A representative observation, published aggregate, or illustrative format.",
+    "example_status": "How the example was obtained and whether it is a measurement."
 }
 
 def write_json(path, value):
@@ -126,6 +137,13 @@ def generate(out):
         raise ValueError("The schema, rights ledger and inventory must describe the same 42 tables")
     meta = out/"metadata"
     meta.mkdir(parents=True, exist_ok=True)
+    with (HERE / "variable_dictionary.csv").open(encoding="utf-8", newline="") as handle:
+        guide = list(csv.DictReader(handle))
+    profile = {(r["component"], r["table"], r["field"]): r for r in guide}
+    declared = {(t["component"], t["path"], name) for t in schema for name, _, _ in t["fields"]}
+    if len(guide) != len(declared) or set(profile) != declared:
+        raise ValueError("The variable dictionary must cover every declared field exactly once")
+    extra = ("interpretive_type", "dictionary_evidence", "scope_evidence", "frequency", "unit", "field_clock", "sample_scope", "range_kind", "value_domain", "example", "example_status")
     cat, field_rows, items, configs = [], [], [], []
     for t in schema:
         c, path = t["component"], t["path"]
@@ -137,10 +155,10 @@ def generate(out):
                         canonical_sha256=manifest[c,path]["canonical_sha256"], decision=row["decision"],
                         allow_canonical_csv=row["allow_canonical_csv"], package_path=rel, alias_of=manifest[c,path]["alias_of"]))
         for name, typ, desc in t["fields"]:
-            missing=("Empty or missing fields require the coverage/state or match-reason column for interpretation."
-                     if c=="core" else "An empty field denotes unavailable or inapplicable information in the frozen source.")
-            field_rows.append(dict(component=c,path=path,field=name,reader_type=typ,description=desc,
-                                   key_part="yes" if name in t["key"] else "no",missing_value=missing))
+            entry = profile[c,path,name]
+            field_rows.append(dict(component=c,path=path,field=name,reader_type=typ,description=entry["definition"],
+                                   key_part="yes" if name in t["key"] else "no",missing_value=entry["missing"],
+                                   **{k:entry[k] for k in extra}))
         if admitted:
             ident=slug(c+"-"+path.removesuffix(".csv"))
             distribution,record=resource(out,rel,ident,t["unit"],t["fields"],t["key"])
@@ -168,7 +186,7 @@ def generate(out):
     doc={"@context":CONTEXT,"@type":"sc:Dataset","@id":"catalogue-edition",
         "conformsTo":["http://mlcommons.org/croissant/1.1","http://mlcommons.org/croissant/RAI/1.0"],
         "name":TITLE,"description":desc,"url":GH,"license":GH+"/blob/main/release/rights_manifest.csv",
-        "dateCreated":"2027-01-01","datePublished":"2027-01-01","version":"1.0.0-rc.1",
+        "dateCreated":"2027-01-01","datePublished":"2027-01-01","version":"1.0.0-rc.2",
         "creator":[{"@type":"sc:Person","name":n} for n in ["Shilin Ou","Yutian Wang","Luyao Zhang","Xuewen Yu","Lingfang Li","Lin William Cong"]],
         "citeAs":TITLE+". Study source 379fa57b. Use the component terms and source attributions in metadata/rights_manifest.csv.",
         "keywords":["token issuance","market formation","research data governance"],

@@ -40,10 +40,23 @@ def build(target):
     for stamp, name in zip(instants, ("bridge", "cpi")):
         if stamp != public_time(events[name]["start_utc"]):
             raise ValueError("Calendar disagrees with source record")
+    planned = events["planned_ecosystem"]
+    if planned["evidence_class"] != "planned" or planned["kind"] != "planned_target":
+        raise ValueError("Ecosystem extension must retain its planned status")
+    with (ROOT / "frozen_ecosystem_coverage.csv").open(encoding="utf-8", newline="") as f:
+        windows = list(csv.DictReader(f))
+    if len({row["table"] for row in windows}) != 27:
+        raise ValueError("Coverage list must describe all 27 frozen ecosystem tables")
+    coverage_html = "".join(
+        f"<tr><td>{escape(row['table'])}</td><td>{escape(row['time_meaning'])}</td>"
+        f"<td>{escape(row['frozen_dates_inclusive_unless_timestamp'])}</td></tr>"
+        for row in windows
+    )
     options = "".join(f'<option>{escape(day)}</option>' for day in rows)
     template = (ROOT / "reader_template.html").read_text(encoding="utf-8")
     payload = json.dumps({"rows": rows, "instants": instants}, separators=(",", ":"))
-    target.write_text(template.replace("__DAYS__", options).replace("__DATA__", payload),
+    target.write_text(template.replace("__DAYS__", options).replace("__DATA__", payload)
+                      .replace("__COVERAGE__", coverage_html).replace("__TARGET__", escape(planned["display_range"])),
                       encoding="utf-8")
 
 

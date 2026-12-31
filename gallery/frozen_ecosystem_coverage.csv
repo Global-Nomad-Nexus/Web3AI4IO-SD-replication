@@ -1,0 +1,28 @@
+table,time_meaning,frozen_dates_inclusive_unless_timestamp,scope
+base/layer2/chain_metrics.csv,market and network observations,2026-10-01 to 2026-10-21,"Hourly spot records, derived hourly quantities, or Base daily provider metrics."
+base/layer2/eth_usdc_binance_hourly.csv,market and network observations,2026-10-01 to 2026-10-21,"Hourly spot records, derived hourly quantities, or Base daily provider metrics."
+base/layer3/news_facts.csv,selection window,2026-10-01 to 2026-10-21,"Selected facts. Individual publication, update and event dates may differ."
+base/layer4/mechanism-facts.csv,document snapshots,2025-11-07 and 2026-10-23 snapshots,Selected contracts and configurations. Dates do not establish on-chain activation.
+base/layer4/version_timeline.csv,document snapshots,2025-11-07 and 2026-10-23 snapshots,Selected contracts and configurations. Dates do not establish on-chain activation.
+bsc/layer2/bnb_usdc_binance_hourly.csv,market and network observations,2026-10-01 to 2026-10-21,"Hourly spot records, derived hourly quantities, or Base daily provider metrics."
+bsc/layer2/bnb_usdc_price_metrics_hourly.csv,market and network observations,2026-10-01 to 2026-10-21,"Hourly spot records, derived hourly quantities, or Base daily provider metrics."
+bsc/layer3/news_facts.csv,selection window,2026-10-05 to 2026-10-17,Selected reports or publications. Record-level time precision varies.
+bsc/layer4/four_meme_mechanisms.csv,versioned documents,record-specific,Confirmed mechanism records in the source inventory; each document carries its own scope.
+bsc/layer4/four_meme_timeline.csv,source dates,2024-09-19 to 2026-02-13,Six selected source dates with distinct meanings; not continuous coverage.
+shared/layer5/binance_spot_daily.csv,daily market context,2026-09-01 to 2026-10-27,Common daily date bounds. Definitions and units are provider-specific.
+shared/layer5/bls_initial_release.csv,BLS reference months,2026-01 through 2026-09,Reference month differs from the release time. The September CPI release occurred on 14 October.
+shared/layer5/coinmetrics_assets_daily.csv,daily market context,2026-09-01 to 2026-10-27,Common daily date bounds. Definitions and units are provider-specific.
+shared/layer5/coinspectrum_assets.csv,source snapshot,2026-10-13T20:21:22.724Z,Source generation timestamp. Capture date is a separate field.
+shared/layer5/coinspectrum_global.csv,source snapshot,2026-10-13T20:21:22.724Z,Source generation timestamp. Capture date is a separate field.
+shared/layer5/crypto_global.csv,daily market context,2026-09-01 to 2026-10-27,Common daily date bounds. Definitions and units are provider-specific.
+shared/layer5/macro_observations.csv,mixed series and frequencies,2026-01 through 2026-10 snapshot,Daily EFFR and monthly BLS reference periods. Use series-specific publication information.
+shared/layer5/treasury_10y.csv,daily Treasury observations,2026-01-02 to 2026-10-27,US Treasury observation dates.
+solana/layer2/raydium_pool_liquidity_daily.csv,market observations,2026-10-01 to 2026-10-24,Hourly SOL candles or daily liquidity in one pool.
+solana/layer2/rpc_hourly_sample_selection.csv,sampled network activity,2026-10-08 to 2026-10-17,UTC hours and finalized block samples.
+solana/layer2/rpc_transaction_count_sample_blocks.csv,sampled network activity,2026-10-08 to 2026-10-17,UTC hours and finalized block samples.
+solana/layer2/rpc_transaction_counts_hourly.csv,sampled network activity,2026-10-08 to 2026-10-17,UTC hours and finalized block samples.
+solana/layer2/sol_usdt_binance_hourly.csv,market observations,2026-10-01 to 2026-10-24,Hourly SOL candles or daily liquidity in one pool.
+solana/layer3/news_facts.csv,selection window,2026-10-05 to 2026-10-17,Selected reports or publications. Record-level time precision varies.
+solana/layer4/mechanism-facts-window-l2.csv,documentary view,2026-10-01 to 2026-10-24,Includes a previous baseline per rule.
+solana/layer4/mechanism-facts-window-l3.csv,documentary view,2026-10-05 to 2026-10-17,Includes a previous baseline per rule.
+solana/layer4/mechanism-facts.csv,document dates,2024-01 through 2026-10,"Selected records. This time span describes evidence dates, not continuous effectiveness."

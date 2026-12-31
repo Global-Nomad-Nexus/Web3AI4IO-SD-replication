@@ -59,7 +59,7 @@
   "license": "https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/release/rights_manifest.csv",
   "dateCreated": "2027-01-01",
   "datePublished": "2027-01-01",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "creator": [
     {
       "@type": "sc:Person",
@@ -394,7 +394,7 @@
       "description": "One field definition per column per study table.",
       "encodingFormat": "text/csv",
       "contentUrl": "metadata/fields.csv",
-      "sha256": "03ce9636704a2dc12999d1a6566fa22568b7a367efdbc5db99e59ca3c06d2375"
+      "sha256": "1a72fc0780c057499e972146796f2872a9c4cd0ff5cdd3a48d2431c13d549d54"
     }
   ],
   "recordSet": [
@@ -3700,6 +3700,171 @@
             },
             "extract": {
               "column": "missing_value"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/interpretive-type",
+          "name": "interpretive_type",
+          "description": "Scientific interpretation of a stored value, including date or flag encodings.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "interpretive_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/dictionary-evidence",
+          "name": "dictionary_evidence",
+          "description": "Frozen source of the variable definitions.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "dictionary_evidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/scope-evidence",
+          "name": "scope_evidence",
+          "description": "Frozen source of the table scope.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "scope_evidence"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/frequency",
+          "name": "frequency",
+          "description": "Native sampling, event or documentary cadence of the table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "frequency"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/unit",
+          "name": "unit",
+          "description": "Physical, economic or representational unit at the stated row scope.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "unit"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/field-clock",
+          "name": "field_clock",
+          "description": "Meaning of the field's time or the clock of its parent table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "field_clock"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/sample-scope",
+          "name": "sample_scope",
+          "description": "Observed population or covered calendar interval of the source table.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "sample_scope"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/range-kind",
+          "name": "range_kind",
+          "description": "Whether the value domain is measured, defined by design, or left unasserted.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "range_kind"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/value-domain",
+          "name": "value_domain",
+          "description": "Range or constraint with its source qualification.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "value_domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/example",
+          "name": "example",
+          "description": "A representative observation, published aggregate, or illustrative format.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "example"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "field-catalogue/example-status",
+          "name": "example_status",
+          "description": "How the example was obtained and whether it is a measurement.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "files/field-catalogue"
+            },
+            "extract": {
+              "column": "example_status"
             }
           }
         }

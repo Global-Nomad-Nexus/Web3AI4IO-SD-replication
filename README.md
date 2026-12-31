@@ -2,7 +2,7 @@
 
 Replication code for *A five-layer data resource for token launches across three blockchain ecosystems*. The October 2026 creation cohort contains 367,373 launches on Pump.fun (Solana), Clanker (Base) and Four.meme V2 (BNB Smart Chain). The five layers connect launch records to market and network activity, dated news, platform rules and macroeconomic series. Each layer has its own observation dates. First trades and day-30 activity require additional follow-up.
 
-[Manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper) · [Frozen source, 379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) · [Table inventory](release/table_manifest.csv) · [Data governance and permissions](release/governance.md)
+[Manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper) · [Frozen source, 379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) · [Table inventory](release/table_manifest.csv) · [Variable dictionary](release/variable_dictionary.csv) · [Data governance and permissions](release/governance.md)
 
 The [prospective 210-address pilot](release/trade-followup.md) specifies how to adjudicate venue links, first trades and observation gaps before choosing a follow-up route.
 

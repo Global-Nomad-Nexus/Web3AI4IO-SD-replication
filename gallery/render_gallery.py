@@ -16,16 +16,10 @@ from datetime import datetime
 
 
 SOURCE = Path(__file__).resolve().parent
-CALENDAR_WIDTH = 7.42
-CALENDAR_HEIGHT = 3.0
-PANEL_HEADINGS = [
-    ("A2", "Measurement", "How concentrated is issuance?"),
-    ("B", "Explanation · text", "How often do rules mention fees?"),
-    ("C", "Explanation · network", "Which chains share market context?"),
-    ("D", "Prediction", "Will a token still trade at day 30?"),
-    ("E", "Causal inference · DiD", "Did changes differ by prior exposure?"),
-    ("F", "Optimization · RL", "How could a fee policy respond?"),
-]
+CALENDAR_WIDTH = 6.50
+CALENDAR_HEIGHT = 1.52
+PANEL_WIDTH = 3.13
+PANEL_HEIGHT = 1.68
 
 
 def read_aggregates():
@@ -68,38 +62,39 @@ def save_views(fig, output_directory, stem, title):
 def render(output_directory):
     output_directory.mkdir(parents=True, exist_ok=True)
     data = read_aggregates()
-
-    gallery_width, gallery_height = 7.72, 9.25
-    gallery = plt.figure(figsize=(gallery_width, gallery_height))
-    left_margin = (gallery_width - CALENDAR_WIDTH) / 2
-    top_margin = 0.14
-    calendar_bottom = gallery_height - top_margin - CALENDAR_HEIGHT
-    draw_timeline(gallery, [left_margin / gallery_width, calendar_bottom / gallery_height,
-                            CALENDAR_WIDTH / gallery_width, CALENDAR_HEIGHT / gallery_height])
-    grid = gallery.add_gridspec(
-        3, 2, left=left_margin / gallery_width, right=1 - left_margin / gallery_width,
-        top=(calendar_bottom - 0.15) / gallery_height, bottom=0.02,
-        wspace=0.12, hspace=0.11)
-    axes = [gallery.add_subplot(cell) for cell in grid]
-    for i, (ax, heading) in enumerate(zip(axes, PANEL_HEADINGS)):
-        panels.heading(ax, *heading, observed=(i < 3))
-    a2, b, c, d, e, f = axes
-    panels.draw_concentration(a2, data)
-    panels.draw_text(b, data)
-    panels.draw_network(c, data)
-    panels.draw_prediction(d)
-    panels.draw_did(e, data)
-    panels.draw_rl(f)
-    save_views(gallery, output_directory, "fig_reuse_gallery",
-               "Six research uses of the three-platform token launch dataset")
-    plt.close(gallery)
-
-    calendar = plt.figure(figsize=(CALENDAR_WIDTH + .32, CALENDAR_HEIGHT + .16))
-    draw_timeline(calendar, [.16 / (CALENDAR_WIDTH + .32), .08 / (CALENDAR_HEIGHT + .16),
-                             CALENDAR_WIDTH / (CALENDAR_WIDTH + .32), CALENDAR_HEIGHT / (CALENDAR_HEIGHT + .16)])
-    save_views(calendar, output_directory, "event_calendar",
-               "Event and observation calendar for the October 2026 demonstration cohort")
-    plt.close(calendar)
+    fixture = json.loads((SOURCE / "illustrative_examples.json").read_text(encoding="utf8"))
+    drawings = {
+        "A1": draw_timeline,
+        "A2": lambda ax: panels.concentration(ax, data),
+        "B": lambda ax: panels.fee_language(ax, data),
+        "C": lambda ax: panels.context_sankey(ax, data),
+        "D": lambda ax: panels.prediction(ax, fixture),
+        "E": lambda ax: panels.did(ax, fixture),
+        "F": panels.rl_feedback,
+    }
+    directory=output_directory / "panels"
+    directory.mkdir(exist_ok=True)
+    for name, draw in drawings.items():
+        size=(CALENDAR_WIDTH,CALENDAR_HEIGHT) if name=="A1" else (PANEL_WIDTH,PANEL_HEIGHT)
+        frame=plt.figure(figsize=size)
+        draw(frame.add_axes([.015,.044,.97,.944]))
+        save_views(frame,directory,name,name+" · Launch research gallery")
+        if name=="A1":
+            save_views(frame,output_directory,"event_calendar","Event and information calendar")
+        plt.close(frame)
+    # Independent proof of the composition. The publication plate is exported
+    # from the editable diagrams.net page with these same seven SVG panels.
+    w, h=6.64,7.22
+    full=plt.figure(figsize=(w,h))
+    margins=[.075,.07]; x0,y0=margins
+    def add(name,x,top,width,height):
+        a=full.add_axes([(x+.015*width)/w,(h-top-height+.044*height)/h,.97*width/w,.944*height/h])
+        drawings[name](a)
+    add("A1",x0,y0,CALENDAR_WIDTH,CALENDAR_HEIGHT)
+    for i,n in enumerate(["A2","B","C","D","E","F"]):
+        add(n,x0+(i%2)*(PANEL_WIDTH+.24),1.72+(i//2)*1.81,PANEL_WIDTH,PANEL_HEIGHT)
+    save_views(full,output_directory,"gallery_proof","Six research uses of the launch data")
+    plt.close(full)
 
 
 if __name__ == "__main__":

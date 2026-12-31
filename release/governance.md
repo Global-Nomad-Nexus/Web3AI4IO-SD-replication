@@ -2,6 +2,8 @@
 
 The [table manifest](table_manifest.csv) fixes the name, row count, canonical CSV SHA-256 and origin of each of the 42 files. The creation-events file is an alias of the registry. The same token must be counted once across these two representations. The [core field dictionary](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/pilots/shilin_v2/reproduction/p4_sealed/data_dictionary.csv) and [ecosystem field dictionary](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/blob/379fa57b7a29d1a69693ab3b8d17f3943933acb8/ecosystem-context/metadata/fields.csv) document the names, units and meanings under this version.
 
+The [combined variable dictionary](variable_dictionary.csv) covers all 511 table fields. The [reading guide](variable_dictionary.md) explains how to compare observation frequencies, interpret units and reproduce the field examples.
+
 ## Aligning observations
 
 | Research object | Key and clock | Interpretation |

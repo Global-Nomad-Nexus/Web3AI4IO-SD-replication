@@ -1,0 +1,134 @@
+field	definition
+P3_creation_event_id	Reconstructed creation event to which the historical Solana record was linked.
+P3_native_path	Instruction position recorded by the reconstructed decoder.
+active_snapshot	Market activation flag in the retained snapshot.
+activity_scope	Coverage to which the recorded market activity applies.
+actual_close_at_utc	Actual market closure time recorded by the provider, where known.
+actual_completed_at_utc	Observed completion time of the checkpoint collection operation.
+actual_request_completed_at_utc	Recorded completion of the individual metadata request.
+actual_request_started_at_utc	Recorded start of the individual metadata request.
+applicable_chain_keys	Chain scopes to which the reviewed contextual relation applies.
+asset_id_raw	Outcome asset identifier in the provider's native representation.
+asset_id_type	Provider identifier scheme used for the outcome asset.
+block_hash	Native block identity for the creation transaction.
+block_height_or_slot	Native block height on an EVM chain, or slot on Solana.
+bucket_end_utc	End of the source price interval.
+bucket_start_utc	Start of the source price interval.
+candidate_id	Study identifier for one discovered topic–market candidate.
+category	Search-topic classification assigned to the candidate.
+closed_snapshot	Market closure flag at the recorded provider snapshot.
+cohort_id	Study label for the declared creation cohort.
+condition_id	Provider condition identifier for the market.
+conflicting_fields	Fields for which old and reconstructed event identities disagreed, where present.
+created_at_api_utc	Market creation time reported by the platform API.
+creation_coverage_status	Assessment of whether the underlying issuance interval was covered.
+creation_tx_hash_or_signature	Hash or signature of the chain transaction containing the creation operation.
+creator_role_definition	Protocol-specific account role from which the creator address was taken.
+current_activity_not_used_as_historical	Flag recording that retrieved current activity was excluded as a historical measurement.
+decoder_version	Version of the decoder used to interpret native evidence.
+delay_from_creation_seconds	Elapsed time between token creation and the recorded checkpoint observation.
+discovery_mode	Acquisition route used to identify the creation.
+earliest_allowed_at_utc	Earliest allowed observation time under the checkpoint protocol.
+eligible_for_asof	Whether the observation can enter an as-of comparison under the recorded timing rules.
+event_id	Provider event identifier grouping one or more markets.
+evidence_ref	Locator for the archived evidence used in mapping review.
+evidence_scope	Scope of native evidence retained for this creation.
+evidence_status	Status of retained evidence for the scheduled checkpoint.
+execution_status	Native success or failure status evaluated by the creation decoder.
+expectation_at_day_start	Eligible prediction-market price attached at the daily anchor, if observed.
+expectation_link_id	Identity of a token-to-outcome matching attempt.
+feature_readiness	Status describing eligibility of the linked price for use at the anchor.
+fee_payer	Native account attributed with paying the creation transaction fee, where applicable.
+field_state	Checkpoint-level status of extraction of the tracked metadata fields.
+historical_activity_status	Availability of historical trading-activity evidence for the market.
+historical_body_status	Availability status of the original response body in the historical archive.
+historical_metadata_status	Coverage of the creation in the archived metadata follow-up.
+historical_plan_created	Whether a historical metadata follow-up plan was recorded for the token.
+history_resolution_seconds	Price-history bucket duration selected in the reviewed mapping.
+history_selection	Decision on selection for detailed price-history retrieval.
+in_formal_creation_cohort	Whether the historical metadata record corresponds to the reconstructed creation cohort.
+initial_attributes_json	Serialized attributes in the creation record at issuance.
+initial_metadata_uri	Metadata location declared at creation.
+initial_metadata_uri_status	Availability or parse status of the declared initial metadata location.
+initial_name	Token name in the native creation record, where available.
+initial_symbol	Token symbol in the native creation record, where available.
+inner_instruction_path	Position of a nested instruction inside the Solana transaction.
+instruction_commitment_evidence_ref	Locator for evidence that the decoded creation instruction took effect.
+is_settlement_point	Whether the source record is a terminal settlement point rather than a price interval.
+json_pointer	Path locating the selected attribute in the original metadata structure.
+legacy_creation_event_id	Event identifier recorded by the historical collection.
+legacy_native_path	Native instruction position recorded by the historical collection.
+link_type	Type of contextual relationship between the outcome and its target.
+log_index	Ordinal position of the EVM log in its native record.
+market_id	Provider market identifier.
+market_snapshot_id	Study identity of one market at its retrieval snapshot.
+match_assessment_id	Identifier for one evaluation of a candidate token–mapping relationship.
+match_status	Outcome of the as-of eligibility evaluation.
+metadata_observation_id	Identifier for one field observation within a metadata request.
+native_block_raw_ref	Locator for the archived block evidence.
+native_id_type_verification	Status of the evidence for the native outcome-identity scheme.
+native_instruction_path	Ordinal position or chain-specific path of the native instruction.
+native_receipt_raw_ref	Locator for the archived transaction or receipt evidence.
+opened_at_utc	Market opening time documented for this snapshot.
+outcome_index	Native position of the outcome in its market.
+outcome_label	Outcome label supplied by the prediction market.
+outcomes_json	Provider outcomes serialized as JSON in the candidate record.
+outer_instruction_index	Ordinal position of the outer Solana instruction in its transaction.
+parse_state	Status of parsing the metadata response at this checkpoint.
+parser_version	Version of the metadata parser that produced the field observation.
+platform_version_id	Protocol program or factory version under which the token was created.
+pm_market_key	Canonical prediction-market key used by the study.
+presence	Whether the tracked field was present in the archived observation.
+price_definition_status	What the source establishes about the calculation of the historical price.
+price_observation_id	Study identifier of the provider price observation.
+price_unit	Provider price scale for the outcome.
+primary_reason	Recorded reason for accepting or withholding a token–mapping match.
+program_or_factory_address	Native program or factory matched by the creation decoder.
+protocol_version_native	Source representation of the market protocol version.
+question	Market question text supplied by the provider.
+raw_ref	Internal locator for the retained source object, where available.
+request_state	Status of the planned retrieval request.
+required	Whether this checkpoint was required by the collection plan.
+resolution_result	Final outcome recorded in the retrieved market snapshot, if resolved.
+resolution_seconds	Duration of a price bucket, or zero for a settlement point.
+resolution_state_snapshot	Resolution state recorded at market retrieval.
+resolved_at_utc	Provider's recorded market resolution time.
+response_sha256	Digest of the metadata response bytes when available.
+review_status	Outcome of the source selection or semantic review for this record.
+reviewed_by	Recorded reviewer or review-procedure identifier.
+rule_known_from_utc	Earliest time the mapping procedure can establish that the rule was known.
+rule_snapshot_ref	Evidence locator for the rules consulted in mapping review.
+rules_historical_revision_status	Availability status of a historical rule revision record.
+rules_ref	Locator for the rules retained for the market.
+rules_sha256	Digest of the retained market-rule representation.
+rules_snapshot_at_utc	Time when the market rules were captured.
+schedule_state	Status of the checkpoint in the archived schedule.
+scheduled_at_utc	Planned time for the metadata observation.
+scheduled_close_at_utc	Prospective deadline recorded for the market.
+semantic_valid_from_utc	Start of the reviewed interval over which the mapping applies.
+semantic_valid_to_utc	End of the reviewed interval over which the mapping applies.
+settlement_network	Network recorded for settlement of the market.
+signature_same	Whether the transaction signatures in the historical and reconstructed records agreed.
+slug	Provider's readable market identifier.
+snapshot_at_utc	Time of the archived market or activity snapshot.
+source_id	Identifier of the upstream source used for this record.
+source_ref	Reference to the historical record from which the field summary was obtained.
+source_release	Version label of the original archived data collection.
+source_retrieved_at_utc	Time the original source material was retrieved.
+source_timestamp_utc	Provider timestamp for the price point, interpreted under its bucket convention.
+status	Outcome of the token–mapping eligibility assessment.
+target_id	Identifier of the target to which the contextual mapping applies.
+target_type	Level of the target to which the contextual mapping applies.
+time_basis	Clock used to determine the scheduled metadata checkpoint.
+time_semantics_status	Status of the source time and its interpretation for an as-of price join.
+timing_state	Checkpoint status with respect to its scheduled time.
+token_address_canonical	Chain-specific normalized token address used to construct the cross-table identity.
+token_address_raw	Token address exactly as represented in the native creation evidence.
+topic	Study search topic or market classification.
+transaction_format_version	Transaction encoding version recorded by the decoder.
+transaction_index	Ordinal position of the transaction in its block where available.
+tx_sender_or_signer	Native account that sent or signed the transaction.
+uncertainty	Uncertainty recorded by the study reviewer for a contextual mapping.
+uri	Metadata location recorded for the observation.
+utc_day	Calendar day in UTC used for indexing daily records.
+value_type	Type recorded for the extracted JSON field.

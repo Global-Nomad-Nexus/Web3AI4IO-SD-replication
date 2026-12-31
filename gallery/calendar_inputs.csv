@@ -1,10 +1,11 @@
-id,label,kind,start_utc,end_exclusive_utc,display_range,evidence
-daily_crypto,L5   Shared crypto series · daily,interval,2026-09-01T00:00Z,2026-10-28T00:00Z,1 Sep – 27 Oct,shared/layer5/binance_spot_daily.csv
-sol_market,L2   SOL market prices · hourly,interval,2026-10-01T00:00Z,2026-10-25T00:00Z,1–24 Oct,solana/layer2/sol_usdt_binance_hourly.csv
-evm_market,L2   ETH and BNB prices · hourly,interval,2026-10-01T00:00Z,2026-10-22T00:00Z,1–21 Oct,base/layer2/eth_usdc_binance_hourly.csv and bsc/layer2/bnb_usdc_binance_hourly.csv
-base_news,L3   Base · news selection window,interval,2026-10-01T00:00Z,2026-10-22T00:00Z,1–21 Oct,Methods appendix Layer 3
-other_news,L3   Solana and BNB · news selection,interval,2026-10-05T00:00Z,2026-10-18T00:00Z,5–17 Oct,Methods appendix Layer 3
-cohort,L1   Launches · all three venues,interval,2026-10-08T00:00Z,2026-10-15T00:00Z,8–14 Oct,formal_20261008_15_v6/reports/creation_coverage.csv
-bridge,Base bridge withdrawal notice,event,2026-10-09T13:48:04.839Z,,9 Oct · 13:48 UTC,base/layer3/news_facts.csv BASE-NEWS-007
-cpi,US September CPI release,event,2026-10-14T12:30Z,,14 Oct · 12:30 UTC,shared/layer5/bls_initial_release.csv
-panel,Issuance panel · three venues,interval_detail,2026-10-08T13:48Z,2026-10-10T13:48Z,8 Oct 13:48 – 10 Oct 13:48 UTC,verified registry grouped by UTC minute around first public bridge notice
+id,label,kind,start_utc,end_exclusive_utc,display_range,evidence,evidence_class
+daily_crypto,L5   Shared crypto series · daily,interval,2026-09-01T00:00Z,2026-10-28T00:00Z,1 Sep – 27 Oct,shared/layer5/binance_spot_daily.csv,frozen
+sol_market,L2   SOL market prices · hourly,interval,2026-10-01T00:00Z,2026-10-25T00:00Z,1–24 Oct,solana/layer2/sol_usdt_binance_hourly.csv,frozen
+evm_market,L2   ETH and BNB prices · hourly,interval,2026-10-01T00:00Z,2026-10-22T00:00Z,1–21 Oct,base/layer2/eth_usdc_binance_hourly.csv and bsc/layer2/bnb_usdc_binance_hourly.csv,frozen
+base_news,L3   Base · news selection window,interval,2026-10-01T00:00Z,2026-10-22T00:00Z,1–21 Oct,Methods appendix Layer 3,frozen
+other_news,L3   Solana and BNB · news selection,interval,2026-10-05T00:00Z,2026-10-18T00:00Z,5–17 Oct,Methods appendix Layer 3,frozen
+cohort,L1   Launches · all three venues,interval,2026-10-08T00:00Z,2026-10-15T00:00Z,8–14 Oct,formal_20261008_15_v6/reports/creation_coverage.csv,frozen
+bridge,Base bridge withdrawal notice,event,2026-10-09T13:48:04.839Z,,9 Oct · 13:48 UTC,base/layer3/news_facts.csv BASE-NEWS-007,frozen
+cpi,US September CPI release,event,2026-10-14T12:30Z,,14 Oct · 12:30 UTC,shared/layer5/bls_initial_release.csv,frozen
+panel,Issuance panel · three venues,interval_detail,2026-10-08T13:48Z,2026-10-10T13:48Z,8 Oct 13:48 – 10 Oct 13:48 UTC,verified registry grouped by UTC minute around first public bridge notice,frozen
+planned_ecosystem,Proposed ecosystem follow-up cutoff,planned_target,,2027-01-01T00:00Z,through 31 Dec 2026 UTC,Prospective study design. Date-specific coverage must be established separately for each source.,planned
