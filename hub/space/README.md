@@ -1,0 +1,20 @@
+---
+title: Web3AI4IO Market Observatory
+emoji: 🧭
+colorFrom: green
+colorTo: blue
+sdk: static
+app_file: index.html
+pinned: false
+short_description: Explore entry, trading and participation across three chains
+---
+
+# Web3AI4IO Market Observatory
+
+[Data and dictionaries](https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data) · [Source and replication](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/hub) · [Reading guide](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/gallery/FIGURES.md)
+
+Start at Figure 4. Toggle launches and address–hour links. Move to individual evolution to compare daily trading with cumulative trading. Switch to environmental change and inspect the two public events. Use the 2D view for accurate comparisons and read the underlying table. Each view has a classroom question and CSV export. 中文按钮切换到中文，图例可隐藏和恢复序列。
+
+Figures 1 and 2 describe issuance and token lives. Figure 3 asks which events count as trades. Figure 4 compares the three data products. Figure 5 lets students choose a discipline. Figure 6 distinguishes observed comparisons from proposed inference and optimisation. Schematic paths convey order only. An event window does not identify a causal effect.
+
+The single HTML file contains the teaching aggregates and works offline. No third-party scripts, wallets, API keys or visitor data are required. Browser links to private data require authorised access. See the dataset's file-level attribution and access conditions. Cite the Web3AI4IO authors and the revision used. No licence for underlying third-party records is implied.

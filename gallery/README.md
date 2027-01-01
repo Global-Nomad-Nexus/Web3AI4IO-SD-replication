@@ -2,7 +2,7 @@
 
 **Current edition** · [Figure guide](FIGURES.md) · [Rebuild the figures](current/README.md) · [Interdisciplinary measurement](current/fig_reuse_gallery.pdf) · [Five modes of inquiry](current/fig_inquiry_examples.pdf)
 
-The current Figure 5 separates five disciplinary views. Figure 6 presents the event calendar, two explanations, a pilot forecast, an event comparison and a policy design. For current results and interpretation use the links above.
+The [new Figure 4](figure4) maps five layers to two panels and temporal networks. The previous coverage gallery remains in Appendix Figure A4. [Explore Figures 1–6](../hub/space) as a bilingual teaching resource. Figure 5 separates five disciplinary views. Figure 6 presents the event calendar, two explanations, a pilot forecast, an event comparison and a policy design. For current results and interpretation use the links above.
 
 <details>
 <summary>Earlier teaching gallery and previous figure numbering</summary>

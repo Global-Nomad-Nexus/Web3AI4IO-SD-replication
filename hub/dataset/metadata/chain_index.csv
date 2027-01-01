@@ -1,0 +1,55 @@
+route,table,source_scope,layer,config,access,action
+solana,context_daily.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+base,context_daily.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+bsc,context_daily.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+solana,creation_events.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+base,creation_events.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+bsc,creation_events.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+solana,metadata_coverage.csv,solana,L1,,catalogue_and_recipe,single chain
+solana,metadata_observations.csv,solana,L1,,catalogue_and_recipe,single chain
+shared,pm_activity.csv,shared,linkage,,catalogue_and_recipe,use once
+shared,pm_candidate_catalogue.csv,shared,linkage,,catalogue_and_recipe,use once
+shared,pm_mapping.csv,shared,linkage,,catalogue_and_recipe,use once
+shared,pm_markets.csv,shared,linkage,,catalogue_and_recipe,use once
+solana,pm_match_status.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+base,pm_match_status.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+bsc,pm_match_status.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+shared,pm_outcomes.csv,shared,linkage,,catalogue_and_recipe,use once
+shared,pm_prices.csv,shared,linkage,,catalogue_and_recipe,use once
+solana,registry.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+base,registry.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+bsc,registry.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+solana,token_expectations_at_creation.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+base,token_expectations_at_creation.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+bsc,token_expectations_at_creation.csv,cross-chain,linkage,,catalogue_and_recipe,filter native chain or platform
+solana,token_id_crosswalk.csv,solana,L1,,catalogue_and_recipe,single chain
+solana,token_metadata_status.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+base,token_metadata_status.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+bsc,token_metadata_status.csv,cross-chain,L1,,catalogue_and_recipe,filter native chain or platform
+solana,solana/layer2/sol_usdt_binance_hourly.csv,solana,L2,,catalogue_and_recipe,single chain
+solana,solana/layer2/raydium_pool_liquidity_daily.csv,solana,L2,,catalogue_and_recipe,single chain
+solana,solana/layer2/rpc_transaction_counts_hourly.csv,solana,L2,ecosystem-solana-layer2-rpc-transaction-counts-hourly,included,single chain
+solana,solana/layer2/rpc_hourly_sample_selection.csv,solana,L2,ecosystem-solana-layer2-rpc-hourly-sample-selection,included,single chain
+solana,solana/layer2/rpc_transaction_count_sample_blocks.csv,solana,L2,ecosystem-solana-layer2-rpc-transaction-count-sample-blocks,included,single chain
+solana,solana/layer3/news_facts.csv,solana,L3,ecosystem-solana-layer3-news-facts,included,single chain
+solana,solana/layer4/mechanism-facts.csv,solana,L4,ecosystem-solana-layer4-mechanism-facts,included,single chain
+solana,solana/layer4/mechanism-facts-window-l2.csv,solana,L4,ecosystem-solana-layer4-mechanism-facts-window-l2,included,single chain
+solana,solana/layer4/mechanism-facts-window-l3.csv,solana,L4,ecosystem-solana-layer4-mechanism-facts-window-l3,included,single chain
+shared,shared/layer5/binance_spot_daily.csv,shared,L5,,catalogue_and_recipe,use once
+shared,shared/layer5/coinmetrics_assets_daily.csv,shared,L5,ecosystem-shared-layer5-coinmetrics-assets-daily,included,use once
+shared,shared/layer5/coinspectrum_global.csv,shared,L5,ecosystem-shared-layer5-coinspectrum-global,included,use once
+shared,shared/layer5/coinspectrum_assets.csv,shared,L5,ecosystem-shared-layer5-coinspectrum-assets,included,use once
+shared,shared/layer5/macro_observations.csv,shared,L5,ecosystem-shared-layer5-macro-observations,included,use once
+shared,shared/layer5/treasury_10y.csv,shared,L5,ecosystem-shared-layer5-treasury-10y,included,use once
+shared,shared/layer5/bls_initial_release.csv,shared,L5,ecosystem-shared-layer5-bls-initial-release,included,use once
+shared,shared/layer5/crypto_global.csv,shared,L5,,catalogue_and_recipe,use once
+base,base/layer2/eth_usdc_binance_hourly.csv,base,L2,,catalogue_and_recipe,single chain
+base,base/layer2/chain_metrics.csv,base,L2,ecosystem-base-layer2-chain-metrics,included,single chain
+base,base/layer3/news_facts.csv,base,L3,ecosystem-base-layer3-news-facts,included,single chain
+base,base/layer4/mechanism-facts.csv,base,L4,ecosystem-base-layer4-mechanism-facts,included,single chain
+base,base/layer4/version_timeline.csv,base,L4,,catalogue_and_recipe,single chain
+bsc,bsc/layer2/bnb_usdc_binance_hourly.csv,bsc,L2,,catalogue_and_recipe,single chain
+bsc,bsc/layer2/bnb_usdc_price_metrics_hourly.csv,bsc,L2,,catalogue_and_recipe,single chain
+bsc,bsc/layer3/news_facts.csv,bsc,L3,ecosystem-bsc-layer3-news-facts,included,single chain
+bsc,bsc/layer4/four_meme_mechanisms.csv,bsc,L4,ecosystem-bsc-layer4-four-meme-mechanisms,included,single chain
+bsc,bsc/layer4/four_meme_timeline.csv,bsc,L4,ecosystem-bsc-layer4-four-meme-timeline,included,single chain

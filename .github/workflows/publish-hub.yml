@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - hub/publish-manifest.json
+      - "hub/**"
       - .github/workflows/publish-hub.yml
 
 permissions: {}
@@ -31,15 +31,27 @@ jobs:
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
       - name: Validate both release directories without any credentials
-        if: hashFiles('hub/publish-manifest.json') != ''
+        id: review
         shell: bash
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/hub-tools"
           "$RUNNER_TEMP/hub-tools/bin/python" -m pip install --disable-pip-version-check -q 'huggingface_hub==1.33.0' 'PyYAML==6.0.3'
           "$RUNNER_TEMP/hub-tools/bin/python" -I hub/publish.py --check
+          python3 -I reproduce/token_age/summarize.py
+          python3 -I hub/explorer-source/make.py
+          git diff --exit-code --quiet -- hub/space/index.html
+          python3 -I - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          import json
+          with open("hub/publish-manifest.json", encoding="utf-8") as stream:
+              ready = json.load(stream).get("request_upload") is True
+          print("upload=" + ("yes" if ready else "no"))
+          PYTHON
+      - name: Record a validation-only run
+        if: github.event_name != 'workflow_dispatch' && steps.review.outputs.upload != 'yes'
+        run: echo 'Data and site verified. Validation only. No Hub deployment requested.' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload only verified files to the two private personal targets
-        if: hashFiles('hub/publish-manifest.json') != ''
+        if: github.event_name == 'workflow_dispatch' || steps.review.outputs.upload == 'yes'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         shell: bash

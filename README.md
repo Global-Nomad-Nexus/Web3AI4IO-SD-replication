@@ -10,7 +10,21 @@
   <a href="release/governance.md"><img height="36" alt="Data governance" src="docs/button-rights.svg"></a>
 </p>
 
-# Market formation on token launch platforms
+# A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms
+
+**How might programmable rules shape market entry, structure and dynamics?**
+
+[Five routes into the data](hub/README.md) · [Data card](hub/dataset/README.md) · [Teaching explorer](hub/space) · [Figure 4](gallery/figure4) · [Offline checks](reproduce/token_age)
+
+Five layers connect each launch to its token information, economic context, public reports, platform rules and macroeconomic environment. Two panels and temporal networks let researchers change the unit of analysis.
+
+| Observation dimension | Data product | What to try |
+|---|---|---|
+| Individual evolution | [Token-age panel](hub/dataset/products/token_age.csv) | Follow 210 tokens on three chains for 72 hours. Excluding the launch transaction reduces first-day activity from 168 tokens to 84. The [4,668-token metadata history](hub/dataset/products/metadata_checkpoints.csv) has a separate denominator. |
+| Collective organisation | [Hourly network counts](hub/dataset/products/temporal_hours.csv) | Compare 167,136 address–hour links with the 367,373 launches they represent. [Rebuild the network locally](reproduce/token_age/README.md). |
+| Environmental change | [Calendar-event panel](hub/dataset/products/calendar_event.csv) | Compare 12,240 minute counts around a bridge notice and an inflation announcement. |
+
+Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Explore all six figures in English or Chinese and export the current comparison. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
 
 **A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
@@ -31,6 +45,8 @@ The cohort includes **367,373 successful creations** on Pump.fun on Solana, Clan
 | Which series can I combine? | [42 tables](release/table_manifest.csv) · [511 source fields](release/variable_dictionary.csv) | Units, frequency, observation periods, identifiers and missingness |
 
 ## Reproduce
+
+Run `python3 reproduce/token_age/summarize.py` to check all three dimensions from the distributed CSVs. [Rebuild Figure 4](gallery/figure4) separately. The existing Colab notebook retains the detailed coverage plate as Appendix Figure A4.
 
 Choose how much of the evidence you want to rebuild. No wallet or API key is needed for these archived comparisons.
 
@@ -69,25 +85,25 @@ The first command counts creations. The second checks the fractions retained und
 |---|---|---|
 | [![Issuance mechanisms](docs/figure-1.png)](docs/figure-1.png) | [![Trading venues at launch and migration](docs/figure-2.png)](docs/figure-2.png) | [![Payment, fee and transfer edges](docs/figure-3.png)](docs/figure-3.png) |
 
-| [4 · Coverage and clocks](docs/figure-4.png) | [5 · Five disciplinary views](gallery/current/fig_reuse_gallery.pdf) | [6 · Five modes of inquiry](gallery/current/fig_inquiry_examples.pdf) |
+| [4 · Five layers and three dimensions](gallery/figure4/Web3AI4IO-Figure-4.pdf) | [5 · Five disciplinary views](gallery/current/fig_reuse_gallery.pdf) | [6 · Five modes of inquiry](gallery/current/fig_inquiry_examples.pdf) |
 |---|---|---|
-| [![Observation times and sample coverage](docs/figure-4.png)](docs/figure-4.png) | [![Issuance, volatility and three temporal networks](docs/figure-5.png)](gallery/current/fig_reuse_gallery.pdf) | [![Measurement, explanation, prediction, causal inference and optimisation](docs/figure-6.png)](gallery/current/fig_inquiry_examples.pdf) |
+| [![Five data layers, trading by age, hourly participation and event counts](docs/product-gallery.png)](gallery/figure4/Web3AI4IO-Figure-4.pdf) | [![Issuance, volatility and three temporal networks](docs/figure-5.png)](gallery/current/fig_reuse_gallery.pdf) | [![Measurement, explanation, prediction, causal inference and optimisation](docs/figure-6.png)](gallery/current/fig_inquiry_examples.pdf) |
 
 [Editable draw.io layouts and appendix guides](gallery/FIGURES.md) · [Network results](gallery/current/comparison.csv) · [How to interpret k](gallery/current/source/temporal/README.md)
 
-A launch is a recorded attempt to start a market. The separate [210-launch pilot](release/trade-followup.md) checks trades at creation and selected follow-up. The event comparison describes issuance paths. The policy diagram specifies a research design. Neither establishes a causal effect or an optimal fee.
+A launch is a recorded attempt to start a market. The separate [210-launch pilot](reproduce/token_age) checks trades at creation and in three consecutive 24-hour windows. The event comparison describes issuance paths. The policy diagram specifies a research design. Neither establishes a causal effect or an optimal fee.
 
 ## Data governance
 
 The [rights register](release/rights_manifest.csv) applies to the 15 + 27 edition at [379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8). The earlier 15 + 31 inventory included six one-second Parquet products and uses different groupings. Keep those editions separate.
 
-- **Distribution.** Seven source tables and twelve research derivatives are eligible under their stated terms. Six require narrower derivatives and review. Seventeen use code and documentation only. The [MIT licence](LICENSE) covers repository code. Data rights follow the source. The candidate Hugging Face distribution remains unpublished.
+- **Distribution.** Seven source tables and twelve research derivatives are eligible under their stated terms. Six require narrower derivatives and review. Seventeen use code and documentation only. The [MIT licence](LICENSE) covers repository code. Data rights follow the source. The [paper edition](hub/dataset) contains the distribution files. The [release log](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/actions/workflows/publish-hub.yml) records separate Hub deployments.
 - **Responsible use.** An address records a protocol role. Avoid identity inference, cross-service profiling or claims about common control. Keep fine-grained histories private. Review applicable community authority and rights before extending the dataset.
 - **Information quality.** Keep publication, reference and retrieval dates distinct. Unknown coverage is missing evidence. An interval has zero activity only when its coverage is established.
 
-[Data card](release/metadata/README.md) · [Croissant](release/metadata/croissant.json) · [Responsible AI metadata](release/metadata/rai_metadata.json) · [Rights review](release/rights_review.md) · [Verification without upload](release/governance.md#file-level-review-and-reproducible-dry-run)
+[Data card](hub/dataset/README.md) · [Croissant](hub/dataset/croissant.json) · [Responsible AI metadata](hub/dataset/metadata/rai.json) · [Rights review](release/rights_review.md) · [Verification without upload](release/governance.md#file-level-review-and-reproducible-dry-run)
 
 ## Cite
 
-Shilin Ou, Yutian Wang, Luyao Zhang, Xuewen Yu, Lingfang Li and Lin William Cong. *A five-layer dataset for studying market formation on token launch platforms across three blockchains*. Research software and documentation for a Data Descriptor manuscript. Cite the [source revision](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) and the code commit you ran. [Report a reproducibility issue](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/issues).
+Shilin Ou, Yutian Wang, Luyao Zhang, Xuewen Yu, Lingfang Li and Lin William Cong. *A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms*. Research software and documentation for a Data Descriptor manuscript. Cite the [source revision](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) and the code commit you ran. [Report a reproducibility issue](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/issues).
 

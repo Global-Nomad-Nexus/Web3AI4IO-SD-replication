@@ -1,0 +1,20 @@
+inquiry,scope,question,variable,value,unit,source,status,additional_evidence,figure
+Measurement,pump.fun,Was there a trade outside issuance on day one?,traded_ex_creation_d1,59,tokens of 70,token-age,observed indicator,Independent demand needs buyer identity.,4b
+Explanation,pump.fun,Could fee disclosures matter?,fee_mentions,25,statements of 70,L4 rule documents,documentary description,Identify effective fees and actual exposure.,6b
+Prediction,pump.fun,Does the early share predict the later one?,earlier_share,70.0,percent of 40,"creation pilot, October 8–11",time split,A new cohort is needed for external validation.,6d
+Prediction,pump.fun,Does the early share predict the later one?,later_share,90.0,percent of 30,"creation pilot, October 12–14",time split,A new cohort is needed for external validation.,6d
+Causal inference,pump.fun,How did entry vary around the notice?,bridge_before,52020,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Causal inference,pump.fun,How did entry vary around the notice?,bridge_after,49535,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Measurement,clanker,Was there a trade outside issuance on day one?,traded_ex_creation_d1,19,tokens of 70,token-age,observed indicator,Independent demand needs buyer identity.,4b
+Explanation,clanker,Could fee disclosures matter?,fee_mentions,15,statements of 29,L4 rule documents,documentary description,Identify effective fees and actual exposure.,6b
+Prediction,clanker,Does the early share predict the later one?,earlier_share,62.5,percent of 40,"creation pilot, October 8–11",time split,A new cohort is needed for external validation.,6d
+Prediction,clanker,Does the early share predict the later one?,later_share,73.333,percent of 30,"creation pilot, October 12–14",time split,A new cohort is needed for external validation.,6d
+Causal inference,clanker,How did entry vary around the notice?,bridge_before,205,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Causal inference,clanker,How did entry vary around the notice?,bridge_after,249,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Measurement,four.meme,Was there a trade outside issuance on day one?,traded_ex_creation_d1,6,tokens of 70,token-age,observed indicator,Independent demand needs buyer identity.,4b
+Explanation,four.meme,Could fee disclosures matter?,fee_mentions,4,statements of 22,L4 rule documents,documentary description,Identify effective fees and actual exposure.,6b
+Prediction,four.meme,Does the early share predict the later one?,earlier_share,77.5,percent of 40,"creation pilot, October 8–11",time split,A new cohort is needed for external validation.,6d
+Prediction,four.meme,Does the early share predict the later one?,later_share,60.0,percent of 30,"creation pilot, October 12–14",time split,A new cohort is needed for external validation.,6d
+Causal inference,four.meme,How did entry vary around the notice?,bridge_before,4106,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Causal inference,four.meme,How did entry vary around the notice?,bridge_after,4756,launches per 24 h,calendar-event,descriptive comparison,"Prior exposure, pre-trends and credible counterfactual required.",6e
+Optimisation,all,What fee limits the cost to small orders?,cost_ceiling,,policy parameter,proposed decision problem,unobserved design variable,"Specify objective, costs and feasible fees. Validate response model.",6f

@@ -1,4 +1,10 @@
-# 210-address pilot for first trades and subsequent activity
+# Trading after creation in a stratified sample of 210 tokens
+
+[Completed three-chain 72-hour follow-up](../reproduce/token_age) · [Public observations](../hub/dataset/products/token_age.csv) · [Window totals](../hub/dataset/products/trading_summary.csv)
+
+We retained the original draw and compared the first three 24-hour intervals. The earlier seven-day, 30-day and 60-day proposals below have different targets. The 72-hour results cannot establish those longer outcomes.
+
+## Earlier prospective protocol
 
 **Status: prospective protocol.** The released registry supplies the sampling frame. The pilot would establish which data route can link a launch to the first successful trade on an eligible curve or pool, including a documented negative when the entire search interval is observable. No pilot addresses, trades, coverage rates or cost estimates are reported here.
 

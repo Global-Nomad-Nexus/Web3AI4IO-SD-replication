@@ -1,0 +1,54 @@
+{
+  "source": "sunshineluyao/Web3AI4IO-SD-replication",
+  "targets": {
+    "dataset": "zlysunshine/web3ai4io-scientific-data",
+    "space": "zlysunshine/web3ai4io-explorer"
+  },
+  "request_upload": false,
+  "files": {
+    "dataset": {
+      "README.md": "477d40d590ba6790e7b5d219b3f07869430206aee826901c1a2f66fc6b93216b",
+      "croissant.json": "3d6296e391cb419d27cd889debc7b4b9ddb55648ee573717b088ada836cd537c",
+      "data/ecosystem/base/layer2/chain_metrics.csv": "b373d8b8e07d1eea8d1b3a00cf7b3aba84f8137216d07af406b186854a97b301",
+      "data/ecosystem/base/layer3/news_facts.csv": "e295583cf0cb203615c514b71f8761e00e6c3625f6f77cdc1c20a115cb4a4bd8",
+      "data/ecosystem/base/layer4/mechanism-facts.csv": "f7b0023abda40edbf30f10c9b2136cabc97a37e46ca9c595113ac3fde9e59d38",
+      "data/ecosystem/bsc/layer3/news_facts.csv": "694a674ae343556490d41f0c608114200e256f634867fb66fc10e7e35937c9bc",
+      "data/ecosystem/bsc/layer4/four_meme_mechanisms.csv": "e2658c49786088cc22688d13ea8b390d6f2bd865edcb7e6b1f99a90f6affa622",
+      "data/ecosystem/bsc/layer4/four_meme_timeline.csv": "13c8a4aa0c3ef271b86a7b6f1cf68c0c856752b218ef167c5f3d7258f6c24fe2",
+      "data/ecosystem/shared/layer5/bls_initial_release.csv": "473f881852bc1e61b34a99e9aaf377c7d91048ad461d6a4f35767cfe5c882be3",
+      "data/ecosystem/shared/layer5/coinmetrics_assets_daily.csv": "4794bf762fc5f7aa741f3ce54c96f41254b72faf21ea95efd9ce6fb2c155b989",
+      "data/ecosystem/shared/layer5/coinspectrum_assets.csv": "b3019c778fd42a16e7a89652e45a518ceef6fcdbd3550e183d45bb31b969f9df",
+      "data/ecosystem/shared/layer5/coinspectrum_global.csv": "fd3c5f33d7d669a1284cef9f72350b2822f27f3e4d57a546ef0c2215fedb633c",
+      "data/ecosystem/shared/layer5/macro_observations.csv": "210cc49e4b4b0c066570fcc0d276a77e581228615a58ed5d988e0ddc9790d6bc",
+      "data/ecosystem/shared/layer5/treasury_10y.csv": "6c97181e71164e89404cf3c1a6bd3d7c809e0bde234b2767a4c64cf0b7cc992a",
+      "data/ecosystem/solana/layer2/rpc_hourly_sample_selection.csv": "0d482c2f57ed64afbe5192488f66bdec729047c4a6fc914812301892fd9232cb",
+      "data/ecosystem/solana/layer2/rpc_transaction_count_sample_blocks.csv": "0dd38f894a725693fd59ea632089119057c5e97a0ea459ce9756f4272772d38b",
+      "data/ecosystem/solana/layer2/rpc_transaction_counts_hourly.csv": "d35d4995ef0a64742c31830347e8c26f2b402ff090810831e23ebe4040568033",
+      "data/ecosystem/solana/layer3/news_facts.csv": "0cc3fceb538b7932ed5c86329421046e2a659daef7ac46380a5047d609fc1093",
+      "data/ecosystem/solana/layer4/mechanism-facts-window-l2.csv": "29716cc9ece24f0b911a1368c02285bb37356d7f15df58c357b83f62b211ed63",
+      "data/ecosystem/solana/layer4/mechanism-facts-window-l3.csv": "5a8c8ca857f01c0c1511298208b376bea97fca7c6e0b634de6e1c9e3652f1221",
+      "data/ecosystem/solana/layer4/mechanism-facts.csv": "4bc284ec5f6034cc1bbc95ff07e69a2f1dfadda8276cd502edc67ff1b44af31e",
+      "examples/disciplines.csv": "56aaf7d46820039669d21da8d94fa8d8e4307b2f828aece530efa1eaf9efbe6c",
+      "examples/inquiry.csv": "73c993d5fe003d83355cf1dd736ec4970404d47e4717383e906e79bf2d6475a3",
+      "metadata/chain_index.csv": "3f2f4b6ac66f48b583d73af0e15d4b7d2b91dd3bd7ffc7c8005a1adaa1b96080",
+      "metadata/fields.csv": "1d31edee9483d2a2ec9b7491b9cffdb87b859492ad6c97311fd4bffe29e4a49d",
+      "metadata/product_dictionary.csv": "4a593482df9f9ac6405370d8d6c9c2bdb9ff4fda2582dcd0737979211a2311f9",
+      "metadata/rai.json": "24ffaa63c1eafc26e637c32dd75fb2f9958d8f28df55d8e2abb2dca746ebda0b",
+      "metadata/rights_manifest.csv": "889df6ab72036481d00d6e9d1015f2c99809183dd215ff4039a2ae2887e0eb66",
+      "metadata/rights_review.md": "86cafded84a97afbe0ab578bfe2ded30a67434edab128d325d68986a1f654edb",
+      "metadata/table_catalogue.csv": "41f84637b781dea1c1a7b4e9ec883aa63e781d49ee87a4722a58fce94249a0c0",
+      "products/calendar_event.csv": "e70489ea11ba876b6ece04a3d85c2ff58ce4ca2b9713a480de5db42a340b051a",
+      "products/concentration.csv": "15c996d31ea8a9eb533ae8e9888f57cc761d89c6a981c332ccf92996987d5eb6",
+      "products/entry_days.csv": "a21a19596b034e90087b2e11fe07e7807d86e37041f53b69bf079dc5f9e0fccb",
+      "products/metadata_checkpoints.csv": "159931152e77436dbdc6af4dbe1b070e86404c01e1eb4968b51df7f5b325e5a3",
+      "products/participation.csv": "f7d75ba350da0002e83ecfb1ccf1d27b36307e23e6c796a8f2614cd6760a6c3d",
+      "products/temporal_hours.csv": "051e830466f1f7d8f389ee782eb7791adce845d1589aef43531bcfaabb71b9b7",
+      "products/token_age.csv": "28f3bc43db72f4b5520270f61e5d0afcb646177486e539e89ae3cb116f32f8fb",
+      "products/trading_summary.csv": "c91d68a36323640e1e7d5a438aaf31e6df56cf4861b29ac77dfa27147fe5d3ef"
+    },
+    "space": {
+      "README.md": "760169dd148896ab02e329169fd99cc4b1a8f8b874c7fd5267611dc6ae6e5c8e",
+      "index.html": "08232961ab744b9dac761dc5ec2e5aa7d3ca40bd15c2504f624e68da19873472"
+    }
+  }
+}
