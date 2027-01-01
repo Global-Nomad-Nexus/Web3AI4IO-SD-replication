@@ -4,6 +4,8 @@ emoji: 🧭
 colorFrom: green
 colorTo: blue
 sdk: static
+fullWidth: true
+header: mini
 app_file: index.html
 pinned: false
 short_description: Explore entry, trading and participation across three chains
@@ -13,10 +15,21 @@ short_description: Explore entry, trading and participation across three chains
 
 [Data and dictionaries](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) · [Source and replication](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/hub) · [Reading guide](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/gallery/FIGURES.md)
 
-Start at Figure 4. Switch on **Paper view** to trace first-day trades, compare hourly issuer profiles and seven-day participation shares, or compare signed changes in launches around each event. Select a chain in the legend to filter the chart. The CSV download retains all series. Switch back to rotate the 3D chart. Explore market structure through collective organisation by switching between launches and address–hour links. Compare weekly issuance concentration across platforms. For market entry, follow individual evolution by excluding creation transactions. For market dynamics, connect environmental change to launch counts around two announcements. Use the 2D view for accurate comparisons and read the underlying table. Each view has a classroom question and CSV export. 中文按钮切换到中文，图例可隐藏和恢复序列。
+How does a market develop after a token is registered? Replay **367,373 launches** on Solana, Base and BNB Smart Chain over 8–14 October 2026 UTC. Each ridge uses its own peak. The counts beside the chains give the values for the selected hour. Switch to **Issuing addresses** to see how many distinct issuer roles account for those launches.
 
-Figures 1 and 2 describe issuance and token lives. Figure 3 asks which events count as trades. Figure 4 compares the three data products. Figure 5 lets students choose a discipline. Figure 6 distinguishes observed comparisons from proposed inference and optimisation. Schematic paths convey order only. An event window does not identify a causal effect.
+Drag the landscape to rotate it. Select a chain to isolate it, tap an hour to pause or use the left and right arrow keys to step through time. The replay respects reduced-motion preferences. 选择 **中文** 可切换语言。点击图形可进入各章。
 
-In Figure 6, open the [worked examples](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/gallery/figure6) for a rule word cloud, Polymarket linkages, time-series forecasts, two event windows, a Pareto frontier for discovery listings and a separate fee simulation.
+| Paper figure | What to try |
+|---|---|
+| 1 · Issuance | Follow the animated steps from an offering to the first possible trade. The paths illustrate order. |
+| 2 · Token life | Move along a fee-free bonding curve or select a launch date to compare the three platforms. |
+| 3 · Trade evidence | Rotate a schematic payment network and change one verification condition. Check how following successor venues changes the observed count. |
+| 4 · Market development | Trace 210 sampled tokens through a flow diagram, examine 167,136 address–hour links and compare 12,240 platform-minutes around a bridge notice and a CPI release. |
+| 5 · Disciplinary measures | Explore retrieval time, issuer concentration, returning addresses, volatility in reference pairs and a grouped issuance network. The historical metadata subset contains 4,668 Solana tokens. |
+| 6 · Scientific inquiry | Check observation windows, inspect rule terms and Polymarket mappings, vary the forecast lag, compare event estimates with a placebo and explore the coverage–concentration frontier. |
 
-The single HTML file contains the teaching aggregates and works offline. No third-party scripts, wallets, API keys or visitor data are required. Browser links to private data require authorised access. See the dataset's file-level attribution and access conditions. Cite the Web3AI4IO authors and the revision used. No licence for underlying third-party records is implied.
+Choose **Interactive figure** to work with the paper’s examples. **3D & data** opens related comparisons with a 2D option, tables and CSV downloads. A CSV contains the series in its data view, including hidden series. Each figure links to the corresponding paper graphic, a classroom question and the five-layer guide.
+
+The [worked examples](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/gallery/figure6) distinguish time-aligned context from evidence of a trade. Polymarket links indicate which questions apply to which chains. The event comparisons are descriptive. Listing caps simulate eligibility under fixed issuance. Actual exposure and behavioural responses remain unknown.
+
+The single HTML file includes the teaching aggregates and runs offline. No credentials, wallets, analytics or third-party scripts are required. Opening a private dataset link requires access. The [source register](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/hub/dataset/metadata/rights_manifest.csv) records source-specific conditions. Figure 5d summarises Binance Vision reference-pair volatility for teaching. The bundled DM Sans and Lora fonts include their SIL Open Font Licences. Cite the Web3AI4IO authors and the revision used.

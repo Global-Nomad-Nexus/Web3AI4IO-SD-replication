@@ -38,18 +38,18 @@ The public repository contains the distribution files. The two private Hub desti
 
 ## Six figures as a teaching sequence
 
-Open [space/index.html](space/index.html) locally after downloading it. Switch between English and 中文. Rotate, zoom, switch to 2D, hide a series or export the current comparison. Each view links back to a table and a paper figure.
+Download [space/index.html](space/index.html) and open it locally, or open the [private teaching Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) with access. The bilingual replay shows hourly counts on three independently scaled ridges. Select an hour to read the exact values. Compare **Launches** with **Issuing addresses** at the same hour. Select any of the six figures, then choose **3D & data** to rotate a related comparison, switch to 2D and download its full table of plotted series.
 
-| Figure | Student task |
-|---|---|
-| 1 | Compare issuance routes and locate when trading can start. |
-| 2 | Trace the stages of a token and inspect the launch-week counts. |
-| 3 | Decide whether an event establishes exchange and follow a change of venue. |
-| 4 | Compare daily and cumulative trading, switch between issuers and launches, and align two public events. |
-| 5 | Change disciplines. State the unit and denominator before interpreting a result. |
-| 6 | Change the scientific question. Identify the evidence still needed for prediction, causal inference or optimisation. |
+| Figure | Visual method | Classroom question |
+|---|---|---|
+| 1 | Animated issuance routes | Which mechanism opens a market at creation? |
+| 2 | Price curve and daily launch profiles | How does the marginal price change as the reserve falls? |
+| 3 | Payment network and venue dot plot | What evidence distinguishes an exchange from a transfer? |
+| 4 | Token flows, hourly profiles, participation rings and event comparisons | How do the unit of observation and the baseline affect the answer? |
+| 5 | Retrieval mosaic, concentration rings, return matrix, volatility traces and grouped network | What does each discipline count, and what is its denominator? |
+| 6 | Coverage timeline, rule word cloud, Polymarket flows, autocorrelations, event contrasts and Pareto frontier | Which results are observations, which are diagnostics and which depend on a policy scenario? |
 
-The offline site embeds study aggregates at build time. Its Source links point to GitHub. Its Dataset links point to Hugging Face and may require permission or a subscription for the private viewer. No credential runs in the browser.
+The site embeds aggregates at build time. The network view pools activity by number of active days and core membership. It omits addresses and individual activity sequences. The calculation of core membership uses the original address–hour graph. Figures 1 and 3 include schematic paths. Figure 2 uses a fee-free illustrative model. Links to the private dataset may require authorisation. No credential runs in the browser.
 
 ## Rebuild and validate
 
@@ -67,7 +67,9 @@ HF_HUB_OFFLINE=1 python3 hub/validate_datasets.py
 
 Both readers were tested against all 37 configurations. The 52,660 CSV records include inventories, examples and observations at different resolutions, so this total measures file coverage only.
 
-For a browser smoke test, install Playwright with Chromium and run `python3 hub/explorer-source/webtest.py`. Set CHROME_BIN to an existing Chromium executable if needed. Screenshots go to the local proof directory. For an intentional revision, check the source decisions, product digests, figures, card, CSV schema and Croissant record sets first. Run `python3 hub/freeze.py` and review the manifest diff. Do not regenerate a digest merely to silence a mismatch.
+The optional `python3 hub/explorer-source/six_data.py .` checks the Figure 6 inputs. With the [temporal reconstruction](../gallery/current/source/temporal/README.md) available locally, run `python3 hub/explorer-source/derive.py gallery/current --check` to verify Figure 5 aggregates. The standard offline build uses the reviewed snapshots. DM Sans and Lora and their licence texts are in [fonts](explorer-source/fonts).
+
+For the full offline interaction suite, install Playwright and Chromium and run `python3 hub/explorer-source/ui_check.py`. For local screenshots run `python3 hub/explorer-source/webtest.py`. Set CHROME_BIN to an existing Chromium executable if needed. Screenshots go to the local proof directory. For an intentional revision, check the source decisions, product digests, figures, card, CSV schema and Croissant record sets first. Run `python3 hub/freeze.py` and review the manifest diff. Do not regenerate a digest merely to silence a mismatch.
 
 ## Deployment
 

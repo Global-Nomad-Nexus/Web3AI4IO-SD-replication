@@ -285,6 +285,64 @@ def test(browser, body, rows, hhi, zh, stats):
 
     if zh:
         click("#lang")
+    require(by("#cover").is_visible() and by("#atlasLinks button").count() == 6, "animated landing")
+    require(page.evaluate("document.body.scrollWidth<=innerWidth+1"),"landing width")
+    if not zh:
+        require(page.evaluate("new Set([...document.querySelectorAll('#atlasLinks button')].map(e=>e.offsetTop)).size===1"),"figure index row")
+    page.wait_for_function("() => document.getElementById('hr').value !== '55'", timeout=6000)
+    click("#runOcean")
+    by("#hr").press("Home")
+    time = by("#hourLabel").inner_text()
+    for selector, opt in (("#launchLens",1),("#addressLens",0)):
+        click(selector)
+        for h in (0,1,167):
+            if h:
+                by("#ocean").press("ArrowRight" if h==1 else "ArrowLeft")
+                if h==167:
+                    by("#hr").press("End")
+            require([int(v.replace(",","")) for v in by("#bands output").all_text_contents()]
+                    == [v[h] for v in rows[4,1,opt]], "hourly replay values")
+        by("#hr").press("Home")
+    require(time == by("#hourLabel").inner_text(),"time reset")
+    click("#bands button:first-child")
+    require(by("#bands button:first-child").get_attribute("aria-pressed")=="true","isolate chain")
+    click("#bands button:first-child")
+    click("#trace")
+    require(by("#art [data-flow]").count()>=3,"trade route")
+    click("#goHome")
+    stats["replays"]+=1
+    hooks=[[("route",0)],[("preset",0),("date",5)],[("flow",1),("age",0)],[],
+           [("sec",0),("day",4),("cell",10),("day",5),("network",2)],
+           [("event","cpi"),("term","pool"),None,("est",1),("platform",2)]]
+    for f,n in enumerate(MODES,1):
+        click(f"#atlasLinks button[data-idx='{f-1}']")
+        for m in range(n):
+            if m: click(f"#modes button[data-idx='{m}']")
+            require(by("#artTab").get_attribute("aria-pressed")=="true","interactive figure")
+            require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),f"scene overflow {f}-{m}")
+            if f==4:
+                require(by("#paper svg").is_visible(),"Figure 4 chart")
+                click("#legend button:first-child")
+                require(by("#legend button:first-child").get_attribute("aria-pressed")=="false","filter")
+            elif f==6 and m==2:
+                by("#sixLag").press("End")
+                require("ACF(24)" in by("#art").inner_text(),"ACF lag")
+            else:
+                name,val=hooks[f-1][m]
+                key=f"#art [data-{name}='{val}']"
+                if name in ("term","est"):
+                    by(key).press("Enter")
+                else: click(key)
+                require(by(key).get_attribute("aria-pressed")=="true", f"{f} {m} {key}")
+                if name=="term":
+                    by("#art [data-link='2-0']").press("Enter")
+                    require(by("#art [data-link='2-0']").get_attribute("aria-pressed")=="true","Sankey")
+            require(not errors,errors)
+            stats["interactive_figures"]+=1
+        click("#dataTab")
+        require(by("#plot").is_visible() and by("#data").is_visible(),"data switch")
+        click("#goHome")
+    page.goto(URL+"?legacy#fig=4&mode=1&option=0&lang="+lang)
     state(4, 1, 0)
     check_paper(page, click, rows, zh, stats)
     click("#layerTitle")

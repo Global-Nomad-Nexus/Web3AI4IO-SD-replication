@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <title>Web3AI4IO · Market Observatory</title>
-<style>
+<style>/*FACES*/
 :root{--ink:#142f43;--low:#506375;--teal:#006e65;--mut:#e3e9e6;--bg:#f4f6f2;--white:#fff;--br:#d6dfdf}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 "Avenir Next","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}h1,h2,h3,p{margin:0}button,a,input,summary{touch-action:manipulation}
@@ -87,17 +87,48 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 #f6Viz .feeLine b,#f6Viz .feeLine output{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:880px){#f6Body{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}#f6More summary{padding:11px 13px;font-size:14px;gap:10px}}
 @media(max-width:450px){#f6Body{padding:11px 10px;font-size:13px}#f6More summary .eyebrow{font-size:10px;letter-spacing:.3px}#f6Viz .feeLine{grid-template-columns:76px minmax(25px,1fr) 47px 82px;font-size:12px;gap:3px}#f6Viz .signed{gap:5px;font-size:12px}#f6Viz table{font-size:12px}#f6Viz th{font-size:11px}#f6Viz td,#f6Viz th{padding:6px 1px}#f6Viz .cloud{gap:7px 11px;padding:12px 5px}}
-#f6Trial{width:100%;margin:9px 0;accent-color:#087c70}#f6Search{font-size:13px;font-weight:600;color:#26535a}</style></head><body>
+#f6Trial{width:100%;margin:9px 0;accent-color:#087c70}#f6Search{font-size:13px;font-weight:600;color:#26535a}/*SKIN*/</style></head><body>
 <div class="shell">
-<header class="bar"><div class="logo"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#0c3846" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#008171" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></div>
-<div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-sd">Dataset ↗</a><button id="lang">中文</button></div></header>
+<header class="bar"><button class="logo" id="brand" aria-label="Web3AI4IO home"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#79f4dd" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#50c9bd" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></button>
+<div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-sd">Dataset ↗</a><button id="lang">中文</button><button id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></header>
+<section id="cover" aria-label="Market Observatory">
+ <section id="landing">
+   <div class="lede">
+    <div class="overline"><i></i><span id="lDate"></span></div>
+    <h1 id="lTitle"></h1>
+    <p id="lIntro"></p>
+    <div class="calls">
+      <button id="explore"><span></span><svg viewBox="0 0 22 22"><path d="M2 11h17M12 4l7 7-7 7"/></svg></button>
+      <button id="trace"><span></span><svg viewBox="0 0 22 22"><path d="M5 17 17 5M5 5h12v12"/></svg></button>
+    </div>
+   </div>
+   <section class="landViz">
+    <div class="scopebar">
+     <div class="seg"><button id="launchLens" aria-pressed="true"></button><button id="addressLens" aria-pressed="false"></button></div>
+     <div id="orbitHint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-28 12 12)"/><circle cx="12" cy="12" r="2"/><path d="m4.5 20 -3 -1.8 1.7 -3.4"/></svg><span></span></div>
+    </div>
+    <div id="lensArea">
+     <canvas id="ocean" role="img" tabindex="0"></canvas>
+     <div id="bands"></div>
+    </div>
+    <div id="timebar">
+     <button id="runOcean"></button><div id="timeLine"><div class="rangeStrip"><input type="range" min="0" max="167" step="1" id="hr"></div><div id="dates"></div></div>
+     <output id="hourLabel" for="hr"></output>
+    </div>
+    <div id="normText"></div>
+   </section>
+ </section>
+ <section class="atlas">
+  <div class="atlasHead"><b id="atlasLabel"></b><div></div><span id="galleryScope"></span></div>
+  <nav id="atlasLinks"></nav>
+ </section>
+</section>
+<div id="inside" hidden><div class="breadcrumb"><button id="goHome"></button><div></div><span id="chapterNo"></span></div>
 <section class="hero split"><div><div class="super" id="super"></div><h1 id="question"></h1></div><div class="meta" id="meta"></div></section>
 <nav class="menu" id="menu" aria-label="Figures"></nav>
-<div class="sub" id="modes"></div>
-<details id="f6More" hidden>
- <summary><span id="f6Code" class="eyebrow"></span><span id="f6Title"></span></summary>
- <div id="f6Body"><div id="f6Viz"></div><div><div id="f6Explain"></div><a id="f6Link" rel="noopener" target="_blank"></a></div></div>
-</details>
+<div class="switchRow"><div class="sub" id="modes"></div>
+<div id="lensSwitch"><div id="storyTools"><button id="artTab"></button><button id="dataTab"></button></div><a id="original" target="_blank" rel="noopener"></a></div></div>
+<section id="art" hidden></section>
 <main class="panel">
  <section class="stage"><div class="tools"><span id="axis" class="eyebrow"></span><div class="group"><button id="paperBtn" aria-controls="paper" aria-pressed="false" hidden>Paper view</button><button id="flat">2D</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
  <div class="visual"><canvas id="plot" tabindex="0" role="img" aria-label="Data plot, arrow keys to rotate"></canvas><div id="paper" hidden></div><div id="bubble" role="tooltip"></div></div>
@@ -106,10 +137,14 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
  <footer><button id="export">CSV ↓</button><a id="hf" target="_blank" rel="noopener"></a><a id="table" target="_blank" rel="noopener"></a><a id="figure" target="_blank" rel="noopener"></a></footer>
  </section>
 </main>
+<details id="f6More" hidden>
+ <summary><span id="f6Code" class="eyebrow"></span><span id="f6Title"></span></summary>
+ <div id="f6Body"><div id="f6Viz"></div><div><div id="f6Explain"></div><a id="f6Link" rel="noopener" target="_blank"></a></div></div>
+</details>
 <div class="lower">
  <div><div class="super" id="try"></div><p id="exercise"></p><button id="quizBtn"></button><p id="answer" hidden></p></div>
  <div><details><summary id="layerTitle"></summary><div id="layers"></div></details><p id="note"></p><a id="fields" rel="noopener" target="_blank">Field dictionary ↗</a></div>
 </div>
-<footer class="bottom"><span id="bottom"></span><a id="next" href="#"></a></footer></div>
+<footer class="bottom"><span id="bottom"></span><a id="next" href="#"></a></footer></div></div>
 <script>/*SCRIPT*/</script>
 </body></html>

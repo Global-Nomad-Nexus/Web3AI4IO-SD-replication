@@ -4,7 +4,7 @@
     "dataset": "zlysunshine/web3ai4io-sd",
     "space": "zlysunshine/web3ai4io-explorer"
   },
-  "request_upload": false,
+  "request_upload": true,
   "files": {
     "dataset": {
       "README.md": "c562978a59e55c20eee8cf10add23c1be5eb3afdd50c7008af19903009b283a3",
@@ -53,8 +53,8 @@
       "products/trading_summary.csv": "c91d68a36323640e1e7d5a438aaf31e6df56cf4861b29ac77dfa27147fe5d3ef"
     },
     "space": {
-      "README.md": "31fa8c01225b687dd7749588486011fcfe57dfc31fa447fe2ce06e1f6d0d591f",
-      "index.html": "d7ed280d4753d35f479a4d3a84a36e681484f35e25e07f448bc1d17a1b5c75e0"
+      "README.md": "80e4f76c6eb9c8a0c530cbec3aa6e4757ee9a329d786abe82f7a58b9735a16e2",
+      "index.html": "90f94f9cb83c5c386f8a5aa19e87e51e619e15dcb93a27c4e38a23f8d9ca9153"
     }
   }
 }

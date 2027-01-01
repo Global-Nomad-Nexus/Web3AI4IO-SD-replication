@@ -244,9 +244,9 @@ function update(reset=true){
  if(paperMode)paperData(view);
  if(reset){$('paper').scrollTop=0;$('paper').scrollLeft=0}
  document.documentElement.lang=lang?'zh':'en';
- $('menu').innerHTML=buttons(figlist.map((x,i)=>'<i>0'+(i+1)+'</i>'+x),fig-1);bind($('menu'),i=>jump(i+1,i===3?1:0));
+ $('menu').innerHTML=buttons(figlist.map((x,i)=>'<i>0'+(i+1)+'</i>'+x),fig-1);bind($('menu'),i=>jump(i+1,i===3&&!artMode?1:0));
  $('modes').innerHTML='<span class="eyebrow subtag">'+T('Explore','探索')+'</span>'+buttons(modes()[fig-1],mode);bind($('modes'),i=>jump(fig,i));
- $('controls').innerHTML=(paperMode?'<span class="exploreLabel">'+T('Open in explorer','返回交互探索')+'</span>':'')+buttons(view.controls,paperMode?-1:opt);bind($('controls'),i=>{if(paperMode){paperMode=false;zoom=1}opt=i;update(false)});
+ $('controls').innerHTML=(paperMode?'<span class="exploreLabel">'+T('Open in explorer','返回交互探索')+'</span>':'')+buttons(view.controls,paperMode?-1:opt);bind($('controls'),i=>{if(paperMode){paperMode=false;artMode=false;zoom=1}opt=i;update(false)});
  $('meta').innerHTML='<b>'+T('8–14 October 2026','2026 年 10 月 8–14 日')+'</b><br> '+T('UTC · 3 blockchains · 367,373 launches','UTC · 3 条链 · 367,373 次发行');
  $('super').textContent=T('Market formation   /   Figure ','市场形成   /   图 ')+fig+'  '+T('of 6','共 6 图');
  const markets=T(['Market entry','Market structure','Market dynamics'],['市场进入','市场结构','市场动态']);
@@ -269,16 +269,19 @@ function update(reset=true){
  $('next').textContent=fig===6?T('Start again ↗','重新开始 ↗'):T('Next · ','下一站 · ')+figlist[fig]+' →';
  $('plot').setAttribute('aria-label',view.question+' '+T('Drag or use arrow keys to rotate. Numerical summary alongside.','拖动或按方向键旋转。数值摘要见旁表。'));
  $('bubble').style.display='none';$('flat').textContent=flat?'3D':'2D';draw();
- try{history.replaceState(null,'','#fig='+fig+'&mode='+mode+'&option='+opt+'&lang='+(lang?'zh':'en')+(paperMode?'&view=paper':''))}catch{}
+ afterUpdate();
 }
-function jump(f,m){fig=f;mode=m;opt=0;update()}
+function jump(f,m){
+ if(f!==fig || m!==mode)$('f6More').open=false;
+ fig=f;mode=m;opt=0;paperMode=fig===4&&(artMode||paperMode);update();
+}
 function answer(){$('answer').hidden=!quiz;$('quizBtn').textContent=quiz?T('Hide answer −','收起答案 −'):T('Reveal answer +','查看答案 +')}
 function legend(){
  $('legend').innerHTML=view.names.map((s,i)=>'<button data-idx="'+i+'" aria-pressed="'+vis[i]+'"><span class="dot" style="background:'+clr[i]+'"></span>'+s+'</button>').join('');
  bind($('legend'),i=>{if(vis[i]&&vis.slice(0,view.series.length).filter(Boolean).length===1)vis=[true,true,true];else vis[i]=!vis[i];if(paperMode){update(false);$('legend').children[i].focus({preventScroll:true})}else{legend();draw()}});
 }
 $('quizBtn').onclick=()=>{quiz=!quiz;answer()};$('lang').onclick=()=>{lang=!lang;update(false)};
-$('next').onclick=e=>{e.preventDefault();jump(fig%6+1,fig===3?1:0);$('menu').scrollIntoView({block:'start'})};
+$('next').onclick=e=>{e.preventDefault();jump(fig%6+1,fig===3&&!artMode?1:0);$('menu').scrollIntoView({block:'start'})};
 $('export').onclick=()=>{
  let rows=[[T('Series','序列'),...view.labels],...view.series.map((r,i)=>[view.names[i],...r])];
  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -288,7 +291,7 @@ const canvas=$('plot'),ctx=canvas.getContext('2d');
 let yaw=-.26,pitch=.51,zoom=1,hits=[],drag=null;
 function resetPose(){yaw=-.26;pitch=.51;zoom=1}
 function draw(){
- if(!view)return;
+ if(!view||isHome||(artMode&&fig!==4))return;
  if(paperMode)return drawPaper();
  let w=canvas.clientWidth,h=canvas.clientHeight;if(w<10||h<10)return;
  let ratio=Math.min(2,window.devicePixelRatio||1);canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);hits=[];
@@ -535,9 +538,9 @@ paperHost.onkeydown=e=>{
  if(next!==undefined){e.preventDefault();e.target.setAttribute('aria-valuenow',ix(next,167));inspectPaper(e)}
 };
 
-fig=ix(hash().get('fig'),6)||4;mode=hash().has('mode')?ix(hash().get('mode'),modes()[fig-1].length-1):fig===4?1:0;
-opt=ix(hash().get('option'),Math.max(0,scene().controls.length-1));paperMode=fig===4&&hash().get('view')==='paper';update();new ResizeObserver(()=>{
+new ResizeObserver(()=>{
  const host=$('paper'),svg=host.querySelector('svg');
+ if(isHome || (artMode&&fig!==4))return;
  if(paperMode && svg && svg.viewBox.baseVal.width===host.clientWidth && svg.viewBox.baseVal.height===host.clientHeight)return;
  const marks=[...host.querySelectorAll('[data-tip]')],index=marks.indexOf(document.activeElement);
  const old=marks[index]?.getAttribute('aria-valuenow');

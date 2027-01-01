@@ -13,6 +13,7 @@ def run():
   error=[];page.on('pageerror',lambda e:error.append(str(e)));page.on('console',lambda m:error.append(m.text) if m.type=='error' and '404' not in m.text else None)
   page.goto('http://127.0.0.1:%d/'%sv.server_port);page.wait_for_timeout(240)
   page.screenshot(path='proof/demo.png',full_page=True)
+  page.locator('#explore').click();page.locator('#dataTab').click()
   page.locator('#plot').focus();page.keyboard.press("ArrowRight");page.mouse.move(350,400);page.mouse.down();page.mouse.move(420,430);page.mouse.up()
   for tag in ['reset','zoomIn','zoomOut','flat','flat','quizBtn','quizBtn']:page.locator('#'+tag).click()
   with page.expect_download(timeout=3000) as info:page.locator('#export').click()

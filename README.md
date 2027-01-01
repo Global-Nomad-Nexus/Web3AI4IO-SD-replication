@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 720px)" srcset="docs/hero-mobile.svg">
-  <img src="docs/hero.svg" width="100%" alt="Web3AI4IO links five layers to market entry, structure and dynamics. The token pilot tracks trades, temporal networks track issuance concentration, and event windows compare launch counts.">
+  <img src="docs/hero.svg" width="100%" alt="Web3AI4IO covers 367,373 launches across three blockchains. Five layers support the token-age panel, temporal networks and calendar-event panel. Five disciplines and five modes of inquiry illustrate interdisciplinary measurement, offline replication and disclosure governance.">
 </picture>
 
 <p align="center">
@@ -21,14 +21,14 @@ Five layers connect each launch to its token information, economic context, publ
 | Observation dimension | Data product | What to try |
 |---|---|---|
 | Individual evolution | [Token-age panel](hub/dataset/products/token_age.csv) | Follow 210 tokens on three chains for 72 hours. Excluding the launch transaction reduces first-day activity from 168 tokens to 84. The [4,668-token metadata history](hub/dataset/products/metadata_checkpoints.csv) has a separate denominator. |
-| Collective organisation | [Hourly network counts](hub/dataset/products/temporal_hours.csv) | Compare 167,136 address–hour links with the 367,373 launches they represent. [Rebuild the network locally](reproduce/token_age/README.md). |
+| Collective organisation | [Temporal networks](hub/dataset/products/temporal_hours.csv) | Compare 167,136 address–hour links with the 367,373 launches they represent. [Rebuild the network locally](reproduce/token_age/README.md). |
 | Environmental change | [Calendar-event panel](hub/dataset/products/calendar_event.csv) | Compare 12,240 minute counts around a bridge notice and an inflation announcement. |
 
-Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Explore all six figures in English or Chinese and export the current comparison. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
+Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Replay 168 hours of issuance, switch to issuing addresses and open any of [six interactive figures](hub/README.md#six-figures-as-a-teaching-sequence) in English or Chinese. Choose **3D & data** for tables and CSV exports. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
 
 **A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
-Read the figure from left to right. Each dot is one token in the trading pilot. The second chart compares issuance by addresses active every day. The final chart shows changes in launch counts over ten hours on either side of the US CPI release. Pump.fun rose 53.9% relative to the preceding ten hours, yet fell 10.9% against the same hours a day earlier. The choice of baseline matters. [Inspect the observations](hub/dataset/products) · [Rebuild both covers](docs/build_hero.py) · [Phone view](docs/hero-mobile.svg)
+The hourly profiles scale to each chain’s own peak. The numbers beside them give weekly totals. In the three product charts, each dot represents one token in the pilot, the bars show the share of launches by addresses active every day, and the final chart compares ten hours on either side of the US CPI release. Pump.fun rose 53.9% relative to the preceding ten hours, yet fell 10.9% against the same hours a day earlier. The choice of baseline matters. [Inspect the observations](hub/dataset/products) · [Rebuild both covers](docs/build_hero.py) · [Phone view](docs/hero-mobile.svg)
 
 **Contents** &nbsp; [Reading guide](#reading-guide) · [Reproduce](#reproduce) · [Figure gallery](#figure-gallery) · [Data governance](#data-governance) · [Cite](#cite)
 
