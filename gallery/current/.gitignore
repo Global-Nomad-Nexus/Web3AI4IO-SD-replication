@@ -1,0 +1,10 @@
+cache/
+derived/
+derived-dictionary.csv
+exports/
+source/temporal/art/
+source/temporal/sample.json
+source/temporal/rewired.csv
+source/temporal/within.csv
+__pycache__/
+*.pyc

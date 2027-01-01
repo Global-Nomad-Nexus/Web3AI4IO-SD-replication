@@ -1,0 +1,66 @@
+{
+  "outcome": "Any venue-verified exchange at age [24,48) h",
+  "forecast_at": "Age 24 h, training outcomes fully matured before first test forecast",
+  "predictor": "Any verified trade outside the creation transaction at age [0,24) h",
+  "excluded_11_Oct": 30,
+  "platform_baseline": {
+    "train": {
+      "pump.fun": {
+        "n": 30,
+        "active_day_2": 5
+      },
+      "clanker": {
+        "n": 30,
+        "active_day_2": 1
+      },
+      "four.meme": {
+        "n": 30,
+        "active_day_2": 0
+      }
+    },
+    "test": {
+      "pump.fun": {
+        "n": 30,
+        "active_day_2": 4
+      },
+      "clanker": {
+        "n": 30,
+        "active_day_2": 3
+      },
+      "four.meme": {
+        "n": 30,
+        "active_day_2": 0
+      }
+    }
+  },
+  "train_8_10_Oct": [
+    {
+      "post_creation_trade_day_1": true,
+      "n": 34,
+      "active_day_2": 6
+    },
+    {
+      "post_creation_trade_day_1": false,
+      "n": 56,
+      "active_day_2": 0
+    }
+  ],
+  "test_12_14_Oct": [
+    {
+      "post_creation_trade_day_1": true,
+      "n": 38,
+      "active_day_2": 7
+    },
+    {
+      "post_creation_trade_day_1": false,
+      "n": 52,
+      "active_day_2": 0
+    }
+  ],
+  "test_brier": {
+    "constant": 0.071852,
+    "platform": 0.07037,
+    "post_creation_trade_day_1": 0.063476
+  },
+  "scope": "Exploratory pooled time split across equal platform samples. Seven held-out positives."
+}

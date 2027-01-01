@@ -1,0 +1,13 @@
+discipline,question,variable,scope,value,unit,method,limit,figure
+Computer science,Was information accessible?,initial_valid_60s,Historical Solana subset,2914,tokens,"Count valid initial responses at age ≤60 s out of 4,668.",Retrieval depends on the observer.,5a
+Economics,How concentrated was entry?,issuer_hhi,pump.fun,0.0009307718885249384,index 0–1,Sum squared shares of launches by role address.,Role address does not identify an owner.,5b
+Behavioural science,Who returned?,active_multiple_days,pump.fun,7843,addresses,Count addresses on at least two UTC dates.,Later entrants have less time to return.,5c
+Network science,Which hours connect issuers?,address_hour_edges,pump.fun,152870,links,Count occupied address–hour pairs.,Change the bin width to check sensitivity.,"4c,5e"
+Economics,How concentrated was entry?,issuer_hhi,clanker,0.1975554117285064,index 0–1,Sum squared shares of launches by role address.,Role address does not identify an owner.,5b
+Behavioural science,Who returned?,active_multiple_days,clanker,70,addresses,Count addresses on at least two UTC dates.,Later entrants have less time to return.,5c
+Network science,Which hours connect issuers?,address_hour_edges,clanker,739,links,Count occupied address–hour pairs.,Change the bin width to check sensitivity.,"4c,5e"
+Economics,How concentrated was entry?,issuer_hhi,four.meme,0.0030499485361150545,index 0–1,Sum squared shares of launches by role address.,Role address does not identify an owner.,5b
+Behavioural science,Who returned?,active_multiple_days,four.meme,385,addresses,Count addresses on at least two UTC dates.,Later entrants have less time to return.,5c
+Network science,Which hours connect issuers?,address_hour_edges,four.meme,13527,links,Count occupied address–hour pairs.,Change the bin width to check sensitivity.,"4c,5e"
+Finance,What risk accompanied entry?,reference_volatility_min,21 pair-days,0.72,percent,Daily root sum of squared hourly log returns.,Reference pair only.,5d
+Finance,What risk accompanied entry?,reference_volatility_max,21 pair-days,4.84,percent,Daily root sum of squared hourly log returns.,Reference pair only.,5d

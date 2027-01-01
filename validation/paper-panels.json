@@ -1,0 +1,751 @@
+{
+  "paper_commit": "6ceeaa1f81430abc0053a6218b5be658e7bbc0fe",
+  "data_commit": "379fa57b7a29d1a69693ab3b8d17f3943933acb8",
+  "table_source": "fresh reconstruction from normalized native and historical evidence; six market CSVs are frozen inputs",
+  "method": "Numerical and vector-geometry audit of authored PDFs, without original drawing code; no byte/pixel identity claim.",
+  "verified_at_utc": "2026-12-31T21:33:19.351680+00:00",
+  "panels": [
+    {
+      "filename": "fig2_creation_activity.pdf",
+      "sha256": "ca2bf7380f55cefc55cf9994ca3e8203eb97cb5590f077ab176351f7d2a36de2",
+      "git_blob": "b90711aadc76ba5e14bb13da40a8292508f489f9",
+      "page_size_pt": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "n_scalar_checks": 21,
+      "max_error_pt": 1.5831844962121977e-05,
+      "tolerance_pt": 0.01,
+      "geometry_pass": true,
+      "rows": [
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-08",
+          "value": 55508,
+          "pdf_coordinate_pt": 42.231475830078125,
+          "expected_coordinate_pt": 42.23145999823316,
+          "abs_error_pt": 1.5831844962121977e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-09",
+          "value": 47691,
+          "pdf_coordinate_pt": 44.93467712402344,
+          "expected_coordinate_pt": 44.934664695133534,
+          "abs_error_pt": 1.2428889903048912e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-10",
+          "value": 49262,
+          "pdf_coordinate_pt": 44.35746765136719,
+          "expected_coordinate_pt": 44.35745371457732,
+          "abs_error_pt": 1.3936789869717359e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-11",
+          "value": 42857,
+          "pdf_coordinate_pt": 46.838043212890625,
+          "expected_coordinate_pt": 46.838031634577845,
+          "abs_error_pt": 1.1578312779647604e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-12",
+          "value": 49578,
+          "pdf_coordinate_pt": 44.24359130859375,
+          "expected_coordinate_pt": 44.243576335579476,
+          "abs_error_pt": 1.4973014273778062e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-13",
+          "value": 43456,
+          "pdf_coordinate_pt": 46.590850830078125,
+          "expected_coordinate_pt": 46.590836897469586,
+          "abs_error_pt": 1.3932608538880231e-05
+        },
+        {
+          "series": "solana:mainnet",
+          "statistic": "2026-10-14",
+          "value": 41709,
+          "pdf_coordinate_pt": 47.32160949707031,
+          "expected_coordinate_pt": 47.3215961416624,
+          "abs_error_pt": 1.3355407915582873e-05
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-08",
+          "value": 197,
+          "pdf_coordinate_pt": 142.69622802734375,
+          "expected_coordinate_pt": 142.6962314710604,
+          "abs_error_pt": 3.443716650508577e-06
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-09",
+          "value": 241,
+          "pdf_coordinate_pt": 139.10595703125,
+          "expected_coordinate_pt": 139.10595799572542,
+          "abs_error_pt": 9.644754186410864e-07
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-10",
+          "value": 185,
+          "pdf_coordinate_pt": 143.81552124023438,
+          "expected_coordinate_pt": 143.81552099159032,
+          "abs_error_pt": 2.4864405645530496e-07
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-11",
+          "value": 219,
+          "pdf_coordinate_pt": 140.81076049804688,
+          "expected_coordinate_pt": 140.8107756759345,
+          "abs_error_pt": 1.5177887632944476e-05
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-12",
+          "value": 241,
+          "pdf_coordinate_pt": 139.10595703125,
+          "expected_coordinate_pt": 139.10595799572542,
+          "abs_error_pt": 9.644754186410864e-07
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-13",
+          "value": 221,
+          "pdf_coordinate_pt": 140.64886474609375,
+          "expected_coordinate_pt": 140.6488700472003,
+          "abs_error_pt": 5.301106540400724e-06
+        },
+        {
+          "series": "eip155:8453",
+          "statistic": "2026-10-14",
+          "value": 231,
+          "pdf_coordinate_pt": 139.86070251464844,
+          "expected_coordinate_pt": 139.86071061904465,
+          "abs_error_pt": 8.10439621545811e-06
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-08",
+          "value": 6211,
+          "pdf_coordinate_pt": 81.2379150390625,
+          "expected_coordinate_pt": 81.23791258032306,
+          "abs_error_pt": 2.4587394449326894e-06
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-09",
+          "value": 4448,
+          "pdf_coordinate_pt": 87.18392181396484,
+          "expected_coordinate_pt": 87.18392210110797,
+          "abs_error_pt": 2.871431235007549e-07
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-10",
+          "value": 4367,
+          "pdf_coordinate_pt": 87.51123046875,
+          "expected_coordinate_pt": 87.51123005806485,
+          "abs_error_pt": 4.1068514633479936e-07
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-11",
+          "value": 3983,
+          "pdf_coordinate_pt": 89.15043640136719,
+          "expected_coordinate_pt": 89.15043339694563,
+          "abs_error_pt": 3.004421557761816e-06
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-12",
+          "value": 7023,
+          "pdf_coordinate_pt": 79.04969024658203,
+          "expected_coordinate_pt": 79.04968532640446,
+          "abs_error_pt": 4.92017757380836e-06
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-13",
+          "value": 4791,
+          "pdf_coordinate_pt": 85.86095428466797,
+          "expected_coordinate_pt": 85.86095076011682,
+          "abs_error_pt": 3.5245511469383928e-06
+        },
+        {
+          "series": "eip155:56",
+          "statistic": "2026-10-14",
+          "value": 4954,
+          "pdf_coordinate_pt": 85.2651138305664,
+          "expected_coordinate_pt": 85.26511316106614,
+          "abs_error_pt": 6.695002667811423e-07
+        }
+      ],
+      "max_x_axis_tick_error_pt": 0.0,
+      "method": "Unique token_id per chain_key and UTC creation date; calibrate each line against log-scale tick positions in the published vector PDF."
+    },
+    {
+      "filename": "fig3_market_coverage.pdf",
+      "sha256": "26a5edb46d9fcbbb03a7f64557b074d0e00f490ed7839c910e1e121fe4422156",
+      "git_blob": "a9cc491fbf0babfec1ca6c4a827a92a9db99b5ae",
+      "page_size_pt": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "n_scalar_checks": 21,
+      "max_error_pt": 2.288818359375e-05,
+      "tolerance_pt": 0.01,
+      "geometry_pass": true,
+      "rows": [
+        {
+          "series": "macro",
+          "statistic": "reviewed",
+          "value": 24,
+          "pdf_coordinate_pt": 211.20787048339844,
+          "expected_coordinate_pt": 211.2078628540039,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "macro",
+          "statistic": "with_history",
+          "value": 12,
+          "pdf_coordinate_pt": 139.0897674560547,
+          "expected_coordinate_pt": 139.08975982666016,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "macro",
+          "statistic": "eligible",
+          "value": 5,
+          "pdf_coordinate_pt": 97.02086639404297,
+          "expected_coordinate_pt": 97.02086639404297,
+          "abs_error_pt": 0.0
+        },
+        {
+          "series": "solana",
+          "statistic": "reviewed",
+          "value": 24,
+          "pdf_coordinate_pt": 211.20787048339844,
+          "expected_coordinate_pt": 211.2078628540039,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "solana",
+          "statistic": "with_history",
+          "value": 22,
+          "pdf_coordinate_pt": 199.18820190429688,
+          "expected_coordinate_pt": 199.18817901611328,
+          "abs_error_pt": 2.288818359375e-05
+        },
+        {
+          "series": "solana",
+          "statistic": "eligible",
+          "value": 11,
+          "pdf_coordinate_pt": 133.07992553710938,
+          "expected_coordinate_pt": 133.07991790771484,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "bnb",
+          "statistic": "reviewed",
+          "value": 22,
+          "pdf_coordinate_pt": 199.1881866455078,
+          "expected_coordinate_pt": 199.18817901611328,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "bnb",
+          "statistic": "with_history",
+          "value": 22,
+          "pdf_coordinate_pt": 199.18820190429688,
+          "expected_coordinate_pt": 199.18817901611328,
+          "abs_error_pt": 2.288818359375e-05
+        },
+        {
+          "series": "bnb",
+          "statistic": "eligible",
+          "value": 10,
+          "pdf_coordinate_pt": 127.07008361816406,
+          "expected_coordinate_pt": 127.07007598876953,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "base_token",
+          "statistic": "reviewed",
+          "value": 24,
+          "pdf_coordinate_pt": 211.20787048339844,
+          "expected_coordinate_pt": 211.2078628540039,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "base_token",
+          "statistic": "with_history",
+          "value": 12,
+          "pdf_coordinate_pt": 139.08978271484375,
+          "expected_coordinate_pt": 139.08975982666016,
+          "abs_error_pt": 2.288818359375e-05
+        },
+        {
+          "series": "base_token",
+          "statistic": "eligible",
+          "value": 1,
+          "pdf_coordinate_pt": 72.98150634765625,
+          "expected_coordinate_pt": 72.98149871826172,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_listing",
+          "statistic": "reviewed",
+          "value": 2,
+          "pdf_coordinate_pt": 78.9913330078125,
+          "expected_coordinate_pt": 78.99134063720703,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_listing",
+          "statistic": "with_history",
+          "value": 2,
+          "pdf_coordinate_pt": 78.9913558959961,
+          "expected_coordinate_pt": 78.99134063720703,
+          "abs_error_pt": 1.52587890625e-05
+        },
+        {
+          "series": "pump_listing",
+          "statistic": "eligible",
+          "value": 1,
+          "pdf_coordinate_pt": 72.98150634765625,
+          "expected_coordinate_pt": 72.98149871826172,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_revenue",
+          "statistic": "reviewed",
+          "value": 26,
+          "pdf_coordinate_pt": 223.22755432128906,
+          "expected_coordinate_pt": 223.22754669189453,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_revenue",
+          "statistic": "with_history",
+          "value": 6,
+          "pdf_coordinate_pt": 103.03072357177734,
+          "expected_coordinate_pt": 103.03070831298828,
+          "abs_error_pt": 1.52587890625e-05
+        },
+        {
+          "series": "pump_revenue",
+          "statistic": "eligible",
+          "value": 0,
+          "pdf_coordinate_pt": 66.97166442871094,
+          "expected_coordinate_pt": 66.9716567993164,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_sale",
+          "statistic": "reviewed",
+          "value": 26,
+          "pdf_coordinate_pt": 223.22755432128906,
+          "expected_coordinate_pt": 223.22754669189453,
+          "abs_error_pt": 7.62939453125e-06
+        },
+        {
+          "series": "pump_sale",
+          "statistic": "with_history",
+          "value": 6,
+          "pdf_coordinate_pt": 103.03072357177734,
+          "expected_coordinate_pt": 103.03070831298828,
+          "abs_error_pt": 1.52587890625e-05
+        },
+        {
+          "series": "pump_sale",
+          "statistic": "eligible",
+          "value": 0,
+          "pdf_coordinate_pt": 66.97166442871094,
+          "expected_coordinate_pt": 66.9716567993164,
+          "abs_error_pt": 7.62939453125e-06
+        }
+      ],
+      "method": "Reviewed and with-history count distinct detailed outcomes in each discovery category. Eligible uses accepted rule-review semantic_categories corroborated by pm_mapping. Using discovery categories for all three yields one extra outcome in Pump revenue and Pump sale: the CEX listing market was discovered in all three Pump categories, but assigned only to pump_listing.",
+      "review_input_sha256": "b36a093e5f57ba36badf30ae74b257ef25aa8d9c55aad3b6cac31cc3033bada1"
+    },
+    {
+      "filename": "fig4_checkpoint_timing.pdf",
+      "sha256": "d258d52fb92807189ed0ecbd75c3343c8b8e2d674611670ae2eb1033d02be89a",
+      "git_blob": "95c7bc87c3d73beb31c7bdd4d1768330d37a6017",
+      "page_size_pt": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "n_scalar_checks": 20,
+      "max_error_pt": 2.2739411946304244e-05,
+      "tolerance_pt": 0.01,
+      "geometry_pass": true,
+      "rows": [
+        {
+          "series": "T0",
+          "statistic": "min",
+          "value": 0.007516666666666667,
+          "pdf_coordinate_pt": 81.4377670288086,
+          "expected_coordinate_pt": 81.43776744735266,
+          "abs_error_pt": 4.185440616311098e-07
+        },
+        {
+          "series": "T0",
+          "statistic": "q1",
+          "value": 0.025233333333333333,
+          "pdf_coordinate_pt": 99.71932220458984,
+          "expected_coordinate_pt": 99.71932600167987,
+          "abs_error_pt": 3.7970900308437194e-06
+        },
+        {
+          "series": "T0",
+          "statistic": "median",
+          "value": 0.03796666666666667,
+          "pdf_coordinate_pt": 105.8865737915039,
+          "expected_coordinate_pt": 105.88656935490066,
+          "abs_error_pt": 4.4366032483367235e-06
+        },
+        {
+          "series": "T0",
+          "statistic": "q3",
+          "value": 0.13323333333333334,
+          "pdf_coordinate_pt": 124.83763122558594,
+          "expected_coordinate_pt": 124.83762730533036,
+          "abs_error_pt": 3.920255579714649e-06
+        },
+        {
+          "series": "T0",
+          "statistic": "max",
+          "value": 14.772616666666666,
+          "pdf_coordinate_pt": 195.9147186279297,
+          "expected_coordinate_pt": 195.91471160708608,
+          "abs_error_pt": 7.020843611371674e-06
+        },
+        {
+          "series": "T24",
+          "statistic": "min",
+          "value": 0.013016666666666668,
+          "pdf_coordinate_pt": 89.72693634033203,
+          "expected_coordinate_pt": 89.72694116292783,
+          "abs_error_pt": 4.822595798259499e-06
+        },
+        {
+          "series": "T24",
+          "statistic": "q1",
+          "value": 0.30833750000000004,
+          "pdf_coordinate_pt": 137.50433349609375,
+          "expected_coordinate_pt": 137.5043338919994,
+          "abs_error_pt": 3.9590565847902326e-07
+        },
+        {
+          "series": "T24",
+          "statistic": "median",
+          "value": 0.6259000000000001,
+          "pdf_coordinate_pt": 148.19204711914062,
+          "expected_coordinate_pt": 148.19203280291822,
+          "abs_error_pt": 1.4316222404886503e-05
+        },
+        {
+          "series": "T24",
+          "statistic": "q3",
+          "value": 3.112216666666667,
+          "pdf_coordinate_pt": 172.404052734375,
+          "expected_coordinate_pt": 172.40404468136097,
+          "abs_error_pt": 8.053014028064354e-06
+        },
+        {
+          "series": "T24",
+          "statistic": "max",
+          "value": 18.850399999999997,
+          "pdf_coordinate_pt": 199.5944366455078,
+          "expected_coordinate_pt": 199.59442579617317,
+          "abs_error_pt": 1.0849334643125985e-05
+        },
+        {
+          "series": "T48",
+          "statistic": "min",
+          "value": 0.01905,
+          "pdf_coordinate_pt": 95.47593688964844,
+          "expected_coordinate_pt": 95.47593974204226,
+          "abs_error_pt": 2.8523938198077303e-06
+        },
+        {
+          "series": "T48",
+          "statistic": "q1",
+          "value": 0.3492166666666667,
+          "pdf_coordinate_pt": 139.3837127685547,
+          "expected_coordinate_pt": 139.3837137159272,
+          "abs_error_pt": 9.473725128827937e-07
+        },
+        {
+          "series": "T48",
+          "statistic": "median",
+          "value": 1.3060666666666667,
+          "pdf_coordinate_pt": 159.2962188720703,
+          "expected_coordinate_pt": 159.29620867940127,
+          "abs_error_pt": 1.019266903767857e-05
+        },
+        {
+          "series": "T48",
+          "statistic": "q3",
+          "value": 3.95245,
+          "pdf_coordinate_pt": 176.01193237304688,
+          "expected_coordinate_pt": 176.01192623700655,
+          "abs_error_pt": 6.1360403265098284e-06
+        },
+        {
+          "series": "T48",
+          "statistic": "max",
+          "value": 101.73933333333333,
+          "pdf_coordinate_pt": 225.04400634765625,
+          "expected_coordinate_pt": 225.0439836082443,
+          "abs_error_pt": 2.2739411946304244e-05
+        },
+        {
+          "series": "T72",
+          "statistic": "min",
+          "value": 0.02475,
+          "pdf_coordinate_pt": 99.4273681640625,
+          "expected_coordinate_pt": 99.42736914109564,
+          "abs_error_pt": 9.770331388381237e-07
+        },
+        {
+          "series": "T72",
+          "statistic": "q1",
+          "value": 0.34870416666666665,
+          "pdf_coordinate_pt": 139.36154174804688,
+          "expected_coordinate_pt": 139.361543424538,
+          "abs_error_pt": 1.6764911379141267e-06
+        },
+        {
+          "series": "T72",
+          "statistic": "median",
+          "value": 1.246225,
+          "pdf_coordinate_pt": 158.5882110595703,
+          "expected_coordinate_pt": 158.58820324029347,
+          "abs_error_pt": 7.819276845566492e-06
+        },
+        {
+          "series": "T72",
+          "statistic": "q3",
+          "value": 3.272266666666667,
+          "pdf_coordinate_pt": 173.16107177734375,
+          "expected_coordinate_pt": 173.16105977151827,
+          "abs_error_pt": 1.2005825482219734e-05
+        },
+        {
+          "series": "T72",
+          "statistic": "max",
+          "value": 142.6912,
+          "pdf_coordinate_pt": 230.15040588378906,
+          "expected_coordinate_pt": 230.15039323643964,
+          "abs_error_pt": 1.2647349421968102e-05
+        }
+      ],
+      "method": "Only observed JSON checkpoints. Delay is actual_completed_at_utc minus scheduled_at_utc, in minutes. Type-7 linear sample quantiles and full extremes; log-axis conversion after computing summary statistics.",
+      "sample_size_labels": [
+        [
+          "T0 (n=4,197)",
+          true
+        ],
+        [
+          "T24 (n=4,182)",
+          true
+        ],
+        [
+          "T48 (n=4,181)",
+          true
+        ],
+        [
+          "T72 (n=4,176)",
+          true
+        ]
+      ]
+    },
+    {
+      "filename": "fig5_metadata_coverage.pdf",
+      "sha256": "a8998384f3c2ca67934f8dd389cb69e14d5b2e7528088e723241649c0c5db7e5",
+      "git_blob": "7988117ea4d88e47366210b270ed9b728b212f70",
+      "page_size_pt": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "n_scalar_checks": 12,
+      "max_error_pt": 1.1244694597678517e-05,
+      "tolerance_pt": 0.01,
+      "geometry_pass": true,
+      "rows": [
+        {
+          "series": "T0",
+          "statistic": "observed",
+          "value": 4197,
+          "pdf_coordinate_pt": 173.15396118164062,
+          "expected_coordinate_pt": 173.1539698799349,
+          "abs_error_pt": 8.698294266196172e-06
+        },
+        {
+          "series": "T0",
+          "statistic": "request_failed",
+          "value": 468,
+          "pdf_coordinate_pt": 19.308090209960938,
+          "expected_coordinate_pt": 19.308090994474515,
+          "abs_error_pt": 7.845135776562984e-07
+        },
+        {
+          "series": "T0",
+          "statistic": "parse_failed",
+          "value": 3,
+          "pdf_coordinate_pt": 0.123779296875,
+          "expected_coordinate_pt": 0.12376981406714432,
+          "abs_error_pt": 9.482807855676345e-06
+        },
+        {
+          "series": "T24",
+          "statistic": "observed",
+          "value": 4182,
+          "pdf_coordinate_pt": 172.5351104736328,
+          "expected_coordinate_pt": 172.5351208095992,
+          "abs_error_pt": 1.0335966379670936e-05
+        },
+        {
+          "series": "T24",
+          "statistic": "request_failed",
+          "value": 483,
+          "pdf_coordinate_pt": 19.92694091796875,
+          "expected_coordinate_pt": 19.926940064810235,
+          "abs_error_pt": 8.531585145021836e-07
+        },
+        {
+          "series": "T24",
+          "statistic": "parse_failed",
+          "value": 3,
+          "pdf_coordinate_pt": 0.123779296875,
+          "expected_coordinate_pt": 0.12376981406714432,
+          "abs_error_pt": 9.482807855676345e-06
+        },
+        {
+          "series": "T48",
+          "statistic": "observed",
+          "value": 4181,
+          "pdf_coordinate_pt": 172.49386596679688,
+          "expected_coordinate_pt": 172.49386420491012,
+          "abs_error_pt": 1.7618867502733337e-06
+        },
+        {
+          "series": "T48",
+          "statistic": "request_failed",
+          "value": 484,
+          "pdf_coordinate_pt": 19.968185424804688,
+          "expected_coordinate_pt": 19.968196669499285,
+          "abs_error_pt": 1.1244694597678517e-05
+        },
+        {
+          "series": "T48",
+          "statistic": "parse_failed",
+          "value": 3,
+          "pdf_coordinate_pt": 0.123779296875,
+          "expected_coordinate_pt": 0.12376981406714432,
+          "abs_error_pt": 9.482807855676345e-06
+        },
+        {
+          "series": "T72",
+          "statistic": "observed",
+          "value": 4176,
+          "pdf_coordinate_pt": 172.28758239746094,
+          "expected_coordinate_pt": 172.2875811814649,
+          "abs_error_pt": 1.2159960363078426e-06
+        },
+        {
+          "series": "T72",
+          "statistic": "request_failed",
+          "value": 489,
+          "pdf_coordinate_pt": 20.174468994140625,
+          "expected_coordinate_pt": 20.174479692944523,
+          "abs_error_pt": 1.0698803897923881e-05
+        },
+        {
+          "series": "T72",
+          "statistic": "parse_failed",
+          "value": 3,
+          "pdf_coordinate_pt": 0.123779296875,
+          "expected_coordinate_pt": 0.12376981406714432,
+          "abs_error_pt": 9.482807855676345e-06
+        }
+      ],
+      "method": "Each independently counted terminal status divided by all scheduled rows at its own checkpoint; widths of all three coloured PDF bar segments tested, including the tiny parse/evidence group.",
+      "planned_each": [
+        4668,
+        4668,
+        4668,
+        4668
+      ],
+      "printed_counts": [
+        [
+          "T0",
+          "observed",
+          4197,
+          true
+        ],
+        [
+          "T0",
+          "request_failed",
+          468,
+          true
+        ],
+        [
+          "T24",
+          "observed",
+          4182,
+          true
+        ],
+        [
+          "T24",
+          "request_failed",
+          483,
+          true
+        ],
+        [
+          "T48",
+          "observed",
+          4181,
+          true
+        ],
+        [
+          "T48",
+          "request_failed",
+          484,
+          true
+        ],
+        [
+          "T72",
+          "observed",
+          4176,
+          true
+        ],
+        [
+          "T72",
+          "request_failed",
+          489,
+          true
+        ]
+      ]
+    }
+  ],
+  "scalar_checks": 74,
+  "passes": true
+}

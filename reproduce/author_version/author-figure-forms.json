@@ -1,0 +1,132 @@
+{
+  "reference_pdf_sha256": "ce571516fb4740f086d05a4ac2bb9448d479847fd691f9da5238cc995f41def4",
+  "reference_pages": 31,
+  "forms": [
+    {
+      "label": "Figure 1",
+      "filename": "fig1_issuance_mechanisms.pdf",
+      "source_page": 2,
+      "resource_name": "Im1",
+      "bbox": [
+        0.0,
+        39.5,
+        468.0,
+        228.9600067138672
+      ],
+      "stream_sha256": "536d1b8110f35bf244f9efa22c9a6f03a1c3ea380661409c6b226f37b6e7d611",
+      "trimmed_stream_sha256": "f93b11820057152ad77896e404cf40e9f0895958dc956cdb8dbb68fd327ac15b"
+    },
+    {
+      "label": "Figure 2",
+      "filename": "fig_token_lifecycle.pdf",
+      "source_page": 3,
+      "resource_name": "Im2",
+      "bbox": [
+        0.0,
+        0.0,
+        468.0,
+        410.0
+      ],
+      "stream_sha256": "f0bfdea418887093fb1a23518868bc84514ddf605cab189ccf3f405ea143521c",
+      "trimmed_stream_sha256": "e5a8c1e5cd54e69223d85f98e40743998fb1e7f2e109988b76db4576ea06f5c5"
+    },
+    {
+      "label": "Figure 3",
+      "filename": "address.pdf",
+      "source_page": 7,
+      "resource_name": "Im3",
+      "bbox": [
+        0.0,
+        0.0,
+        468.0,
+        243.4250030517578
+      ],
+      "stream_sha256": "45828ec63b3196a2946f21fa2bbb650c8c8b702287acae980b7383cc2c42e784",
+      "trimmed_stream_sha256": "9ce850f9367a0bba53f883f1c72a6b399398e74f2de6eea2c3774336f8bbd40b"
+    },
+    {
+      "label": "Table 3",
+      "filename": "data_product_illustration.pdf",
+      "source_page": 9,
+      "resource_name": "Im4",
+      "bbox": [
+        0.0,
+        0.0,
+        468.0,
+        176.0
+      ],
+      "stream_sha256": "582d70fa53c2139a630f0f08323c1cd95f8fa440278f78a402cbafd642942724",
+      "trimmed_stream_sha256": "a3f2985c5721987db9bbdfd73c2e931fb3142605cc095ba234e33223bf90a83e"
+    },
+    {
+      "label": "Figure 4 left",
+      "filename": "fig2_creation_activity.pdf",
+      "source_page": 11,
+      "resource_name": "Im5",
+      "bbox": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "stream_sha256": "133ce3fbb494c42441e8bdefc6029800551037d75c5881b28bf604006956a7e6",
+      "trimmed_stream_sha256": "4bd426f977c45edc92ed001cfd1665f6fada4df3b9088a15c3b0a7343d89ad2c"
+    },
+    {
+      "label": "Figure 4 right",
+      "filename": "fig3_market_coverage.pdf",
+      "source_page": 11,
+      "resource_name": "Im6",
+      "bbox": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "stream_sha256": "edbca5a5d44e56d13ec5a3012d048cb9671a7bf4077bf1fbd5754c82a9f6805e",
+      "trimmed_stream_sha256": "a243bdde662d201cb39d480d2fc7c6c689691a6cd38b5feda484a062d9038985"
+    },
+    {
+      "label": "Figure 5 left",
+      "filename": "fig4_checkpoint_timing.pdf",
+      "source_page": 12,
+      "resource_name": "Im7",
+      "bbox": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "stream_sha256": "286532147f05a5615762e741b28a29c14027ad51f561d7e33db38de6ac0d72fb",
+      "trimmed_stream_sha256": "293e0720e6e42c564b1e122c101b14dbe9b24a708d253ec98debf9b5c63b70b9"
+    },
+    {
+      "label": "Figure 5 right",
+      "filename": "fig5_metadata_coverage.pdf",
+      "source_page": 12,
+      "resource_name": "Im8",
+      "bbox": [
+        0.0,
+        0.0,
+        243.77952575683594,
+        198.42520141601562
+      ],
+      "stream_sha256": "96721b45663ab733316478abb991c058617b35eff6c7128ca549e395cd9fafb4",
+      "trimmed_stream_sha256": "0def8ac861925b4425c4270373c792d54307a95e0479410552aeb561690e80e4"
+    },
+    {
+      "label": "Figure 6",
+      "filename": "fig6_research_roadmap.pdf",
+      "source_page": 13,
+      "resource_name": "Im9",
+      "bbox": [
+        0.0,
+        0.0,
+        468.0,
+        262.0
+      ],
+      "stream_sha256": "b57ce73f6bc6795b8ea5e67486f5fd64a455710620fbfe3c1390ac5016e7adea",
+      "trimmed_stream_sha256": "64ae64e3db92e69390293c5444a739d822edaa2d6b7f74a9cc0d0cad7adf7a62"
+    }
+  ]
+}

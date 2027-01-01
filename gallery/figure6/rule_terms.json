@@ -1,0 +1,316 @@
+{
+  "platforms": [
+    "pump.fun",
+    "clanker",
+    "four.meme"
+  ],
+  "n": [
+    70,
+    29,
+    22
+  ],
+  "dates": [
+    {
+      "first": "2024-01-10",
+      "last": "2026-10-13",
+      "n": 70,
+      "kind": "document_date_utc"
+    },
+    {
+      "first": "2025-11-07",
+      "last": "2026-10-23",
+      "n": 29,
+      "kind": "document_date_utc"
+    },
+    {
+      "first": "2024-09-19",
+      "last": "2026-02-13",
+      "n": 9,
+      "kind": "mixed timeline dates"
+    }
+  ],
+  "counts": {
+    "fee": [
+      25,
+      15,
+      4
+    ],
+    "curve": [
+      24,
+      1,
+      5
+    ],
+    "creator": [
+      22,
+      0,
+      1
+    ],
+    "pool": [
+      11,
+      9,
+      1
+    ],
+    "trade": [
+      14,
+      0,
+      4
+    ],
+    "creation": [
+      8,
+      3,
+      4
+    ],
+    "protocol": [
+      11,
+      1,
+      1
+    ],
+    "recipient": [
+      6,
+      5,
+      1
+    ],
+    "reserve": [
+      12,
+      0,
+      0
+    ],
+    "reward": [
+      6,
+      5,
+      1
+    ],
+    "creator fee": [
+      11,
+      0,
+      0
+    ],
+    "liquidity": [
+      6,
+      4,
+      1
+    ],
+    "allocation": [
+      1,
+      7,
+      2
+    ],
+    "migration": [
+      7,
+      0,
+      3
+    ],
+    "hook": [
+      0,
+      8,
+      0
+    ],
+    "protocol fee": [
+      6,
+      1,
+      1
+    ],
+    "cashback": [
+      7,
+      0,
+      0
+    ],
+    "supply": [
+      1,
+      5,
+      1
+    ],
+    "swap": [
+      3,
+      4,
+      0
+    ],
+    "locker": [
+      0,
+      6,
+      0
+    ],
+    "tax": [
+      0,
+      0,
+      5
+    ],
+    "bonding curve": [
+      4,
+      0,
+      0
+    ],
+    "fee conversion": [
+      0,
+      4,
+      0
+    ],
+    "purchase": [
+      0,
+      1,
+      3
+    ],
+    "graduation": [
+      0,
+      1,
+      2
+    ],
+    "volatility": [
+      0,
+      3,
+      0
+    ],
+    "X Mode": [
+      0,
+      0,
+      2
+    ],
+    "dynamic fee": [
+      0,
+      2,
+      0
+    ],
+    "trading fee": [
+      1,
+      0,
+      1
+    ]
+  },
+  "fee_with": {
+    "curve": [
+      8,
+      0,
+      0
+    ],
+    "creator": [
+      17,
+      0,
+      0
+    ],
+    "pool": [
+      4,
+      4,
+      0
+    ],
+    "trade": [
+      5,
+      0,
+      1
+    ],
+    "creation": [
+      1,
+      0,
+      2
+    ],
+    "protocol": [
+      10,
+      1,
+      1
+    ],
+    "recipient": [
+      4,
+      5,
+      0
+    ],
+    "reserve": [
+      3,
+      0,
+      0
+    ],
+    "reward": [
+      1,
+      5,
+      0
+    ],
+    "creator fee": [
+      11,
+      0,
+      0
+    ],
+    "liquidity": [
+      3,
+      1,
+      0
+    ],
+    "allocation": [
+      1,
+      4,
+      0
+    ],
+    "migration": [
+      2,
+      0,
+      0
+    ],
+    "hook": [
+      0,
+      5,
+      0
+    ],
+    "protocol fee": [
+      6,
+      1,
+      1
+    ],
+    "cashback": [
+      1,
+      0,
+      0
+    ],
+    "swap": [
+      2,
+      3,
+      0
+    ],
+    "locker": [
+      0,
+      4,
+      0
+    ],
+    "tax": [
+      0,
+      0,
+      1
+    ],
+    "bonding curve": [
+      1,
+      0,
+      0
+    ],
+    "fee conversion": [
+      0,
+      4,
+      0
+    ],
+    "purchase": [
+      0,
+      0,
+      2
+    ],
+    "graduation": [
+      0,
+      0,
+      1
+    ],
+    "volatility": [
+      0,
+      3,
+      0
+    ],
+    "X Mode": [
+      0,
+      0,
+      2
+    ],
+    "dynamic fee": [
+      0,
+      2,
+      0
+    ],
+    "trading fee": [
+      1,
+      0,
+      1
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "plates": {
+    "fig_address_activity": {
+      "movable_groups": 4,
+      "native_reference_forms": [
+        "3a\u2013c"
+      ],
+      "raster_images": 0
+    },
+    "fig_coverage_gallery": {
+      "movable_groups": 5,
+      "native_reference_forms": [
+        "4b",
+        "4c",
+        "4d",
+        "4e"
+      ],
+      "raster_images": 0
+    },
+    "fig_reuse_gallery": {
+      "movable_groups": 7,
+      "native_reference_forms": [],
+      "raster_images": 0
+    }
+  },
+  "original_address_pixel_comparison_144dpi": "identical",
+  "original_axis_and_legend_labels_retained_in": [
+    "4b",
+    "4c",
+    "4d",
+    "4e"
+  ]
+}

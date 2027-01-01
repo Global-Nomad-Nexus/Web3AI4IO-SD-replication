@@ -1,0 +1,60 @@
+{
+  "population": "210 sampled tokens, 70 per platform, first 72 hours after creation.",
+  "unit": "One verified exchange event with two positive absolute legs. A transaction can contain multiple events.",
+  "coverage": "Tracked launch venues and three verified successor pools. Counts in incompletely decoded windows are lower bounds.",
+  "interpretation": "A sale requires an observed sell event. Absence of a witnessed sale is inconclusive for partially decoded tokens.",
+  "counts": {
+    "pump.fun": {
+      "pilot_tokens": 70,
+      "tokens_with_trade": 59,
+      "tokens_with_observed_sale": 30,
+      "tokens_with_noncreation_trade": 59,
+      "token_days": 210,
+      "fully_enumerated_token_days": 150,
+      "trade_leg_counts": "lower_bound",
+      "verified_legs": 170,
+      "buy_legs": 128,
+      "sell_legs": 42,
+      "distinct_witnessed_transactions": 154
+    },
+    "clanker": {
+      "pilot_tokens": 70,
+      "tokens_with_trade": 57,
+      "tokens_with_observed_sale": 11,
+      "tokens_with_noncreation_trade": 20,
+      "token_days": 210,
+      "fully_enumerated_token_days": 210,
+      "trade_leg_counts": "complete",
+      "verified_legs": 698,
+      "buy_legs": 328,
+      "sell_legs": 370,
+      "distinct_witnessed_transactions": 453
+    },
+    "four.meme": {
+      "pilot_tokens": 70,
+      "tokens_with_trade": 52,
+      "tokens_with_observed_sale": 4,
+      "tokens_with_noncreation_trade": 6,
+      "token_days": 210,
+      "fully_enumerated_token_days": 210,
+      "trade_leg_counts": "complete",
+      "verified_legs": 71,
+      "buy_legs": 62,
+      "sell_legs": 9,
+      "distinct_witnessed_transactions": 71
+    },
+    "all": {
+      "pilot_tokens": 210,
+      "tokens_with_trade": 168,
+      "tokens_with_observed_sale": 45,
+      "tokens_with_noncreation_trade": 85,
+      "token_days": 630,
+      "fully_enumerated_token_days": 570,
+      "trade_leg_counts": "lower_bound",
+      "verified_legs": 939,
+      "buy_legs": 518,
+      "sell_legs": 421,
+      "distinct_witnessed_transactions": 678
+    }
+  }
+}

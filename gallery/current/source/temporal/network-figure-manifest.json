@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "title": "Figures 5e and A2. Which addresses form the core of issuance?",
+    "claim": "The weekly cores have different activity dates and shares of issuance. The second plate checks time aggregation and degree-preserving perturbations.",
+    "evidence_state": "observed",
+    "cross_discipline_mode": true,
+    "target_medium": "journal-full-width",
+    "final_width_mm": 190.5,
+    "printed_width_mm": 177.8
+  },
+  "network": {
+    "node_unit": "One group with the same weekly core status and daily presence pattern, or a date. All node keys are platform-specific.",
+    "node_types": [
+      "address group",
+      "UTC date"
+    ],
+    "edge_relation": "At least one launch by each address in that group on the given date. Each group has one edge per active day.",
+    "directed": false,
+    "weighted": false,
+    "signed": false,
+    "temporal": true,
+    "geographic": false,
+    "layers": 3,
+    "node_count": 270,
+    "edge_count": 827
+  },
+  "references": [
+    {
+      "title": "The human disease network",
+      "venue": "PNAS",
+      "year": 2007,
+      "doi_or_url": "https://doi.org/10.1073/pnas.0701361104",
+      "source_domain": "network medicine",
+      "role": "topology",
+      "figure_anchor": "Bipartite representation of two entity sets in the article",
+      "borrowed_grammar": "Keep entity classes separate and display direct links.",
+      "excluded_semantics": "No disease variables and no one-mode projection."
+    },
+    {
+      "title": "Community structure in time-dependent, multiscale, and multiplex networks",
+      "venue": "Science",
+      "year": 2010,
+      "doi_or_url": "https://doi.org/10.1126/science.1184819",
+      "source_domain": "network science",
+      "role": "encoding",
+      "figure_anchor": "Treatment of node identity across time in the article",
+      "borrowed_grammar": "Maintain a fixed address identity within a platform over time.",
+      "excluded_semantics": "No community assignment, interlayer coupling or cross-chain identity."
+    },
+    {
+      "title": "Large scale networks fingerprinting and visualization using the k-core decomposition",
+      "venue": "NeurIPS (NIPS 2005)",
+      "year": 2005,
+      "doi_or_url": "https://papers.nips.cc/paper_files/paper/2005/hash/b19aa25ff58940d974234b48391b9549-Abstract.html",
+      "source_domain": "network visualisation",
+      "role": "editorial",
+      "figure_anchor": "Article-wide radial core layout",
+      "borrowed_grammar": "Separate the inner group from the outer group using position.",
+      "excluded_semantics": "Only two levels are distinguished. Geometry within each level does not encode further coreness."
+    },
+    {
+      "title": "Assessing data mining results via swap randomization",
+      "venue": "ACM Transactions on Knowledge Discovery from Data",
+      "year": 2007,
+      "doi_or_url": "https://doi.org/10.1145/1297332.1297338",
+      "source_domain": "data mining",
+      "role": "encoding",
+      "figure_anchor": "Article-wide binary swap principle",
+      "borrowed_grammar": "Preserve address and hour degrees when generating descriptive reference ranges.",
+      "excluded_semantics": "No formal significance, mixing-time or independence claim."
+    }
+  ],
+  "encoding": {
+    "layout": {
+      "name": "Radial incidence graph with day anchors and grouped address nodes",
+      "parameters": {
+        "date_order": "8 to 14 October clockwise",
+        "day_ring_radius": 66
+      },
+      "position_semantics": "Inner for the maximum k-core addresses, outer for others. Angle of date squares denotes date. Other positions minimise clutter only.",
+      "depth_purpose": "none",
+      "random_seed": null
+    },
+    "node": {
+      "shape_role": "node type",
+      "area_role": "Circle area proportional to log(1 + addresses in group).",
+      "fill_role": "Core group in platform colour. Other groups grey. Date squares navy.",
+      "outline_role": "Contrast only",
+      "label_tiers": [
+        "essential",
+        "contextual",
+        "supplementary"
+      ]
+    },
+    "edge": {
+      "width_role": "Unweighted, with minor adjustments to separate large bundles from singleton paths",
+      "color_role": "Core or other",
+      "arrow_role": "none",
+      "dash_role": "none"
+    },
+    "legend": "Squares are dates. Circles group addresses with matching active dates and weekly core status. Edges record issuance on those dates. Day-specific HHI uses all launches on each platform."
+  },
+  "transformations": {
+    "projection": "none",
+    "community_method": "none",
+    "filters": [
+      "All 367373 successful creations in the three-platform registry during 8–14 October 2026 UTC. No sampling or top-N filter. Empty hour bins are omitted from peeling."
+    ],
+    "aggregations": [
+      "Binary address-hour presence across the week for k-core computation.",
+      "For display, group addresses by weekly membership and active dates and replace hours with dates. Every original address is represented. Two inactive Clanker hours remain in the timing grid."
+    ],
+    "bundling": "Outer links use shared annular routes. Select a group in the explorer to trace its links.",
+    "counts_before": {
+      "nodes": 100613,
+      "edges": 167136
+    },
+    "counts_after": {
+      "nodes": 270,
+      "edges": 827
+    }
+  },
+  "qa": {
+    "overlap_scan": true,
+    "connector_scan": true,
+    "clipping_scan": true,
+    "colorblind_check": true,
+    "grayscale_check": true,
+    "text_min_pt": 7.6,
+    "provenance_complete": true,
+    "license_check": true,
+    "privacy_check": true
+  },
+  "provenance": {
+    "data_sources": [
+      "registry.csv 379fa57b, SHA256 e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+      "https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8",
+      "sample.json",
+      "rewired.csv",
+      "within.csv"
+    ],
+    "software": [
+      "NetworkX 3.4.2",
+      "NumPy 2.3.5",
+      "Python 3.12",
+      "Inkscape 1.4",
+      "PyMuPDF 1.26.6",
+      "GNU C++17"
+    ],
+    "assets": [
+      "Original vector elements, Liberation Sans via system font. No external illustrations."
+    ],
+    "privacy_notes": "No wallet strings. Patterns may be linkable. Retain fine-grained data locally for disclosure review.",
+    "manual_refinement": "none"
+  },
+  "outputs": {
+    "editable_source": "art/Core-and-concentration.drawio",
+    "svg": "art/Core-and-concentration.svg",
+    "pdf": "art/Web3AI4IO-Figure-5e.pdf",
+    "png": "art/Core-and-concentration.png",
+    "caption": "Squares are dates. Circles group addresses with matching active dates and weekly core status. Edges record issuance on those dates. Day-specific HHI uses all launches on each platform."
+  },
+  "iconography_mode": "minimal-scientific",
+  "composition_mechanism": "Identical seven-date spatial anchors, inner and outer profile groups, share bars and labelled local HHI axes. Page two preserves time order in a matrix and daily intersecting cohort bands.",
+  "grayscale_encoding": "Inner and outer position, date squares, platform titles, glyphs and labels distinguish all groups independently of colour.",
+  "palette": {
+    "ink": "#152D48",
+    "surface": "#FFFFFF",
+    "primary": "#00837C",
+    "secondary": "#7551C2",
+    "status_accent": "#CE7216",
+    "divider": "#D1DDE6"
+  },
+  "semantic_graphics": [
+    {
+      "concept": "Pump.fun · Observed issuance by recorded roles",
+      "visual_encoding": "Two concentric sets of activity-pattern nodes linked to dates",
+      "shape_ids": [
+        "net-0",
+        "head-0"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Observed issuance by recorded roles"
+    },
+    {
+      "concept": "Pump.fun · Daily membership differs from fixed weekly membership",
+      "visual_encoding": "Ordered matrix of active hours with adjacent-date recurrence bands",
+      "shape_ids": [
+        "hourly-0",
+        "daily-0"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Daily membership differs from fixed weekly membership"
+    },
+    {
+      "concept": "Pump.fun · Sensitivity assessment of the descriptive network",
+      "visual_encoding": "Side-by-side time grids and degree-preserving reference ranges",
+      "shape_ids": [
+        "bins-0",
+        "reference-0"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Sensitivity assessment of the descriptive network"
+    },
+    {
+      "concept": "Clanker · Observed issuance by recorded roles",
+      "visual_encoding": "Two concentric sets of activity-pattern nodes linked to dates",
+      "shape_ids": [
+        "net-1",
+        "head-1"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Observed issuance by recorded roles"
+    },
+    {
+      "concept": "Clanker · Daily membership differs from fixed weekly membership",
+      "visual_encoding": "Ordered matrix of active hours with adjacent-date recurrence bands",
+      "shape_ids": [
+        "hourly-1",
+        "daily-1"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Daily membership differs from fixed weekly membership"
+    },
+    {
+      "concept": "Clanker · Sensitivity assessment of the descriptive network",
+      "visual_encoding": "Side-by-side time grids and degree-preserving reference ranges",
+      "shape_ids": [
+        "bins-1",
+        "reference-1"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Sensitivity assessment of the descriptive network"
+    },
+    {
+      "concept": "Four.meme · Observed issuance by recorded roles",
+      "visual_encoding": "Two concentric sets of activity-pattern nodes linked to dates",
+      "shape_ids": [
+        "net-2",
+        "head-2"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Observed issuance by recorded roles"
+    },
+    {
+      "concept": "Four.meme · Daily membership differs from fixed weekly membership",
+      "visual_encoding": "Ordered matrix of active hours with adjacent-date recurrence bands",
+      "shape_ids": [
+        "hourly-2",
+        "daily-2"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Daily membership differs from fixed weekly membership"
+    },
+    {
+      "concept": "Four.meme · Sensitivity assessment of the descriptive network",
+      "visual_encoding": "Side-by-side time grids and degree-preserving reference ranges",
+      "shape_ids": [
+        "bins-2",
+        "reference-2"
+      ],
+      "origin": "Computed glyphs and paths in design.py and timing.py",
+      "evidence_implication": "Sensitivity assessment of the descriptive network"
+    }
+  ],
+  "companion": {
+    "evidence_state": "mixed",
+    "diagnostic": "Observed activities and simulated ranges appear in separate bands.",
+    "rng": "Independent mt19937 starts per replicate, 379570 + 10000 × platform index + replicate.",
+    "file": "art/Core-through-time.svg"
+  },
+  "measurement": {
+    "registry": "379fa57b",
+    "unit": "platform-defined address and occupied UTC hour",
+    "launches": 367373,
+    "platform_address_pairs": 100111,
+    "active_platform_hours": 502,
+    "binary_edges": 167136,
+    "classification": "Deepest nonempty k-core per platform before grouping for display. Separate daily estimates for A2.",
+    "weights": "Count each launch for the shares and HHI including launches outside retained hours."
+  }
+}

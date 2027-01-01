@@ -1,0 +1,48 @@
+field,tables,meaning
+chain,temporal_hours|calendar_event|token_age|chain_scope,L1 chain key. Also joins chain_scope.csv with platform.
+platform,temporal_hours|calendar_event|token_age|chain_scope,L1 platform key. Does not identify an account.
+hour_utc,temporal_hours,L1 hour start in UTC.
+launches,temporal_hours|calendar_event,L1 outcome. Successful launches in this hour or minute.
+edges,temporal_hours,L1 outcome. Distinct issuing role addresses in the hour.
+event,calendar_event,"L1 design label for retrospective alignment, never a forecast feature."
+minute,calendar_event,Signed offset in minutes from the public notice minute. Design only.
+series_id,token_age,L1 grouped public series key. No calendar mapping or native ID.
+age_h,token_age,L1 elapsed hours ending a successive 24-hour interval.
+creation_trade,token_age,L1 indicator of a purchase in the creation transaction.
+active,token_age,L1 any verified exchange at tracked venues during the interval.
+active_ex_creation,token_age,L1 activity excluding the creation transaction.
+event_count_scope,token_age,L1 counts complete or lower bound. Binary activity itself is resolved.
+context_at_utc,temporal_hours|calendar_event|token_age,Cutoff at hour or minute start. Token-age uses one common cohort opening.
+l2_retro_start_utc,temporal_hours|calendar_event|token_age,Start of the previous closed Solana hour or Base day. Retrospective only.
+l2_retro_end_utc,temporal_hours|calendar_event|token_age,Exclusive end of that interval. Publication time is not established.
+l2_retro_sol_tx_estimate,temporal_hours|calendar_event|token_age,Solana RPC estimated transactions in the previous completed UTC hour.
+l2_retro_sol_tx_se,temporal_hours|calendar_event|token_age,Sampling standard error of the preceding transaction estimate.
+l2_retro_base_tx,temporal_hours|calendar_event|token_age,Previous UTC day Base transactions under the growthepie definition.
+l2_retro_base_fees_eth,temporal_hours|calendar_event|token_age,Previous UTC day Base network fees in ETH under the growthepie definition.
+l3_base_notice_prior,temporal_hours|calendar_event|token_age,"First Base bridge notice strictly earlier than cutoff. Common clock, no exposure claim."
+l3_base_notice_utc,temporal_hours|calendar_event|token_age,Timestamp of the first Base notice once public. Distinct from resolution.
+l3_chain_prior_timed,temporal_hours|calendar_event|token_age,Cumulative local facts with exact publication timestamp before cutoff. Zero can reflect missing clocks.
+l3_chain_latest_utc,temporal_hours|calendar_event|token_age,Most recent of those exact publication timestamps.
+l3_retro_lagged_dates,temporal_hours|calendar_event|token_age,Count of date-only local reports whose nominal date plus 48 h precedes the cutoff. Descriptive only.
+l4_prior_doc_count,temporal_hours|calendar_event|token_age,Local statements with UTC document day ending strictly before cutoff. Excludes BSC mixed dates. No enforcement claim.
+l5_cpi_reference,temporal_hours|calendar_event|token_age,"Reference month of the prior BLS CPI release, keyed by first day."
+l5_cpi_release_utc,temporal_hours|calendar_event|token_age,CPI release embargo end strictly before cutoff.
+l5_cpi,temporal_hours|calendar_event|token_age,"BLS CUUR0000SA0 index, 1982–1984 = 100. Archived initial release."
+l5_unemployment_reference,temporal_hours|calendar_event|token_age,"Reference month of the prior US unemployment release, keyed by first day."
+l5_unemployment_release_utc,temporal_hours|calendar_event|token_age,Unemployment release embargo end strictly before cutoff.
+l5_unemployment,temporal_hours|calendar_event|token_age,BLS LNS14000000 US unemployment rate in percent. Archived initial release.
+l5_global_generated_utc,temporal_hours|calendar_event|token_age,Generation of CoinSpectrum global snapshot.
+l5_global_capture_utc,temporal_hours|calendar_event|token_age,Archival evidence of the global snapshot strictly before cutoff.
+l5_global_cap_usd,temporal_hours|calendar_event|token_age,CoinSpectrum total cryptocurrency market capitalisation in USD. One snapshot.
+l5_assets_generated_utc,temporal_hours|calendar_event|token_age,Generation of CoinSpectrum cryptocurrency category snapshot.
+l5_assets_capture_utc,temporal_hours|calendar_event|token_age,Archival evidence of the asset snapshot strictly before cutoff.
+l5_btc_cap_usd,temporal_hours|calendar_event|token_age,BTC market capitalisation in USD at that snapshot.
+l5_eth_cap_usd,temporal_hours|calendar_event|token_age,ETH market capitalisation in USD at that snapshot.
+l5_sol_cap_usd,temporal_hours|calendar_event|token_age,SOL market capitalisation in USD at that snapshot.
+l3_facts,chain_scope,All local reports in the corpus. Static coverage only.
+l3_exact_publication,chain_scope,Local reports with exact publication timestamps in the corpus.
+l3_date_only,chain_scope,Local reports with only a publication date in the corpus.
+l4_statements,chain_scope,"All local statements counted once, excluding overlapping Solana views."
+l4_utc_document_dates,chain_scope,"Statements with UTC document dates, counting rows rather than unique dates."
+l4_mixed_timeline_matches,chain_scope,BSC statements linked to mixed-meaning timeline dates. Excluded from UTC joins.
+l4_enforcement,chain_scope,Unknown. No contract activation is imputed.

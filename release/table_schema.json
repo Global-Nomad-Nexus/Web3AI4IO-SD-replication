@@ -1,0 +1,3083 @@
+[
+ {
+  "component": "core",
+  "path": "context_daily.csv",
+  "source_rows": 266,
+  "layer": "prediction-market linkage",
+  "unit": "Chain, UTC day and eligible prediction-market mapping",
+  "key": [
+   "chain_key",
+   "utc_day",
+   "mapping_id"
+  ],
+  "fields": [
+   [
+    "chain_key",
+    "Text",
+    "Chain-qualified network identifier."
+   ],
+   [
+    "platform_id",
+    "Text",
+    "Named issuance protocol in its recorded scope."
+   ],
+   [
+    "utc_day",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ],
+   [
+    "mapping_id",
+    "Text",
+    "Identifier of a reviewed semantic relation in the mapping table."
+   ],
+   [
+    "pm_outcome_key",
+    "Text",
+    "Native prediction-market outcome join key; read together with mapping validity and time."
+   ],
+   [
+    "link_type",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ],
+   [
+    "anchor_time_utc",
+    "Text",
+    "Information cutoff for this comparison in UTC."
+   ],
+   [
+    "price_observation_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ],
+   [
+    "expectation_at_day_start",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ],
+   [
+    "effective_information_time_utc",
+    "Text",
+    "bucket start plus returned resolution; strictly before anchor"
+   ],
+   [
+    "match_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ],
+   [
+    "observed_created_tokens",
+    "Text",
+    "Observed successful launch count at the recorded platform-day anchor."
+   ],
+   [
+    "creation_coverage_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen context_daily table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "creation_events.csv",
+  "source_rows": 367373,
+  "layer": "1",
+  "unit": "One successful platform-native creation event",
+  "key": [
+   "creation_event_id"
+  ],
+  "fields": [
+   [
+    "creation_event_id",
+    "Text",
+    "Identity of the successful creation at its native transaction position."
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "chain_key",
+    "Text",
+    "Chain-qualified network identifier."
+   ],
+   [
+    "platform_id",
+    "Text",
+    "Named issuance protocol in its recorded scope."
+   ],
+   [
+    "platform_version_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "program_or_factory_address",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "token_address_raw",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "token_address_canonical",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "creation_tx_hash_or_signature",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "block_height_or_slot",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "block_hash",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "created_at_utc",
+    "Text",
+    "UTC creation time from the native block or slot."
+   ],
+   [
+    "transaction_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "transaction_format_version",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "native_instruction_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "outer_instruction_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "inner_instruction_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "log_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "creator_address",
+    "Text",
+    "Address occupying the platform-specific creator role; does not identify a verified person."
+   ],
+   [
+    "creator_role_definition",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "tx_sender_or_signer",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "fee_payer",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "initial_name",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "initial_symbol",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "initial_metadata_uri",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "initial_metadata_uri_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "initial_attributes_json",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "discovery_mode",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "first_decoded_at_utc",
+    "Text",
+    "When the pipeline first decoded the creation, which can follow block time."
+   ],
+   [
+    "historical_metadata_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "legacy_observed_cohort",
+    "Text",
+    "membership in original 4668-token observation cohort"
+   ],
+   [
+    "source_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "native_receipt_raw_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "native_block_raw_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "instruction_commitment_evidence_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "execution_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "decoder_version",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "cohort_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ],
+   [
+    "evidence_scope",
+    "Text",
+    "Source field or deterministic derivation in the frozen creation_events table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "metadata_coverage.csv",
+  "source_rows": 18672,
+  "layer": "1",
+  "unit": "One scheduled checkpoint for a historical Solana creation",
+  "key": [
+   "event_key",
+   "checkpoint"
+  ],
+  "fields": [
+   [
+    "event_key",
+    "Text",
+    "Identifier in the historical metadata follow-up."
+   ],
+   [
+    "checkpoint",
+    "Text",
+    "One planned metadata observation at T0, T24, T48 or T72."
+   ],
+   [
+    "required",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "schedule_state",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "request_state",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "parse_state",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "field_state",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "timing_state",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "final_state",
+    "Text",
+    "original legacy checkpoint terminal state; parse failure may include missing evidence"
+   ],
+   [
+    "request_id",
+    "Text",
+    "Identifier for the retrieval attempt that generated the observation."
+   ],
+   [
+    "source_release",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "scheduled_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "earliest_allowed_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "actual_completed_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "time_basis",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "evidence_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "delay_from_creation_seconds",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ],
+   [
+    "in_formal_creation_cohort",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_coverage table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "metadata_observations.csv",
+  "source_rows": 133888,
+  "layer": "1",
+  "unit": "One tracked field in a historical metadata observation",
+  "key": [
+   "request_id",
+   "field_name"
+  ],
+  "fields": [
+   [
+    "request_id",
+    "Text",
+    "Identifier for the retrieval attempt that generated the observation."
+   ],
+   [
+    "event_key",
+    "Text",
+    "Identifier in the historical metadata follow-up."
+   ],
+   [
+    "checkpoint",
+    "Text",
+    "One planned metadata observation at T0, T24, T48 or T72."
+   ],
+   [
+    "uri",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "field_name",
+    "Text",
+    "Name of a selected metadata attribute."
+   ],
+   [
+    "json_pointer",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "presence",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "value_type",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "allowed_value",
+    "Text",
+    "legacy exported value, preserved without reconstruction"
+   ],
+   [
+    "value_hash",
+    "Text",
+    "legacy field-value summary; full HTTP body unavailable"
+   ],
+   [
+    "parser_version",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "metadata_observation_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "actual_request_started_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "actual_request_completed_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "source_retrieved_at_utc",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "response_sha256",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "source_release",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "in_formal_creation_cohort",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "historical_body_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ],
+   [
+    "source_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen metadata_observations table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_activity.csv",
+  "source_rows": 60,
+  "layer": "prediction-market linkage",
+  "unit": "Historical activity-data availability for one market",
+  "key": [
+   "market_id"
+  ],
+  "fields": [
+   [
+    "market_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "snapshot_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "historical_activity_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "current_activity_not_used_as_historical",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "raw_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_candidate_catalogue.csv",
+  "source_rows": 445,
+  "layer": "prediction-market linkage",
+  "unit": "One reviewed prediction-market discovery candidate",
+  "key": [
+   "candidate_id"
+  ],
+  "fields": [
+   [
+    "candidate_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "category",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "market_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "event_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "question",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "opened_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "scheduled_close_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "outcomes_json",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "raw_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "review_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "history_selection",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_mapping.csv",
+  "source_rows": 28,
+  "layer": "prediction-market linkage",
+  "unit": "One reviewed semantic relationship between an outcome and a target",
+  "key": [
+   "mapping_id"
+  ],
+  "fields": [
+   [
+    "mapping_id",
+    "Text",
+    "Identifier of a reviewed semantic relation in the mapping table."
+   ],
+   [
+    "link_type",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "target_type",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "target_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "applicable_chain_keys",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "pm_market_key",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "pm_outcome_key",
+    "Text",
+    "Native prediction-market outcome join key; read together with mapping validity and time."
+   ],
+   [
+    "market_snapshot_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rule_snapshot_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "evidence_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "semantic_valid_from_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "semantic_valid_to_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rule_known_from_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "reviewed_by",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "review_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "uncertainty",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "history_resolution_seconds",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_markets.csv",
+  "source_rows": 60,
+  "layer": "prediction-market linkage",
+  "unit": "One market snapshot",
+  "key": [
+   "market_snapshot_id"
+  ],
+  "fields": [
+   [
+    "market_snapshot_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "pm_market_key",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "event_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "market_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "condition_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "question",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "slug",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rules_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rules_sha256",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rules_snapshot_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "opened_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "created_at_api_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "scheduled_close_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "actual_close_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "resolved_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "active_snapshot",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "closed_snapshot",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "resolution_state_snapshot",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "resolution_result",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "protocol_version_native",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "settlement_network",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "snapshot_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "raw_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "rules_historical_revision_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "topic",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "activity_scope",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_match_status.csv",
+  "source_rows": 6156902,
+  "layer": "prediction-market linkage",
+  "unit": "One token-to-mapping eligibility assessment",
+  "key": [
+   "match_assessment_id"
+  ],
+  "fields": [
+   [
+    "match_assessment_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "mapping_id",
+    "Text",
+    "Identifier of a reviewed semantic relation in the mapping table."
+   ],
+   [
+    "link_type",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "primary_reason",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "anchor_time_utc",
+    "Text",
+    "Information cutoff for this comparison in UTC."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_outcomes.csv",
+  "source_rows": 120,
+  "layer": "prediction-market linkage",
+  "unit": "One native prediction-market outcome",
+  "key": [
+   "pm_outcome_key"
+  ],
+  "fields": [
+   [
+    "pm_outcome_key",
+    "Text",
+    "Native prediction-market outcome join key; read together with mapping validity and time."
+   ],
+   [
+    "pm_market_key",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "market_snapshot_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "outcome_index",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "outcome_label",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "asset_id_raw",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "asset_id_type",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "protocol_version_native",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "native_id_type_verification",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "raw_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "pm_prices.csv",
+  "source_rows": 175054,
+  "layer": "prediction-market linkage",
+  "unit": "One outcome-price observation at the native bucket resolution",
+  "key": [
+   "price_observation_id"
+  ],
+  "fields": [
+   [
+    "price_observation_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "pm_outcome_key",
+    "Text",
+    "Native prediction-market outcome join key; read together with mapping validity and time."
+   ],
+   [
+    "market_snapshot_id",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "price",
+    "Text",
+    "Retained prediction-market outcome price, subject to the source definition."
+   ],
+   [
+    "source_timestamp_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "bucket_start_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "bucket_end_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "effective_information_time_utc",
+    "Text",
+    "bucket start plus returned resolution; strictly before anchor"
+   ],
+   [
+    "resolution_seconds",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "is_settlement_point",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "eligible_for_asof",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "time_semantics_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "price_definition_status",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "source_retrieved_at_utc",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "request_id",
+    "Text",
+    "Identifier for the retrieval attempt that generated the observation."
+   ],
+   [
+    "raw_ref",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ],
+   [
+    "price_unit",
+    "Text",
+    "Preserved named source field or deterministic derivation; see code/markets.py"
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "registry.csv",
+  "source_rows": 367373,
+  "layer": "1",
+  "unit": "One successfully created, chain-qualified token",
+  "key": [
+   "token_id"
+  ],
+  "fields": [
+   [
+    "creation_event_id",
+    "Text",
+    "Identity of the successful creation at its native transaction position."
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "chain_key",
+    "Text",
+    "Chain-qualified network identifier."
+   ],
+   [
+    "platform_id",
+    "Text",
+    "Named issuance protocol in its recorded scope."
+   ],
+   [
+    "platform_version_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "program_or_factory_address",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "token_address_raw",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "token_address_canonical",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "creation_tx_hash_or_signature",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "block_height_or_slot",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "block_hash",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "created_at_utc",
+    "Text",
+    "UTC creation time from the native block or slot."
+   ],
+   [
+    "transaction_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "transaction_format_version",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "native_instruction_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "outer_instruction_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "inner_instruction_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "log_index",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "creator_address",
+    "Text",
+    "Address occupying the platform-specific creator role; does not identify a verified person."
+   ],
+   [
+    "creator_role_definition",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "tx_sender_or_signer",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "fee_payer",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "initial_name",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "initial_symbol",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "initial_metadata_uri",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "initial_metadata_uri_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "initial_attributes_json",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "discovery_mode",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "first_decoded_at_utc",
+    "Text",
+    "When the pipeline first decoded the creation, which can follow block time."
+   ],
+   [
+    "historical_metadata_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "legacy_observed_cohort",
+    "Text",
+    "membership in original 4668-token observation cohort"
+   ],
+   [
+    "source_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "native_receipt_raw_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "native_block_raw_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "instruction_commitment_evidence_ref",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "execution_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "decoder_version",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "cohort_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ],
+   [
+    "evidence_scope",
+    "Text",
+    "Source field or deterministic derivation in the frozen registry table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "token_expectations_at_creation.csv",
+  "source_rows": 6156902,
+  "layer": "prediction-market linkage",
+  "unit": "One potential contextual outcome link evaluated at token creation",
+  "key": [
+   "token_id",
+   "mapping_id"
+  ],
+  "fields": [
+   [
+    "expectation_link_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_expectations_at_creation table."
+   ],
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "chain_key",
+    "Text",
+    "Chain-qualified network identifier."
+   ],
+   [
+    "creation_event_id",
+    "Text",
+    "Identity of the successful creation at its native transaction position."
+   ],
+   [
+    "mapping_id",
+    "Text",
+    "Identifier of a reviewed semantic relation in the mapping table."
+   ],
+   [
+    "pm_outcome_key",
+    "Text",
+    "Native prediction-market outcome join key; read together with mapping validity and time."
+   ],
+   [
+    "price_observation_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_expectations_at_creation table."
+   ],
+   [
+    "anchor_time_utc",
+    "Text",
+    "Information cutoff for this comparison in UTC."
+   ],
+   [
+    "effective_information_time_utc",
+    "Text",
+    "bucket start plus returned resolution; strictly before anchor"
+   ],
+   [
+    "price",
+    "Text",
+    "Retained prediction-market outcome price, subject to the source definition."
+   ],
+   [
+    "price_age_hours",
+    "Text",
+    "Elapsed hours between the effective price information time and the comparison anchor."
+   ],
+   [
+    "match_status",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_expectations_at_creation table."
+   ],
+   [
+    "link_type",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_expectations_at_creation table."
+   ],
+   [
+    "feature_readiness",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_expectations_at_creation table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "token_id_crosswalk.csv",
+  "source_rows": 4668,
+  "layer": "1",
+  "unit": "One historical token linked to its formal creation event",
+  "key": [
+   "token_id"
+  ],
+  "fields": [
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "legacy_creation_event_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ],
+   [
+    "P3_creation_event_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ],
+   [
+    "legacy_native_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ],
+   [
+    "P3_native_path",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ],
+   [
+    "signature_same",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ],
+   [
+    "conflicting_fields",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_id_crosswalk table."
+   ]
+  ]
+ },
+ {
+  "component": "core",
+  "path": "token_metadata_status.csv",
+  "source_rows": 367373,
+  "layer": "1",
+  "unit": "Historical metadata inclusion and collection status for one cohort token",
+  "key": [
+   "token_id"
+  ],
+  "fields": [
+   [
+    "token_id",
+    "Text",
+    "Chain-qualified token identity; use this identifier across token-level core tables."
+   ],
+   [
+    "chain_key",
+    "Text",
+    "Chain-qualified network identifier."
+   ],
+   [
+    "cohort_id",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_metadata_status table."
+   ],
+   [
+    "legacy_observed_cohort",
+    "Text",
+    "membership in original 4668-token observation cohort"
+   ],
+   [
+    "historical_checkpoint_status",
+    "Text",
+    "backfills never inherit old checkpoint observations"
+   ],
+   [
+    "historical_plan_created",
+    "Text",
+    "Source field or deterministic derivation in the frozen token_metadata_status table."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer2/sol_usdt_binance_hourly.csv",
+  "source_rows": 576,
+  "layer": "2",
+  "unit": "One hourly SOL/USDT market bar",
+  "key": [
+   "pair",
+   "time_utc"
+  ],
+  "fields": [
+   [
+    "pair",
+    "Text",
+    "Exchange spot pair, the suffix identifies the quote asset."
+   ],
+   [
+    "time_utc",
+    "Text",
+    "Provider timestamp: hour start for market bars, observation time for pool liquidity."
+   ],
+   [
+    "open_usdt",
+    "Float",
+    "Open spot price during the candle, in USDT per base-asset unit."
+   ],
+   [
+    "high_usdt",
+    "Float",
+    "High spot price during the candle, in USDT per base-asset unit."
+   ],
+   [
+    "low_usdt",
+    "Float",
+    "Low spot price during the candle, in USDT per base-asset unit."
+   ],
+   [
+    "close_usdt",
+    "Float",
+    "Close spot price during the candle, in USDT per base-asset unit."
+   ],
+   [
+    "volume_sol",
+    "Float",
+    "SOL traded quantity during the SOL/USDT candle."
+   ],
+   [
+    "volume_usdt",
+    "Float",
+    "USDT quote quantity traded during the SOL/USDT candle."
+   ],
+   [
+    "trade_count",
+    "Integer",
+    "Number of exchange trades during the candle."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_sha256",
+    "Text",
+    "SHA-256 digest of the original downloaded source bytes."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer2/raydium_pool_liquidity_daily.csv",
+  "source_rows": 24,
+  "layer": "2",
+  "unit": "One daily observation of liquidity for the identified pool",
+  "key": [
+   "pool_address",
+   "time_utc"
+  ],
+  "fields": [
+   [
+    "time_utc",
+    "Text",
+    "Provider timestamp: hour start for market bars, observation time for pool liquidity."
+   ],
+   [
+    "pool_address",
+    "Text",
+    "Solana address of the Raydium pool."
+   ],
+   [
+    "liquidity_usd",
+    "Float",
+    "Raydium-reported liquidity in USD for the identified single pool."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer2/rpc_transaction_counts_hourly.csv",
+  "source_rows": 240,
+  "layer": "2",
+  "unit": "One hour of transaction estimates and sampling uncertainty",
+  "key": [
+   "hour_start_utc"
+  ],
+  "fields": [
+   [
+    "hour_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "hour_end_utc",
+    "Text",
+    "Exclusive UTC end of the candle or sampling stratum."
+   ],
+   [
+    "population_blocks",
+    "Integer",
+    "Number of produced blocks in the provider-returned hourly sampling frame."
+   ],
+   [
+    "sampled_blocks",
+    "Integer",
+    "Number of sampled blocks in the hour, equal to 50."
+   ],
+   [
+    "sampling_fraction",
+    "Float",
+    "Sampled blocks divided by hourly frame size, block inclusion probability under uniform sampling."
+   ],
+   [
+    "transaction_count_estimate",
+    "Float",
+    "Hourly transaction count estimated total, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "transaction_count_standard_error",
+    "Float",
+    "Hourly transaction count estimated standard error, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "transaction_count_ci95_low",
+    "Float",
+    "Hourly transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "transaction_count_ci95_high",
+    "Float",
+    "Hourly transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "successful_transaction_count_estimate",
+    "Float",
+    "Hourly successful transaction count estimated total, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "successful_transaction_count_standard_error",
+    "Float",
+    "Hourly successful transaction count estimated standard error, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "successful_transaction_count_ci95_low",
+    "Float",
+    "Hourly successful transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "successful_transaction_count_ci95_high",
+    "Float",
+    "Hourly successful transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "failed_transaction_count_estimate",
+    "Float",
+    "Hourly failed transaction count estimated total, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "failed_transaction_count_standard_error",
+    "Float",
+    "Hourly failed transaction count estimated standard error, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "failed_transaction_count_ci95_low",
+    "Float",
+    "Hourly failed transaction count lower approximate 95% confidence bound, clipped at zero, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "failed_transaction_count_ci95_high",
+    "Float",
+    "Hourly failed transaction count upper approximate 95% confidence bound, see the stratified sampling formula in METHODS.md."
+   ],
+   [
+    "tps_estimate",
+    "Float",
+    "Estimated hourly transaction total divided by 3,600 seconds."
+   ],
+   [
+    "failed_transaction_share_estimate",
+    "Float",
+    "Estimated failed count divided by estimated total count, a fraction."
+   ],
+   [
+    "sample_transaction_count",
+    "Integer",
+    "Sum of returned transaction counts across sampled blocks in the hour."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer2/rpc_hourly_sample_selection.csv",
+  "source_rows": 12000,
+  "layer": "2",
+  "unit": "One sampled finalized block slot in a given hour",
+  "key": [
+   "hour_start_utc",
+   "slot"
+  ],
+  "fields": [
+   [
+    "hour_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "slot",
+    "Text",
+    "Solana ledger slot identifying the sampled finalized block."
+   ],
+   [
+    "population_blocks",
+    "Integer",
+    "Number of produced blocks in the provider-returned hourly sampling frame."
+   ],
+   [
+    "sample_size",
+    "Integer",
+    "Number of sampled blocks in the hour, equal to 50."
+   ],
+   [
+    "inclusion_probability",
+    "Float",
+    "Sampled blocks divided by hourly frame size, block inclusion probability under uniform sampling."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer2/rpc_transaction_count_sample_blocks.csv",
+  "source_rows": 12000,
+  "layer": "2",
+  "unit": "Transaction outcomes in one sampled finalized block",
+  "key": [
+   "hour_start_utc",
+   "slot"
+  ],
+  "fields": [
+   [
+    "hour_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "slot",
+    "Text",
+    "Solana ledger slot identifying the sampled finalized block."
+   ],
+   [
+    "block_time_utc",
+    "Text",
+    "Ledger blockTime converted to UTC."
+   ],
+   [
+    "population_blocks",
+    "Integer",
+    "Number of produced blocks in the provider-returned hourly sampling frame."
+   ],
+   [
+    "sample_size",
+    "Integer",
+    "Number of sampled blocks in the hour, equal to 50."
+   ],
+   [
+    "transaction_count",
+    "Integer",
+    "Number of returned transactions in the sampled block, including votes and failures."
+   ],
+   [
+    "successful_transaction_count",
+    "Integer",
+    "Number of sampled-block transactions with successful execution status."
+   ],
+   [
+    "failed_transaction_count",
+    "Integer",
+    "Number of sampled-block transactions with an execution error."
+   ],
+   [
+    "vote_program_reference_transaction_count",
+    "Integer",
+    "Number of transactions referencing the Vote program in account keys, a proxy for vote activity."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer3/news_facts.csv",
+  "source_rows": 16,
+  "layer": "3",
+  "unit": "One source-attributed, selected announcement or news fact",
+  "key": [
+   "Fact ID"
+  ],
+  "fields": [
+   [
+    "Fact ID",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "Chain",
+    "Text",
+    "Blockchain ecosystem associated with this record."
+   ],
+   [
+    "Organization or protocol",
+    "Text",
+    "Organization, protocol or subject described by the publication."
+   ],
+   [
+    "Event type",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "Fact status",
+    "Text",
+    "Recorded status or type of the claim and its supporting evidence."
+   ],
+   [
+    "Independently written fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "Report date",
+    "Text",
+    "Publication date of the report or announcement."
+   ],
+   [
+    "Source organization",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "Source URL",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "Verification status",
+    "Text",
+    "Recorded status or type of the claim and its supporting evidence."
+   ],
+   [
+    "Scope of fact",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "Primary verification source",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "Verification date (UTC)",
+    "Text",
+    "Time/date of collection or source review."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer4/mechanism-facts.csv",
+  "source_rows": 70,
+  "layer": "4",
+  "unit": "One curated statement about a platform rule or configuration",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "category",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "rule_name",
+    "Text",
+    "Name linking documentary versions of the same mechanism rule."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "applicability",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "document_date_utc",
+    "Text",
+    "Date/time associated with the cited document or Git commit, documentary chronology."
+   ],
+   [
+    "source",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "supplementary_information",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer4/mechanism-facts-window-l2.csv",
+  "source_rows": 56,
+  "layer": "4",
+  "unit": "One rule statement selected from the Pump.fun rule master for the market-data window",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "category",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "rule_name",
+    "Text",
+    "Name linking documentary versions of the same mechanism rule."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "applicability",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "document_date_utc",
+    "Text",
+    "Date/time associated with the cited document or Git commit, documentary chronology."
+   ],
+   [
+    "source",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "supplementary_information",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "solana/layer4/mechanism-facts-window-l3.csv",
+  "source_rows": 56,
+  "layer": "4",
+  "unit": "One rule statement selected from the Pump.fun rule master for the news window",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "category",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "rule_name",
+    "Text",
+    "Name linking documentary versions of the same mechanism rule."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "applicability",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "document_date_utc",
+    "Text",
+    "Date/time associated with the cited document or Git commit, documentary chronology."
+   ],
+   [
+    "source",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "supplementary_information",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/binance_spot_daily.csv",
+  "source_rows": 171,
+  "layer": "5",
+  "unit": "One daily spot-market bar per quoted pair",
+  "key": [
+   "pair",
+   "interval_start_utc"
+  ],
+  "fields": [
+   [
+    "pair",
+    "Text",
+    "Exchange spot pair, the suffix identifies the quote asset."
+   ],
+   [
+    "interval_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "interval_end_utc",
+    "Text",
+    "Exclusive UTC end of the candle or sampling stratum."
+   ],
+   [
+    "open_usdc",
+    "Float",
+    "Open spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "high_usdc",
+    "Float",
+    "High spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "low_usdc",
+    "Float",
+    "Low spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "close_usdc",
+    "Float",
+    "Close spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "trade_count",
+    "Integer",
+    "Number of exchange trades during the candle."
+   ],
+   [
+    "taker_buy_volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "taker_buy_quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_sha256",
+    "Text",
+    "SHA-256 digest of the original downloaded source bytes."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/coinmetrics_assets_daily.csv",
+  "source_rows": 171,
+  "layer": "5",
+  "unit": "One provider observation for one reference asset and day",
+  "key": [
+   "asset",
+   "observation_time_utc"
+  ],
+  "fields": [
+   [
+    "asset",
+    "Text",
+    "Asset identifier or name, preserving the provider convention."
+   ],
+   [
+    "observation_time_utc",
+    "Text",
+    "UTC time assigned to the provider observation."
+   ],
+   [
+    "market_cap_current_usd",
+    "Float",
+    "Coin Metrics current-supply capitalization in USD, SOL is blank in this snapshot."
+   ],
+   [
+    "market_cap_estimated_usd",
+    "Float",
+    "Coin Metrics estimated-supply capitalization in USD."
+   ],
+   [
+    "reported_spot_volume_usd_1d",
+    "Float",
+    "Coin Metrics provider-reported daily per-asset spot volume in USD."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/coinspectrum_global.csv",
+  "source_rows": 1,
+  "layer": "5",
+  "unit": "One archived aggregate-market snapshot",
+  "key": [
+   "generated_at_utc",
+   "archive_capture_utc"
+  ],
+  "fields": [
+   [
+    "generated_at_utc",
+    "Text",
+    "UTC generation timestamp reported by CoinSpectrum."
+   ],
+   [
+    "archive_capture_utc",
+    "Text",
+    "UTC timestamp of the Internet Archive capture."
+   ],
+   [
+    "total_market_cap_usd",
+    "Float",
+    "Provider-reported capitalization in USD for the stated asset or global universe."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/coinspectrum_assets.csv",
+  "source_rows": 3,
+  "layer": "5",
+  "unit": "One reference asset in a dated archived snapshot",
+  "key": [
+   "asset",
+   "generated_at_utc"
+  ],
+  "fields": [
+   [
+    "generated_at_utc",
+    "Text",
+    "UTC generation timestamp reported by CoinSpectrum."
+   ],
+   [
+    "archive_capture_utc",
+    "Text",
+    "UTC timestamp of the Internet Archive capture."
+   ],
+   [
+    "asset",
+    "Text",
+    "Asset identifier or name, preserving the provider convention."
+   ],
+   [
+    "symbol",
+    "Text",
+    "Provider-reported asset ticker."
+   ],
+   [
+    "price_usd",
+    "Float",
+    "Provider-reported asset price in USD."
+   ],
+   [
+    "market_cap_usd",
+    "Float",
+    "Provider-reported capitalization in USD for the stated asset or global universe."
+   ],
+   [
+    "circulating_supply",
+    "Float",
+    "Provider-reported circulating amount in asset units."
+   ],
+   [
+    "rank",
+    "Integer",
+    "Provider-reported market rank at the snapshot time."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/macro_observations.csv",
+  "source_rows": 224,
+  "layer": "5",
+  "unit": "One series and economic reference date in the retained vintage",
+  "key": [
+   "series",
+   "observation_date"
+  ],
+  "fields": [
+   [
+    "series",
+    "Text",
+    "Provider series identifier."
+   ],
+   [
+    "observation_date",
+    "Text",
+    "Reference date, monthly series use the first day of the reference month."
+   ],
+   [
+    "value",
+    "Float",
+    "Observed metric value, interpreted with unit and series/metric."
+   ],
+   [
+    "unit",
+    "Text",
+    "Unit of the observation."
+   ],
+   [
+    "frequency",
+    "Text",
+    "Temporal frequency of the series."
+   ],
+   [
+    "publication_timestamp_utc",
+    "Text",
+    "Actual historical publication timestamp when known, blank where unavailable."
+   ],
+   [
+    "revision_indicator",
+    "Text",
+    "Provider-supplied revision indicator, blank if absent."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/treasury_10y.csv",
+  "source_rows": 206,
+  "layer": "5",
+  "unit": "One reference date of the ten-year Treasury par yield",
+  "key": [
+   "series",
+   "observation_date"
+  ],
+  "fields": [
+   [
+    "observation_date",
+    "Text",
+    "Reference date, monthly series use the first day of the reference month."
+   ],
+   [
+    "series",
+    "Text",
+    "Provider series identifier."
+   ],
+   [
+    "value_percent",
+    "Float",
+    "Treasury 10-year interpolated par yield, in percent."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/bls_initial_release.csv",
+  "source_rows": 18,
+  "layer": "5",
+  "unit": "One initially published BLS observation for one series and reference month",
+  "key": [
+   "series",
+   "observation_date"
+  ],
+  "fields": [
+   [
+    "series",
+    "Text",
+    "Provider series identifier."
+   ],
+   [
+    "observation_date",
+    "Text",
+    "Reference date, monthly series use the first day of the reference month."
+   ],
+   [
+    "initial_value",
+    "Float",
+    "Value transcribed from the consulted BLS archived release, archive revisions may be present."
+   ],
+   [
+    "unit",
+    "Text",
+    "Unit of the observation."
+   ],
+   [
+    "release_embargo_end_local",
+    "Text",
+    "Scheduled BLS release embargo end with America/New_York UTC offset."
+   ],
+   [
+    "release_embargo_end_utc",
+    "Text",
+    "Scheduled BLS embargo end converted to UTC."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "shared/layer5/crypto_global.csv",
+  "source_rows": 57,
+  "layer": "5",
+  "unit": "One daily aggregate-market observation",
+  "key": [
+   "observation_time_utc"
+  ],
+  "fields": [
+   [
+    "observation_time_utc",
+    "Text",
+    "UTC time assigned to the provider observation."
+   ],
+   [
+    "market_cap_usd",
+    "Float",
+    "Provider-reported capitalization in USD for the stated asset or global universe."
+   ],
+   [
+    "volume_24h_usd",
+    "Float",
+    "CMC totalVolume24H: rolling 24-hour global trading volume in USD."
+   ],
+   [
+    "volume_24h_reported_usd",
+    "Float",
+    "CMC totalVolume24HReported: separately reported 24-hour global volume in USD."
+   ],
+   [
+    "btc_dominance_percent",
+    "Float",
+    "CMC BTC or ETH share of global market capitalization, in percent."
+   ],
+   [
+    "eth_dominance_percent",
+    "Float",
+    "CMC BTC or ETH share of global market capitalization, in percent."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "base/layer2/eth_usdc_binance_hourly.csv",
+  "source_rows": 504,
+  "layer": "2",
+  "unit": "One hourly ETH/USDC market bar",
+  "key": [
+   "pair",
+   "interval_start_utc"
+  ],
+  "fields": [
+   [
+    "pair",
+    "Text",
+    "Exchange spot pair, the suffix identifies the quote asset."
+   ],
+   [
+    "interval_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "interval_end_utc",
+    "Text",
+    "Exclusive UTC end of the candle or sampling stratum."
+   ],
+   [
+    "open_usdc",
+    "Float",
+    "Open spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "high_usdc",
+    "Float",
+    "High spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "low_usdc",
+    "Float",
+    "Low spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "close_usdc",
+    "Float",
+    "Close spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "trade_count",
+    "Integer",
+    "Number of exchange trades during the candle."
+   ],
+   [
+    "taker_buy_volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "taker_buy_quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_sha256",
+    "Text",
+    "SHA-256 digest of the original downloaded source bytes."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "base/layer2/chain_metrics.csv",
+  "source_rows": 42,
+  "layer": "2",
+  "unit": "One Base chain metric per provider day",
+  "key": [
+   "chain_id",
+   "date_utc",
+   "metric"
+  ],
+  "fields": [
+   [
+    "chain",
+    "Text",
+    "Blockchain ecosystem associated with this record."
+   ],
+   [
+    "chain_id",
+    "Text",
+    "Numeric EVM chain identifier, Base is 8453."
+   ],
+   [
+    "date_utc",
+    "Text",
+    "UTC calendar date of the provider daily aggregate."
+   ],
+   [
+    "metric",
+    "Text",
+    "Research label for the provider-defined network aggregate."
+   ],
+   [
+    "value",
+    "Float",
+    "Observed metric value, interpreted with unit and series/metric."
+   ],
+   [
+    "unit",
+    "Text",
+    "Unit of the observation."
+   ],
+   [
+    "source_metric",
+    "Text",
+    "Provider metric identifier or field used for the aggregate."
+   ],
+   [
+    "source",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "source_updated_at_utc",
+    "Text",
+    "Provider-reported update timestamp for the downloaded dataset."
+   ],
+   [
+    "retrieved_at_utc",
+    "Text",
+    "Time/date of collection or source review."
+   ],
+   [
+    "source_sha256",
+    "Text",
+    "SHA-256 digest of the original downloaded source bytes."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "base/layer3/news_facts.csv",
+  "source_rows": 14,
+  "layer": "3",
+  "unit": "One source-attributed, selected announcement or news fact",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "publication_date",
+    "Text",
+    "Publication date of the report or announcement."
+   ],
+   [
+    "publisher",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "subject",
+    "Text",
+    "Organization, protocol or subject described by the publication."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "event_time_or_period",
+    "Text",
+    "Reported event time, scheduled time or statistical period."
+   ],
+   [
+    "primary_source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "report_source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "published_at_utc",
+    "Text",
+    "Publication timestamp when established by the source, blank where unknown."
+   ],
+   [
+    "date_basis",
+    "Text",
+    "How the associated date was established and what it denotes."
+   ],
+   [
+    "evidence_status",
+    "Text",
+    "Recorded status or type of the claim and its supporting evidence."
+   ],
+   [
+    "verification_note",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ],
+   [
+    "observed_at_utc",
+    "Text",
+    "Time/date of collection or source review."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "base/layer4/mechanism-facts.csv",
+  "source_rows": 29,
+  "layer": "4",
+  "unit": "One curated statement about a platform rule or configuration",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "category",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "rule_name",
+    "Text",
+    "Name linking documentary versions of the same mechanism rule."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "applicability",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "document_date_utc",
+    "Text",
+    "Date/time associated with the cited document or Git commit, documentary chronology."
+   ],
+   [
+    "source",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "supplementary_information",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "base/layer4/version_timeline.csv",
+  "source_rows": 28,
+  "layer": "4",
+  "unit": "One selected repository revision documenting a platform change",
+  "key": [
+   "repository",
+   "commit"
+  ],
+  "fields": [
+   [
+    "repository",
+    "Text",
+    "Source code/documentation repository."
+   ],
+   [
+    "commit",
+    "Text",
+    "Pinned Git commit identifier for the cited source version."
+   ],
+   [
+    "documented_at_utc",
+    "Text",
+    "Date/time associated with the cited document or Git commit, documentary chronology."
+   ],
+   [
+    "change_title",
+    "Text",
+    "Title of the selected source commit or documented change."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "date_kind",
+    "Text",
+    "How the associated date was established and what it denotes."
+   ],
+   [
+    "onchain_effective_at_utc",
+    "Text",
+    "Verified on-chain activation time when available, blank where unknown."
+   ],
+   [
+    "onchain_effective_status",
+    "Text",
+    "Recorded evidence status for deployment timing or historical coverage."
+   ],
+   [
+    "coverage",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "bsc/layer2/bnb_usdc_binance_hourly.csv",
+  "source_rows": 504,
+  "layer": "2",
+  "unit": "One hourly BNB/USDC market bar",
+  "key": [
+   "pair",
+   "interval_start_utc"
+  ],
+  "fields": [
+   [
+    "pair",
+    "Text",
+    "Exchange spot pair, the suffix identifies the quote asset."
+   ],
+   [
+    "interval_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "interval_end_utc",
+    "Text",
+    "Exclusive UTC end of the candle or sampling stratum."
+   ],
+   [
+    "open_usdc",
+    "Float",
+    "Open spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "high_usdc",
+    "Float",
+    "High spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "low_usdc",
+    "Float",
+    "Low spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "close_usdc",
+    "Float",
+    "Close spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "trade_count",
+    "Integer",
+    "Number of exchange trades during the candle."
+   ],
+   [
+    "taker_buy_volume_base_asset",
+    "Float",
+    "Base-asset traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "taker_buy_quote_volume_usdc",
+    "Float",
+    "USDC traded quantity during the candle, taker_buy fields select taker-buy trades."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "archive_sha256",
+    "Text",
+    "SHA-256 digest of the original downloaded source bytes."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "bsc/layer2/bnb_usdc_price_metrics_hourly.csv",
+  "source_rows": 504,
+  "layer": "2",
+  "unit": "One hourly BNB/USDC price, return and trailing volatility calculation",
+  "key": [
+   "pair",
+   "interval_start_utc"
+  ],
+  "fields": [
+   [
+    "pair",
+    "Text",
+    "Exchange spot pair, the suffix identifies the quote asset."
+   ],
+   [
+    "interval_start_utc",
+    "Text",
+    "Inclusive UTC start of the candle or sampling stratum."
+   ],
+   [
+    "available_at_utc",
+    "Text",
+    "Candle-end time when the return and volatility become observable."
+   ],
+   [
+    "close_usdc",
+    "Float",
+    "Close spot price during the candle, in USDC per base-asset unit."
+   ],
+   [
+    "log_return_1h",
+    "Float",
+    "Natural log of current close divided by preceding hourly close, dimensionless."
+   ],
+   [
+    "rolling_24h_return_std",
+    "Float",
+    "Sample standard deviation of 24 consecutive hourly log returns, unannualized."
+   ],
+   [
+    "return_observations",
+    "Integer",
+    "Number of returns contributing to volatility: 24 when available, otherwise 0."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "bsc/layer3/news_facts.csv",
+  "source_rows": 5,
+  "layer": "3",
+  "unit": "One source-attributed, selected announcement or news fact",
+  "key": [
+   "record_id"
+  ],
+  "fields": [
+   [
+    "record_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "publication_date",
+    "Text",
+    "Publication date of the report or announcement."
+   ],
+   [
+    "publisher",
+    "Text",
+    "Attributed provider or publication, mechanism source fields also carry fixed-version citations."
+   ],
+   [
+    "subject",
+    "Text",
+    "Organization, protocol or subject described by the publication."
+   ],
+   [
+    "fact",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "event_time_or_period",
+    "Text",
+    "Reported event time, scheduled time or statistical period."
+   ],
+   [
+    "primary_source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "report_source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "published_at_utc",
+    "Text",
+    "Publication timestamp when established by the source, blank where unknown."
+   ],
+   [
+    "date_basis",
+    "Text",
+    "How the associated date was established and what it denotes."
+   ],
+   [
+    "evidence_status",
+    "Text",
+    "Recorded status or type of the claim and its supporting evidence."
+   ],
+   [
+    "verification_note",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ],
+   [
+    "observed_at_utc",
+    "Text",
+    "Time/date of collection or source review."
+   ],
+   [
+    "inclusion_decision",
+    "Text",
+    "Recorded inclusion decision, released rows use confirmed_inclusion."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "bsc/layer4/four_meme_mechanisms.csv",
+  "source_rows": 22,
+  "layer": "4",
+  "unit": "One reviewed and included platform-rule statement",
+  "key": [
+   "fact_id"
+  ],
+  "fields": [
+   [
+    "fact_id",
+    "Text",
+    "Stable identifier for this authored record."
+   ],
+   [
+    "topic",
+    "Text",
+    "Authored thematic classification of the mechanism or event."
+   ],
+   [
+    "statement",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "source_id",
+    "Text",
+    "Identifier of the cited source in the original research collection."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "evidence_type",
+    "Text",
+    "Recorded status or type of the claim and its supporting evidence."
+   ],
+   [
+    "target_window_start_utc",
+    "Text",
+    "Inclusive start of the target research window."
+   ],
+   [
+    "target_window_end_exclusive_utc",
+    "Text",
+    "Exclusive end of the target research window."
+   ],
+   [
+    "target_window_applicability",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "deployment_time_utc",
+    "Text",
+    "Verified on-chain activation time when available, blank where unknown."
+   ],
+   [
+    "remaining",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ],
+   [
+    "version_scope",
+    "Text",
+    "Conditions and evidence scope governing use of the record."
+   ],
+   [
+    "source_section",
+    "Text",
+    "Section or line locator within the cited source."
+   ],
+   [
+    "source_commit",
+    "Text",
+    "Pinned Git commit identifier for the cited source version."
+   ],
+   [
+    "inclusion_decision",
+    "Text",
+    "Recorded inclusion decision, released rows use confirmed_inclusion."
+   ],
+   [
+    "decision_basis",
+    "Text",
+    "Authored supporting detail, review result or applicable qualification."
+   ]
+  ]
+ },
+ {
+  "component": "ecosystem",
+  "path": "bsc/layer4/four_meme_timeline.csv",
+  "source_rows": 6,
+  "layer": "4",
+  "unit": "One dated documentary source for Four.meme",
+  "key": [
+   "source_id"
+  ],
+  "fields": [
+   [
+    "source_id",
+    "Text",
+    "Identifier of the cited source in the original research collection."
+   ],
+   [
+    "date",
+    "Text",
+    "Source date, interpreted using date_meaning."
+   ],
+   [
+    "date_meaning",
+    "Text",
+    "How the associated date was established and what it denotes."
+   ],
+   [
+    "record",
+    "Text",
+    "Independently authored factual statement or source-history description."
+   ],
+   [
+    "source_url",
+    "Text",
+    "Source or archive locator used for the record, preserve the complete URL or cited locator."
+   ],
+   [
+    "deployment_verified",
+    "Text",
+    "Recorded evidence status for deployment timing or historical coverage."
+   ],
+   [
+    "complete_history",
+    "Text",
+    "Recorded evidence status for deployment timing or historical coverage."
+   ]
+  ]
+ }
+]

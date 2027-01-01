@@ -1,0 +1,59 @@
+{
+  "event_bins_6h": {
+    "pump.fun": [
+      17632,
+      16194,
+      8824,
+      9370,
+      15019,
+      14985,
+      10033,
+      9498
+    ],
+    "clanker": [
+      72,
+      35,
+      45,
+      53,
+      97,
+      62,
+      50,
+      40
+    ],
+    "four.meme": [
+      1343,
+      880,
+      856,
+      1027,
+      1692,
+      899,
+      828,
+      1337
+    ]
+  },
+  "holdout": {
+    "pump.fun": {
+      "earlier_positive": 28,
+      "earlier_n": 40,
+      "later_positive": 27,
+      "later_n": 30
+    },
+    "clanker": {
+      "earlier_positive": 25,
+      "earlier_n": 40,
+      "later_positive": 22,
+      "later_n": 30
+    },
+    "four.meme": {
+      "earlier_positive": 31,
+      "earlier_n": 40,
+      "later_positive": 18,
+      "later_n": 30
+    }
+  },
+  "empty_minute_pct": {
+    "pump.fun": 0.0,
+    "clanker": 87.222,
+    "four.meme": 9.201
+  }
+}

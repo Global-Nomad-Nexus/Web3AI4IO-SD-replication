@@ -1,0 +1,84 @@
+{
+  "metadata_coverage": {
+    "rows": 18672,
+    "parts": [
+      {
+        "path": "data/p3_v6/metadata_coverage/part-0001.csv.gz",
+        "sha256": "5bdd0cf062b4aa4ba9a92251d552f0281efc99a6d8acc8d050647504c33fbc93",
+        "bytes": 1269646,
+        "rows": 18672
+      }
+    ],
+    "header_bytes": 290,
+    "sha256": "44e9a390161ec84b10f1fedce373e15592b4b3738c990c734959c4d2902c2751",
+    "bytes": 8284852
+  },
+  "registry": {
+    "rows": 367373,
+    "parts": [
+      {
+        "path": "data/p3_v6/registry/part-0001.csv.gz",
+        "sha256": "e3cfee6eb081e1e729bac8617a24b8c6a6cee19f749a7a371e143918028feb6c",
+        "bytes": 12346045,
+        "rows": 47132
+      },
+      {
+        "path": "data/p3_v6/registry/part-0002.csv.gz",
+        "sha256": "77f56c1b4867906957593d134b10132a6f9d1dfca5a221167f0015ce8461abb0",
+        "bytes": 11501601,
+        "rows": 40831
+      },
+      {
+        "path": "data/p3_v6/registry/part-0003.csv.gz",
+        "sha256": "0274ead6b83d6ab7e4449be849ffe1a9b88b6c1f8f70f32efb5312a5c74ef3ff",
+        "bytes": 11452333,
+        "rows": 39660
+      },
+      {
+        "path": "data/p3_v6/registry/part-0004.csv.gz",
+        "sha256": "4ffa35a1f949f2df06579473fe1d5af0d58822189234c9f705ffdfb0ab0e3cb9",
+        "bytes": 11297439,
+        "rows": 39547
+      },
+      {
+        "path": "data/p3_v6/registry/part-0005.csv.gz",
+        "sha256": "9345ae7cde81249b013077dec332d86bca519c6a0b83c60717c61f878ef83e08",
+        "bytes": 11235291,
+        "rows": 39559
+      },
+      {
+        "path": "data/p3_v6/registry/part-0006.csv.gz",
+        "sha256": "4375a4c1f607ad47ee992f51214b3e4f3d5b19206cd5611e673d57dc1b2d3e3a",
+        "bytes": 11229799,
+        "rows": 39612
+      },
+      {
+        "path": "data/p3_v6/registry/part-0007.csv.gz",
+        "sha256": "6b5b6e19579980f7a395b3018666d7558199c8d4e2a72709926be680c27eddad",
+        "bytes": 11113368,
+        "rows": 39638
+      },
+      {
+        "path": "data/p3_v6/registry/part-0008.csv.gz",
+        "sha256": "3f6fbe4d7b8b688c3e0141c6f4b046e24aa5b0d6d0c6171650d9dc6c3aa656cb",
+        "bytes": 11207214,
+        "rows": 39646
+      },
+      {
+        "path": "data/p3_v6/registry/part-0009.csv.gz",
+        "sha256": "ab9e1f2966354f53e2659158c6ed84a7f808763d11314155a3b19bc369b34520",
+        "bytes": 11302602,
+        "rows": 39615
+      },
+      {
+        "path": "data/p3_v6/registry/part-0010.csv.gz",
+        "sha256": "89b187a19304afa47e7310486997757b74e357a1cc092704c35bcb3372a43824",
+        "bytes": 603163,
+        "rows": 2133
+      }
+    ],
+    "header_bytes": 747,
+    "sha256": "e5670346c228529c65c9011f6b3882ccc5034684fff97483379dbc585329e020",
+    "bytes": 607586242
+  }
+}

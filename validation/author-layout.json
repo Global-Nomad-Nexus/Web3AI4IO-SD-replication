@@ -1,0 +1,295 @@
+{
+  "passes": true,
+  "author_pdf_sha256": "ce571516fb4740f086d05a4ac2bb9448d479847fd691f9da5238cc995f41def4",
+  "page_numbering": "One-based PDF page indices. Table lists preserve continuation order.",
+  "main_caption_pages": {
+    "Figure": {
+      "1": [
+        2
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        8
+      ],
+      "4": [
+        11
+      ],
+      "5": [
+        16
+      ]
+    },
+    "Table": {
+      "1": [
+        4
+      ],
+      "2": [
+        9
+      ],
+      "3": [
+        13
+      ]
+    }
+  },
+  "main_table_1": {
+    "printed_cells_verified": 80,
+    "expected": 80
+  },
+  "original_graphic_objects": {
+    "Figure 1": {
+      "source_page": 2,
+      "revised_pages": [
+        2
+      ]
+    },
+    "Figure 2": {
+      "source_page": 3,
+      "revised_pages": [
+        3
+      ]
+    },
+    "Figure 3": {
+      "source_page": 7,
+      "revised_pages": [
+        8
+      ]
+    },
+    "Table 3": {
+      "source_page": 9,
+      "revised_pages": [
+        38
+      ]
+    },
+    "Figure 4 left": {
+      "source_page": 11,
+      "revised_pages": [
+        11
+      ]
+    },
+    "Figure 4 right": {
+      "source_page": 11,
+      "revised_pages": [
+        11
+      ]
+    },
+    "Figure 5 left": {
+      "source_page": 12,
+      "revised_pages": [
+        11
+      ]
+    },
+    "Figure 5 right": {
+      "source_page": 12,
+      "revised_pages": [
+        11
+      ]
+    },
+    "Figure 6": {
+      "source_page": 13,
+      "revised_pages": [
+        22
+      ]
+    }
+  },
+  "original_table_plates": {
+    "1": {
+      "source_pages": [
+        4
+      ],
+      "revised_pages": [
+        37
+      ]
+    },
+    "2": {
+      "source_pages": [
+        8
+      ],
+      "revised_pages": [
+        37
+      ]
+    },
+    "3": {
+      "source_pages": [
+        9
+      ],
+      "revised_pages": [
+        38
+      ]
+    },
+    "4": {
+      "source_pages": [
+        10
+      ],
+      "revised_pages": [
+        38
+      ]
+    },
+    "5": {
+      "source_pages": [
+        20
+      ],
+      "revised_pages": [
+        38
+      ]
+    },
+    "6": {
+      "source_pages": [
+        21
+      ],
+      "revised_pages": [
+        39
+      ]
+    },
+    "7": {
+      "source_pages": [
+        24
+      ],
+      "revised_pages": [
+        39
+      ]
+    },
+    "8": {
+      "source_pages": [
+        25,
+        26
+      ],
+      "revised_pages": [
+        40,
+        41
+      ]
+    },
+    "9": {
+      "source_pages": [
+        26
+      ],
+      "revised_pages": [
+        41
+      ]
+    },
+    "10": {
+      "source_pages": [
+        26
+      ],
+      "revised_pages": [
+        41
+      ]
+    },
+    "11": {
+      "source_pages": [
+        26,
+        27
+      ],
+      "revised_pages": [
+        41,
+        42
+      ]
+    },
+    "12": {
+      "source_pages": [
+        27
+      ],
+      "revised_pages": [
+        42
+      ]
+    },
+    "13": {
+      "source_pages": [
+        27
+      ],
+      "revised_pages": [
+        42
+      ]
+    },
+    "14": {
+      "source_pages": [
+        28
+      ],
+      "revised_pages": [
+        43
+      ]
+    },
+    "15": {
+      "source_pages": [
+        28
+      ],
+      "revised_pages": [
+        43
+      ]
+    },
+    "16": {
+      "source_pages": [
+        28
+      ],
+      "revised_pages": [
+        43
+      ]
+    },
+    "17": {
+      "source_pages": [
+        29
+      ],
+      "revised_pages": [
+        44
+      ]
+    },
+    "18": {
+      "source_pages": [
+        29
+      ],
+      "revised_pages": [
+        44
+      ]
+    },
+    "19": {
+      "source_pages": [
+        29,
+        30
+      ],
+      "revised_pages": [
+        44,
+        45
+      ]
+    },
+    "20": {
+      "source_pages": [
+        30
+      ],
+      "revised_pages": [
+        45
+      ]
+    },
+    "21": {
+      "source_pages": [
+        30
+      ],
+      "revised_pages": [
+        45
+      ]
+    },
+    "22": {
+      "source_pages": [
+        31
+      ],
+      "revised_pages": [
+        46
+      ]
+    }
+  },
+  "original_empirical_panels_share_page": true,
+  "original_table_3_native_illustration_with_caption": true,
+  "historical_git_artwork_verified": 6,
+  "historical_table_blocks_unchanged": [
+    "tab:corefiles",
+    "tab:ecosystemfiles",
+    "tab:scope",
+    "tab:clock",
+    "tab:ecosystemcoverage"
+  ],
+  "historical_table_blocks_recast": [
+    "tab:comparison",
+    "tab:files"
+  ],
+  "frozen_files_with_printed_row_counts_verified": 42,
+  "evidence_scope": "Page preservation and printed inventory. Independent release-level reconstruction is registered separately for the 15+27 edition. The author-PDF archive documents the 15+31 edition."
+}

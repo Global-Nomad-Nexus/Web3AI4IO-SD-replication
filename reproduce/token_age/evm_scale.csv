@@ -1,0 +1,7 @@
+platform,launches,range_size,approx_blocks_72h,assumed_filter_cap,observed_max,approx_log_queries
+four.meme,35777,1000,576000,25,35,826640
+four.meme,35777,1000,576000,35,35,590740
+four.meme,35777,1000,576000,100,35,207389
+clanker,1535,10000,129600,25,37,876
+clanker,1535,10000,129600,37,37,600
+clanker,1535,10000,129600,100,37,237

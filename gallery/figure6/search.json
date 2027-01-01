@@ -1,0 +1,94 @@
+{
+  "unit": "millionths of a BNB per basket",
+  "fixed_income_at_zero": 1800,
+  "optimal": 1900,
+  "bisection_evaluations": 10,
+  "bisection_path": [
+    1800,
+    1800,
+    1825,
+    1887,
+    1887,
+    1887,
+    1894,
+    1898,
+    1900,
+    1900
+  ],
+  "seeds": 101,
+  "epsilon": 0.2,
+  "trace": [
+    {
+      "t": 1,
+      "bisection": 1800,
+      "median": 1800,
+      "p10": 1800,
+      "p90": 1800,
+      "optimal_runs": 0
+    },
+    {
+      "t": 3,
+      "bisection": 1825,
+      "median": 1800,
+      "p10": 1800,
+      "p90": 1800,
+      "optimal_runs": 0
+    },
+    {
+      "t": 10,
+      "bisection": 1900,
+      "median": 1800,
+      "p10": 1800,
+      "p90": 1851,
+      "optimal_runs": 2
+    },
+    {
+      "t": 30,
+      "bisection": 1900,
+      "median": 1808,
+      "p10": 1800,
+      "p90": 1882,
+      "optimal_runs": 2
+    },
+    {
+      "t": 100,
+      "bisection": 1900,
+      "median": 1856,
+      "p10": 1800,
+      "p90": 1892,
+      "optimal_runs": 3
+    },
+    {
+      "t": 300,
+      "bisection": 1900,
+      "median": 1888,
+      "p10": 1862,
+      "p90": 1898,
+      "optimal_runs": 7
+    },
+    {
+      "t": 1000,
+      "bisection": 1900,
+      "median": 1897,
+      "p10": 1889,
+      "p90": 1900,
+      "optimal_runs": 21
+    },
+    {
+      "t": 3000,
+      "bisection": 1900,
+      "median": 1899,
+      "p10": 1897,
+      "p90": 1900,
+      "optimal_runs": 43
+    },
+    {
+      "t": 10000,
+      "bisection": 1900,
+      "median": 1900,
+      "p10": 1899,
+      "p90": 1900,
+      "optimal_runs": 85
+    }
+  ]
+}

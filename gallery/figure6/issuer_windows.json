@@ -1,0 +1,1759 @@
+{
+  "origin_utc": "2026-10-09T13:48:00+00:00",
+  "hours_each_side": 24,
+  "source": "BASE-NEWS-007, https://status.base.org/incidents/3sryt3zgjxxk",
+  "timing": "Public status messages only. Registry timestamps have block-time precision. Matched intervals start 24 h earlier.",
+  "accounting": "L=M*q. Breadth=change in distinct roles M times average of the two period means q. Mean activity=change in q times average M. Both include composition change.",
+  "interpretation": "Native roles. Recurrence within windows only. No ownership, exposure or causal claim.",
+  "platforms": {
+    "clanker": {
+      "before": {
+        "launches": 205,
+        "distinct": 73,
+        "once": 55,
+        "mean": 2.808219178082192,
+        "hhi": 0.14450922070196312,
+        "effective": 6.91997365387782,
+        "top": 67,
+        "top_share": 0.32682926829268294,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.14031563845050216
+      },
+      "after": {
+        "launches": 249,
+        "distinct": 74,
+        "once": 50,
+        "mean": 3.364864864864865,
+        "hhi": 0.12601409654682988,
+        "effective": 7.9356201203123,
+        "top": 72,
+        "top_share": 0.2891566265060241,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.12248995983935743
+      },
+      "repeated_roles": 19,
+      "repeated_pre": 141,
+      "repeated_post": 149,
+      "pre_only_roles": 54,
+      "pre_only_launches": 64,
+      "post_only_roles": 55,
+      "post_only_launches": 100,
+      "leaders_in_common": 1,
+      "pre_leader_before": 67,
+      "pre_leader_after": 72,
+      "change": {
+        "launches": 44,
+        "breadth_term": 3.0865420214735284,
+        "mean_activity_term": 40.913457978526466,
+        "common_roles": 8,
+        "composition": 36,
+        "relative_change_pct": {
+          "launches": 21.46341463414634,
+          "distinct": 1.3698630136986356,
+          "mean": 19.82201713909031,
+          "hhi": -12.798577187872128,
+          "effective": 14.677027937314913
+        },
+        "top_share_change_pp": -3.7672641786658856
+      },
+      "role": "TokenCreated.tokenAdmin",
+      "full_week": {
+        "launches": 1535,
+        "distinct": 275,
+        "once": 168,
+        "mean": 5.581818181818182,
+        "hhi": 0.1975554117285064,
+        "effective": 5.061870951802958,
+        "top": 636,
+        "top_share": 0.41433224755700326,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.19703230573875966
+      },
+      "first_observed_since_oct8_roles": 52,
+      "first_observed_since_oct8_launches": 97,
+      "phases": {
+        "minute_start_to_notice": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T13:48:04.839000+00:00",
+          "prior_day": {
+            "launches": 0,
+            "distinct": 0,
+            "once": 0,
+            "mean": null,
+            "hhi": null,
+            "effective": null,
+            "top": 0,
+            "top_share": null,
+            "peak_ties": 0,
+            "same_role_pair_share": null
+          },
+          "event_day": {
+            "launches": 0,
+            "distinct": 0,
+            "once": 0,
+            "mean": null,
+            "hhi": null,
+            "effective": null,
+            "top": 0,
+            "top_share": null,
+            "peak_ties": 0,
+            "same_role_pair_share": null
+          }
+        },
+        "notice_to_resumption": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T14:21:49.930000+00:00",
+          "prior_day": {
+            "launches": 4,
+            "distinct": 4,
+            "once": 4,
+            "mean": 1.0,
+            "hhi": 0.25,
+            "effective": 4.0,
+            "top": 1,
+            "top_share": 0.25,
+            "peak_ties": 4,
+            "same_role_pair_share": 0.0
+          },
+          "event_day": {
+            "launches": 2,
+            "distinct": 2,
+            "once": 2,
+            "mean": 1.0,
+            "hhi": 0.5,
+            "effective": 2.0,
+            "top": 1,
+            "top_share": 0.5,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.0
+          }
+        },
+        "resumption_to_closure": {
+          "start": "2026-10-09T14:21:49.930000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 63,
+            "distinct": 33,
+            "once": 28,
+            "mean": 1.9090909090909092,
+            "hhi": 0.10456034265558076,
+            "effective": 9.563855421686746,
+            "top": 14,
+            "top_share": 0.2222222222222222,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.09011776753712238
+          },
+          "event_day": {
+            "launches": 89,
+            "distinct": 30,
+            "once": 19,
+            "mean": 2.966666666666667,
+            "hhi": 0.13521020073223078,
+            "effective": 7.395891690009337,
+            "top": 26,
+            "top_share": 0.29213483146067415,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.12538304392236976
+          }
+        },
+        "closure_to_end": {
+          "start": "2026-10-09T19:15:21.597000+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 138,
+            "distinct": 45,
+            "once": 32,
+            "mean": 3.066666666666667,
+            "hhi": 0.1817895400126024,
+            "effective": 5.500866551126516,
+            "top": 53,
+            "top_share": 0.38405797101449274,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.17581720088860678
+          },
+          "event_day": {
+            "launches": 158,
+            "distinct": 51,
+            "once": 36,
+            "mean": 3.0980392156862746,
+            "hhi": 0.1443678897612562,
+            "effective": 6.9267480577136515,
+            "top": 54,
+            "top_share": 0.34177215189873417,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.13891800370878013
+          }
+        },
+        "notice_to_closure": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 67,
+            "distinct": 36,
+            "once": 31,
+            "mean": 1.8611111111111112,
+            "hhi": 0.09913120962352417,
+            "effective": 10.087640449438203,
+            "top": 14,
+            "top_share": 0.208955223880597,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.08548168249660787
+          },
+          "event_day": {
+            "launches": 91,
+            "distinct": 31,
+            "once": 20,
+            "mean": 2.935483870967742,
+            "hhi": 0.13367950730588093,
+            "effective": 7.480578139114725,
+            "top": 26,
+            "top_share": 0.2857142857142857,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.12405372405372406
+          }
+        },
+        "first_hour": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T14:48:00+00:00",
+          "prior_day": {
+            "launches": 16,
+            "distinct": 14,
+            "once": 12,
+            "mean": 1.1428571428571428,
+            "hhi": 0.078125,
+            "effective": 12.8,
+            "top": 2,
+            "top_share": 0.125,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.016666666666666666
+          },
+          "event_day": {
+            "launches": 6,
+            "distinct": 4,
+            "once": 3,
+            "mean": 1.5,
+            "hhi": 0.3333333333333333,
+            "effective": 3.0,
+            "top": 3,
+            "top_share": 0.5,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.2
+          }
+        },
+        "first_six_hours": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T19:48:00+00:00",
+          "prior_day": {
+            "launches": 72,
+            "distinct": 38,
+            "once": 33,
+            "mean": 1.894736842105263,
+            "hhi": 0.10416666666666667,
+            "effective": 9.6,
+            "top": 17,
+            "top_share": 0.2361111111111111,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.09154929577464789
+          },
+          "event_day": {
+            "launches": 97,
+            "distinct": 32,
+            "once": 21,
+            "mean": 3.03125,
+            "hhi": 0.14167286640450633,
+            "effective": 7.058514628657164,
+            "top": 28,
+            "top_share": 0.28865979381443296,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.1327319587628866
+          }
+        },
+        "remaining_eighteen_hours": {
+          "start": "2026-10-09T19:48:00+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 133,
+            "distinct": 44,
+            "once": 32,
+            "mean": 3.022727272727273,
+            "hhi": 0.17802023856634067,
+            "effective": 5.617338837726263,
+            "top": 50,
+            "top_share": 0.37593984962406013,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.17179311916154022
+          },
+          "event_day": {
+            "launches": 152,
+            "distinct": 50,
+            "once": 35,
+            "mean": 3.04,
+            "hhi": 0.13885041551246538,
+            "effective": 7.201995012468828,
+            "top": 51,
+            "top_share": 0.3355263157894737,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.13314743813175323
+          }
+        }
+      },
+      "exact_notice": {
+        "before": {
+          "launches": 205,
+          "distinct": 73,
+          "once": 55,
+          "mean": 2.808219178082192,
+          "hhi": 0.14450922070196312,
+          "effective": 6.91997365387782,
+          "top": 67,
+          "top_share": 0.32682926829268294,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.14031563845050216
+        },
+        "after": {
+          "launches": 249,
+          "distinct": 74,
+          "once": 50,
+          "mean": 3.364864864864865,
+          "hhi": 0.12601409654682988,
+          "effective": 7.9356201203123,
+          "top": 72,
+          "top_share": 0.2891566265060241,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.12248995983935743
+        },
+        "repeated_roles": 19,
+        "repeated_pre": 141,
+        "repeated_post": 149,
+        "pre_only_roles": 54,
+        "pre_only_launches": 64,
+        "post_only_roles": 55,
+        "post_only_launches": 100,
+        "leaders_in_common": 1,
+        "pre_leader_before": 67,
+        "pre_leader_after": 72
+      },
+      "omit_minute_zero": {
+        "before": {
+          "launches": 205,
+          "distinct": 73,
+          "once": 55,
+          "mean": 2.808219178082192,
+          "hhi": 0.14450922070196312,
+          "effective": 6.91997365387782,
+          "top": 67,
+          "top_share": 0.32682926829268294,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.14031563845050216
+        },
+        "after": {
+          "launches": 249,
+          "distinct": 74,
+          "once": 50,
+          "mean": 3.364864864864865,
+          "hhi": 0.12601409654682988,
+          "effective": 7.9356201203123,
+          "top": 72,
+          "top_share": 0.2891566265060241,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.12248995983935743
+        },
+        "repeated_roles": 19,
+        "repeated_pre": 141,
+        "repeated_post": 149,
+        "pre_only_roles": 54,
+        "pre_only_launches": 64,
+        "post_only_roles": 55,
+        "post_only_launches": 100,
+        "leaders_in_common": 1,
+        "pre_leader_before": 67,
+        "pre_leader_after": 72
+      }
+    },
+    "pump.fun": {
+      "before": {
+        "launches": 52020,
+        "distinct": 18017,
+        "once": 14008,
+        "mean": 2.8872731309318977,
+        "hhi": 0.002788176581893132,
+        "effective": 358.6573413226985,
+        "top": 2061,
+        "top_share": 0.03961937716262976,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.0027690064359191975
+      },
+      "after": {
+        "launches": 49535,
+        "distinct": 18521,
+        "once": 14948,
+        "mean": 2.67453161276389,
+        "hhi": 0.0030783840947214668,
+        "effective": 324.84575323615695,
+        "top": 2163,
+        "top_share": 0.04366609468052892,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.003058258088020912
+      },
+      "repeated_roles": 1970,
+      "repeated_pre": 22558,
+      "repeated_post": 21809,
+      "pre_only_roles": 16047,
+      "pre_only_launches": 29462,
+      "post_only_roles": 16551,
+      "post_only_launches": 27726,
+      "leaders_in_common": 0,
+      "pre_leader_before": 2061,
+      "pre_leader_after": 0,
+      "change": {
+        "launches": -2485,
+        "breadth_term": 1401.5747954113385,
+        "mean_activity_term": -3886.5747954113363,
+        "common_roles": -749,
+        "composition": -1736,
+        "relative_change_pct": {
+          "launches": -4.7770088427527835,
+          "distinct": 2.79735805072987,
+          "mean": -7.368250543700494,
+          "hhi": 10.408505498288356,
+          "effective": -9.4272678099512
+        },
+        "top_share_change_pp": 0.40467175178991593
+      },
+      "role": "creator argument",
+      "full_week": {
+        "launches": 330061,
+        "distinct": 98477,
+        "once": 79851,
+        "mean": 3.3516557165632586,
+        "hhi": 0.0009307718885249384,
+        "effective": 1074.3770974698994,
+        "top": 3140,
+        "top_share": 0.009513392978873603,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.0009277449563668111
+      },
+      "first_observed_since_oct8_roles": 16321,
+      "first_observed_since_oct8_launches": 26107,
+      "phases": {
+        "minute_start_to_notice": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T13:48:04.839000+00:00",
+          "prior_day": {
+            "launches": 4,
+            "distinct": 4,
+            "once": 4,
+            "mean": 1.0,
+            "hhi": 0.25,
+            "effective": 4.0,
+            "top": 1,
+            "top_share": 0.25,
+            "peak_ties": 4,
+            "same_role_pair_share": 0.0
+          },
+          "event_day": {
+            "launches": 4,
+            "distinct": 4,
+            "once": 4,
+            "mean": 1.0,
+            "hhi": 0.25,
+            "effective": 4.0,
+            "top": 1,
+            "top_share": 0.25,
+            "peak_ties": 4,
+            "same_role_pair_share": 0.0
+          }
+        },
+        "notice_to_resumption": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T14:21:49.930000+00:00",
+          "prior_day": {
+            "launches": 1260,
+            "distinct": 659,
+            "once": 502,
+            "mean": 1.9119878603945373,
+            "hhi": 0.007414965986394558,
+            "effective": 134.86238532110093,
+            "top": 76,
+            "top_share": 0.06031746031746032,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.006626574378758652
+          },
+          "event_day": {
+            "launches": 1293,
+            "distinct": 674,
+            "once": 535,
+            "mean": 1.9183976261127595,
+            "hhi": 0.00982923697056373,
+            "effective": 101.73729690257409,
+            "top": 80,
+            "top_share": 0.061871616395978345,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.009062850931067262
+          }
+        },
+        "resumption_to_closure": {
+          "start": "2026-10-09T14:21:49.930000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 14081,
+            "distinct": 5336,
+            "once": 4136,
+            "mean": 2.6388680659670163,
+            "hhi": 0.0060866961142836675,
+            "effective": 164.2927429304869,
+            "top": 921,
+            "top_share": 0.06540728641431716,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.006016105680769057
+          },
+          "event_day": {
+            "launches": 12266,
+            "distinct": 5516,
+            "once": 4429,
+            "mean": 2.2237128353879623,
+            "hhi": 0.005248767277253768,
+            "effective": 190.5209256149788,
+            "top": 764,
+            "top_share": 0.062285993804011085,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.005167662407076618
+          }
+        },
+        "closure_to_end": {
+          "start": "2026-10-09T19:15:21.597000+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 36675,
+            "distinct": 13233,
+            "once": 10183,
+            "mean": 2.771480389934255,
+            "hhi": 0.002413487546286422,
+            "effective": 414.33816451163256,
+            "top": 1064,
+            "top_share": 0.029011588275391957,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.0023862860816942395
+          },
+          "event_day": {
+            "launches": 35972,
+            "distinct": 13308,
+            "once": 10627,
+            "mean": 2.7030357679591224,
+            "hhi": 0.0029741060695501966,
+            "effective": 336.2354860972527,
+            "top": 1319,
+            "top_share": 0.03666740798398754,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.0029463885778504813
+          }
+        },
+        "notice_to_closure": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 15341,
+            "distinct": 5810,
+            "once": 4506,
+            "mean": 2.640447504302926,
+            "hhi": 0.005909636617542301,
+            "effective": 169.21514210054423,
+            "top": 997,
+            "top_share": 0.0649892445081807,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.005844832812888947
+          },
+          "event_day": {
+            "launches": 13559,
+            "distinct": 6026,
+            "once": 4839,
+            "mean": 2.250082973780285,
+            "hhi": 0.005240160131212955,
+            "effective": 190.8338628897066,
+            "top": 844,
+            "top_share": 0.06224647835386091,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.005166789439380178
+          }
+        },
+        "first_hour": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T14:48:00+00:00",
+          "prior_day": {
+            "launches": 2129,
+            "distinct": 1029,
+            "once": 785,
+            "mean": 2.0689990281827018,
+            "hhi": 0.007894955722281998,
+            "effective": 126.66315495319267,
+            "top": 138,
+            "top_share": 0.06481916392672617,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.007428740945835703
+          },
+          "event_day": {
+            "launches": 2262,
+            "distinct": 1163,
+            "once": 932,
+            "mean": 1.9449699054170249,
+            "hhi": 0.007608893642004407,
+            "effective": 131.42515154628583,
+            "top": 130,
+            "top_share": 0.05747126436781609,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.007169976744013255
+          }
+        },
+        "first_six_hours": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T19:48:00+00:00",
+          "prior_day": {
+            "launches": 17632,
+            "distinct": 6485,
+            "once": 5005,
+            "mean": 2.7188897455666923,
+            "hhi": 0.006159760261000458,
+            "effective": 162.343980549266,
+            "top": 1189,
+            "top_share": 0.06743421052631579,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.006103391351707792
+          },
+          "event_day": {
+            "launches": 15019,
+            "distinct": 6596,
+            "once": 5305,
+            "mean": 2.27698605215282,
+            "hhi": 0.005440533031731061,
+            "effective": 183.8055194532697,
+            "top": 966,
+            "top_share": 0.06431852986217458,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.005374308536660595
+          }
+        },
+        "remaining_eighteen_hours": {
+          "start": "2026-10-09T19:48:00+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 34388,
+            "distinct": 12578,
+            "once": 9671,
+            "mean": 2.733979965018286,
+            "hhi": 0.0023247963570694643,
+            "effective": 430.1452025933815,
+            "top": 872,
+            "top_share": 0.025357682912643946,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.002295783206645091
+          },
+          "event_day": {
+            "launches": 34516,
+            "distinct": 12762,
+            "once": 10178,
+            "mean": 2.7045917567779343,
+            "hhi": 0.002915722156114075,
+            "effective": 342.96820700253164,
+            "top": 1197,
+            "top_share": 0.034679568895584656,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.0028868337227418057
+          }
+        }
+      },
+      "exact_notice": {
+        "before": {
+          "launches": 52020,
+          "distinct": 18017,
+          "once": 14008,
+          "mean": 2.8872731309318977,
+          "hhi": 0.0027883081374817983,
+          "effective": 358.6404194563406,
+          "top": 2061,
+          "top_share": 0.03961937716262976,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0027691379940368546
+        },
+        "after": {
+          "launches": 49533,
+          "distinct": 18521,
+          "once": 14948,
+          "mean": 2.6744236272339506,
+          "hhi": 0.0030782626114968905,
+          "effective": 324.85857323060634,
+          "top": 2163,
+          "top_share": 0.04366785779177518,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0030581357896970742
+        },
+        "repeated_roles": 1970,
+        "repeated_pre": 22561,
+        "repeated_post": 21806,
+        "pre_only_roles": 16047,
+        "pre_only_launches": 29459,
+        "post_only_roles": 16551,
+        "post_only_launches": 27727,
+        "leaders_in_common": 0,
+        "pre_leader_before": 2061,
+        "pre_leader_after": 0
+      },
+      "omit_minute_zero": {
+        "before": {
+          "launches": 51985,
+          "distinct": 18010,
+          "once": 14003,
+          "mean": 2.8864519711271517,
+          "hhi": 0.002786705485779986,
+          "effective": 358.8466757979287,
+          "top": 2058,
+          "top_share": 0.039588342791189765,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0027675224045527968
+        },
+        "after": {
+          "launches": 49499,
+          "distinct": 18509,
+          "once": 14937,
+          "mean": 2.6743206007888056,
+          "hhi": 0.0030747243728754987,
+          "effective": 325.2324041861335,
+          "top": 2159,
+          "top_share": 0.04361704276854078,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0030545836545509777
+        },
+        "repeated_roles": 1969,
+        "repeated_pre": 22542,
+        "repeated_post": 21785,
+        "pre_only_roles": 16041,
+        "pre_only_launches": 29443,
+        "post_only_roles": 16540,
+        "post_only_launches": 27714,
+        "leaders_in_common": 0,
+        "pre_leader_before": 2058,
+        "pre_leader_after": 0
+      }
+    },
+    "four.meme": {
+      "before": {
+        "launches": 4106,
+        "distinct": 283,
+        "once": 64,
+        "mean": 14.508833922261484,
+        "hhi": 0.014190085481928126,
+        "effective": 70.47173896686925,
+        "top": 243,
+        "top_share": 0.05918168533852898,
+        "peak_ties": 3,
+        "same_role_pair_share": 0.013949936903482797
+      },
+      "after": {
+        "launches": 4756,
+        "distinct": 312,
+        "once": 47,
+        "mean": 15.243589743589743,
+        "hhi": 0.008702123686356785,
+        "effective": 114.91447789552831,
+        "top": 192,
+        "top_share": 0.040370058873002525,
+        "peak_ties": 3,
+        "same_role_pair_share": 0.008493648843809225
+      },
+      "repeated_roles": 115,
+      "repeated_pre": 2283,
+      "repeated_post": 1882,
+      "pre_only_roles": 168,
+      "pre_only_launches": 1823,
+      "post_only_roles": 197,
+      "post_only_launches": 2874,
+      "leaders_in_common": 3,
+      "pre_leader_before": 729,
+      "pre_leader_after": 576,
+      "change": {
+        "launches": 650,
+        "breadth_term": 431.4101431548428,
+        "mean_activity_term": 218.58985684515693,
+        "common_roles": -401,
+        "composition": 1051,
+        "relative_change_pct": {
+          "launches": 15.830491962981007,
+          "distinct": 10.24734982332156,
+          "mean": 5.06419623565264,
+          "hhi": -38.67462111176546,
+          "effective": 63.06462644486868
+        },
+        "top_share_change_pp": -1.8811626465526456
+      },
+      "role": "TokenCreate.creator",
+      "full_week": {
+        "launches": 35777,
+        "distinct": 1359,
+        "once": 315,
+        "mean": 26.32597498160412,
+        "hhi": 0.0030499485361150545,
+        "effective": 327.87438481626776,
+        "top": 535,
+        "top_share": 0.014953741230399418,
+        "peak_ties": 1,
+        "same_role_pair_share": 0.0030220820878965873
+      },
+      "first_observed_since_oct8_roles": 189,
+      "first_observed_since_oct8_launches": 2855,
+      "phases": {
+        "minute_start_to_notice": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T13:48:04.839000+00:00",
+          "prior_day": {
+            "launches": 1,
+            "distinct": 1,
+            "once": 1,
+            "mean": 1.0,
+            "hhi": 1.0,
+            "effective": 1.0,
+            "top": 1,
+            "top_share": 1.0,
+            "peak_ties": 1,
+            "same_role_pair_share": null
+          },
+          "event_day": {
+            "launches": 0,
+            "distinct": 0,
+            "once": 0,
+            "mean": null,
+            "hhi": null,
+            "effective": null,
+            "top": 0,
+            "top_share": null,
+            "peak_ties": 0,
+            "same_role_pair_share": null
+          }
+        },
+        "notice_to_resumption": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T14:21:49.930000+00:00",
+          "prior_day": {
+            "launches": 225,
+            "distinct": 83,
+            "once": 10,
+            "mean": 2.710843373493976,
+            "hhi": 0.014360493827160493,
+            "effective": 69.63548830811554,
+            "top": 6,
+            "top_share": 0.02666666666666667,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.009960317460317461
+          },
+          "event_day": {
+            "launches": 165,
+            "distinct": 83,
+            "once": 24,
+            "mean": 1.9879518072289157,
+            "hhi": 0.01487603305785124,
+            "effective": 67.22222222222223,
+            "top": 6,
+            "top_share": 0.03636363636363636,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.008869179600886918
+          }
+        },
+        "resumption_to_closure": {
+          "start": "2026-10-09T14:21:49.930000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 1048,
+            "distinct": 119,
+            "once": 23,
+            "mean": 8.806722689075631,
+            "hhi": 0.0165200163160655,
+            "effective": 60.532627865961196,
+            "top": 50,
+            "top_share": 0.04770992366412214,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.015580684908535473
+          },
+          "event_day": {
+            "launches": 1431,
+            "distinct": 178,
+            "once": 23,
+            "mean": 8.039325842696629,
+            "hhi": 0.00982878373013257,
+            "effective": 101.7419883738262,
+            "top": 48,
+            "top_share": 0.033542976939203356,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.009136356306167628
+          }
+        },
+        "closure_to_end": {
+          "start": "2026-10-09T19:15:21.597000+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 2832,
+            "distinct": 225,
+            "once": 68,
+            "mean": 12.586666666666666,
+            "hhi": 0.01826557462734208,
+            "effective": 54.747798544650294,
+            "top": 187,
+            "top_share": 0.06603107344632768,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.017918794540668588
+          },
+          "event_day": {
+            "launches": 3160,
+            "distinct": 238,
+            "once": 31,
+            "mean": 13.277310924369749,
+            "hhi": 0.01040017625380548,
+            "effective": 96.15221661595348,
+            "top": 140,
+            "top_share": 0.04430379746835443,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.010086912618558189
+          }
+        },
+        "notice_to_closure": {
+          "start": "2026-10-09T13:48:04.839000+00:00",
+          "stop": "2026-10-09T19:15:21.597000+00:00",
+          "prior_day": {
+            "launches": 1273,
+            "distinct": 120,
+            "once": 20,
+            "mean": 10.608333333333333,
+            "hhi": 0.015627612958484544,
+            "effective": 63.989299111549855,
+            "top": 56,
+            "top_share": 0.04399057344854674,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.014853735295716057
+          },
+          "event_day": {
+            "launches": 1596,
+            "distinct": 180,
+            "once": 23,
+            "mean": 8.866666666666667,
+            "hhi": 0.009360022864177989,
+            "effective": 106.83734586024663,
+            "top": 53,
+            "top_share": 0.03320802005012531,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.008738931969421987
+          }
+        },
+        "first_hour": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T14:48:00+00:00",
+          "prior_day": {
+            "launches": 359,
+            "distinct": 87,
+            "once": 9,
+            "mean": 4.126436781609195,
+            "hhi": 0.014284494999262886,
+            "effective": 70.00597501357957,
+            "top": 11,
+            "top_share": 0.03064066852367688,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.011531099733897699
+          },
+          "event_day": {
+            "launches": 465,
+            "distinct": 120,
+            "once": 21,
+            "mean": 3.875,
+            "hhi": 0.010456700196554515,
+            "effective": 95.63246351172047,
+            "top": 9,
+            "top_share": 0.01935483870967742,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.00832406377456433
+          }
+        },
+        "first_six_hours": {
+          "start": "2026-10-09T13:48:00+00:00",
+          "stop": "2026-10-09T19:48:00+00:00",
+          "prior_day": {
+            "launches": 1343,
+            "distinct": 164,
+            "once": 62,
+            "mean": 8.189024390243903,
+            "hhi": 0.015266274092132116,
+            "effective": 65.50386780461231,
+            "top": 62,
+            "top_share": 0.04616530156366344,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.014532493372379607
+          },
+          "event_day": {
+            "launches": 1692,
+            "distinct": 180,
+            "once": 23,
+            "mean": 9.4,
+            "hhi": 0.009749677246282045,
+            "effective": 102.56749785038693,
+            "top": 58,
+            "top_share": 0.034278959810874705,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.00916407681887003
+          }
+        },
+        "remaining_eighteen_hours": {
+          "start": "2026-10-09T19:48:00+00:00",
+          "stop": "2026-10-10T13:48:00+00:00",
+          "prior_day": {
+            "launches": 2763,
+            "distinct": 216,
+            "once": 59,
+            "mean": 12.791666666666666,
+            "hhi": 0.01819333577760723,
+            "effective": 54.9651813292438,
+            "top": 182,
+            "top_share": 0.0658704306912776,
+            "peak_ties": 2,
+            "same_role_pair_share": 0.017837866311922076
+          },
+          "event_day": {
+            "launches": 3064,
+            "distinct": 236,
+            "once": 29,
+            "mean": 12.983050847457626,
+            "hhi": 0.010415530476041148,
+            "effective": 96.01047227506085,
+            "top": 134,
+            "top_share": 0.043733681462140996,
+            "peak_ties": 3,
+            "same_role_pair_share": 0.01009245360058442
+          }
+        }
+      },
+      "exact_notice": {
+        "before": {
+          "launches": 4105,
+          "distinct": 283,
+          "once": 64,
+          "mean": 14.50530035335689,
+          "hhi": 0.014196703167908184,
+          "effective": 70.43888909789365,
+          "top": 243,
+          "top_share": 0.05919610231425091,
+          "peak_ties": 3,
+          "same_role_pair_share": 0.013956497686223951
+        },
+        "after": {
+          "launches": 4756,
+          "distinct": 312,
+          "once": 47,
+          "mean": 15.243589743589743,
+          "hhi": 0.008702123686356785,
+          "effective": 114.91447789552831,
+          "top": 192,
+          "top_share": 0.040370058873002525,
+          "peak_ties": 3,
+          "same_role_pair_share": 0.008493648843809225
+        },
+        "repeated_roles": 115,
+        "repeated_pre": 2282,
+        "repeated_post": 1882,
+        "pre_only_roles": 168,
+        "pre_only_launches": 1823,
+        "post_only_roles": 197,
+        "post_only_launches": 2874,
+        "leaders_in_common": 3,
+        "pre_leader_before": 729,
+        "pre_leader_after": 576
+      },
+      "omit_minute_zero": {
+        "before": {
+          "launches": 4093,
+          "distinct": 283,
+          "once": 65,
+          "mean": 14.462897526501767,
+          "hhi": 0.01425786453234948,
+          "effective": 70.13673034493442,
+          "top": 243,
+          "top_share": 0.0593696555094063,
+          "peak_ties": 3,
+          "same_role_pair_share": 0.014016969582332948
+        },
+        "after": {
+          "launches": 4754,
+          "distinct": 312,
+          "once": 47,
+          "mean": 15.237179487179487,
+          "hhi": 0.008691925440994355,
+          "effective": 115.0493071746368,
+          "top": 192,
+          "top_share": 0.040387042490534285,
+          "peak_ties": 2,
+          "same_role_pair_share": 0.008483360729326145
+        },
+        "repeated_roles": 115,
+        "repeated_pre": 2276,
+        "repeated_post": 1880,
+        "pre_only_roles": 168,
+        "pre_only_launches": 1817,
+        "post_only_roles": 197,
+        "post_only_launches": 2874,
+        "leaders_in_common": 2,
+        "pre_leader_before": 729,
+        "pre_leader_after": 575
+      }
+    }
+  },
+  "cpi": {
+    "origin_utc": "2026-10-14T12:30:00+00:00",
+    "hours_each_side": 10,
+    "source": "Consumer Price Index: September 2026, https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+    "timing": "Pre/post uses 02:30 to 12:30 and 12:30 to 22:30 UTC on 14 October. Matched phases compare 13 and 14 October at identical UTC times.",
+    "interpretation": "Common release. All platforms share the timestamp. No untreated comparison is identified.",
+    "platforms": {
+      "clanker": {
+        "before": {
+          "launches": 102,
+          "distinct": 14,
+          "once": 6,
+          "mean": 7.285714285714286,
+          "hhi": 0.37946943483275664,
+          "effective": 2.635258358662614,
+          "top": 59,
+          "top_share": 0.5784313725490197,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.37332556785090276
+        },
+        "after": {
+          "launches": 97,
+          "distinct": 19,
+          "once": 15,
+          "mean": 5.105263157894737,
+          "hhi": 0.48070995855032417,
+          "effective": 2.0802564669467167,
+          "top": 66,
+          "top_share": 0.6804123711340206,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.47530068728522334
+        },
+        "repeated_roles": 2,
+        "repeated_pre": 79,
+        "repeated_post": 78,
+        "pre_only_roles": 12,
+        "pre_only_launches": 23,
+        "post_only_roles": 17,
+        "post_only_launches": 19,
+        "leaders_in_common": 1,
+        "pre_leader_before": 59,
+        "pre_leader_after": 66,
+        "change": {
+          "launches": -5,
+          "breadth_term": 30.977443609022558,
+          "mean_activity_term": -35.97744360902255,
+          "common_roles": -1,
+          "composition": -4,
+          "relative_change_pct": {
+            "launches": -4.90196078431373,
+            "distinct": 35.71428571428572,
+            "mean": -29.927760577915375,
+            "hhi": 26.67949363621005,
+            "effective": -21.060625418054236
+          },
+          "top_share_change_pp": 10.198099858500099
+        },
+        "role": "TokenCreated.tokenAdmin",
+        "full_week": {
+          "launches": 1535,
+          "distinct": 275,
+          "once": 168,
+          "mean": 5.581818181818182,
+          "hhi": 0.1975554117285064,
+          "effective": 5.061870951802958,
+          "top": 636,
+          "top_share": 0.41433224755700326,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.19703230573875966
+        },
+        "first_observed_since_oct8_roles": 12,
+        "first_observed_since_oct8_launches": 14,
+        "phases": {
+          "first_hour": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T13:30:00+00:00",
+            "prior_day": {
+              "launches": 2,
+              "distinct": 1,
+              "once": 0,
+              "mean": 2.0,
+              "hhi": 1.0,
+              "effective": 1.0,
+              "top": 2,
+              "top_share": 1.0,
+              "peak_ties": 1,
+              "same_role_pair_share": 1.0
+            },
+            "event_day": {
+              "launches": 5,
+              "distinct": 2,
+              "once": 1,
+              "mean": 2.5,
+              "hhi": 0.68,
+              "effective": 1.4705882352941178,
+              "top": 4,
+              "top_share": 0.8,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.6
+            }
+          },
+          "first_six_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T18:30:00+00:00",
+            "prior_day": {
+              "launches": 55,
+              "distinct": 14,
+              "once": 10,
+              "mean": 3.9285714285714284,
+              "hhi": 0.35669421487603303,
+              "effective": 2.803521779425394,
+              "top": 31,
+              "top_share": 0.5636363636363636,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.3447811447811448
+            },
+            "event_day": {
+              "launches": 47,
+              "distinct": 13,
+              "once": 9,
+              "mean": 3.6153846153846154,
+              "hhi": 0.3137166138524219,
+              "effective": 3.1875901875901875,
+              "top": 24,
+              "top_share": 0.5106382978723404,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.29879740980573544
+            }
+          },
+          "remaining_four_hours": {
+            "start": "2026-10-14T18:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 35,
+              "distinct": 4,
+              "once": 2,
+              "mean": 8.75,
+              "hhi": 0.7436734693877551,
+              "effective": 1.344676180021954,
+              "top": 30,
+              "top_share": 0.8571428571428571,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.7361344537815127
+            },
+            "event_day": {
+              "launches": 50,
+              "distinct": 8,
+              "once": 6,
+              "mean": 6.25,
+              "hhi": 0.7096,
+              "effective": 1.4092446448703495,
+              "top": 42,
+              "top_share": 0.84,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.7036734693877551
+            }
+          },
+          "full_ten_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 90,
+              "distinct": 15,
+              "once": 9,
+              "mean": 6.0,
+              "hhi": 0.4762962962962963,
+              "effective": 2.099533437013997,
+              "top": 61,
+              "top_share": 0.6777777777777778,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.4704119850187266
+            },
+            "event_day": {
+              "launches": 97,
+              "distinct": 19,
+              "once": 15,
+              "mean": 5.105263157894737,
+              "hhi": 0.48070995855032417,
+              "effective": 2.0802564669467167,
+              "top": 66,
+              "top_share": 0.6804123711340206,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.47530068728522334
+            }
+          }
+        },
+        "omit_minute_zero": {
+          "before": {
+            "launches": 102,
+            "distinct": 14,
+            "once": 6,
+            "mean": 7.285714285714286,
+            "hhi": 0.37946943483275664,
+            "effective": 2.635258358662614,
+            "top": 59,
+            "top_share": 0.5784313725490197,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.37332556785090276
+          },
+          "after": {
+            "launches": 97,
+            "distinct": 19,
+            "once": 15,
+            "mean": 5.105263157894737,
+            "hhi": 0.48070995855032417,
+            "effective": 2.0802564669467167,
+            "top": 66,
+            "top_share": 0.6804123711340206,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.47530068728522334
+          },
+          "repeated_roles": 2,
+          "repeated_pre": 79,
+          "repeated_post": 78,
+          "pre_only_roles": 12,
+          "pre_only_launches": 23,
+          "post_only_roles": 17,
+          "post_only_launches": 19,
+          "leaders_in_common": 1,
+          "pre_leader_before": 59,
+          "pre_leader_after": 66
+        }
+      },
+      "pump.fun": {
+        "before": {
+          "launches": 13558,
+          "distinct": 4515,
+          "once": 3304,
+          "mean": 3.0028792912513844,
+          "hhi": 0.007837835844106173,
+          "effective": 127.58623935100289,
+          "top": 776,
+          "top_share": 0.057235580469095736,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.007764651351655345
+        },
+        "after": {
+          "launches": 20872,
+          "distinct": 7542,
+          "once": 5727,
+          "mean": 2.7674356934500133,
+          "hhi": 0.004296782549893263,
+          "effective": 232.73228011616303,
+          "top": 1002,
+          "top_share": 0.048006899195093905,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.004249075050614354
+        },
+        "repeated_roles": 680,
+        "repeated_pre": 6788,
+        "repeated_post": 6907,
+        "pre_only_roles": 3835,
+        "pre_only_launches": 6770,
+        "post_only_roles": 6862,
+        "post_only_launches": 13965,
+        "leaders_in_common": 0,
+        "pre_leader_before": 776,
+        "pre_leader_after": 472,
+        "change": {
+          "launches": 7314,
+          "breadth_term": 8733.371729345565,
+          "mean_activity_term": -1419.3717293455659,
+          "common_roles": 119,
+          "composition": 7195,
+          "relative_change_pct": {
+            "launches": 53.946009735949254,
+            "distinct": 67.04318936877075,
+            "mean": -7.840594808033563,
+            "hhi": -45.17896731501057,
+            "effective": 82.4117407175021
+          },
+          "top_share_change_pp": -0.9228681274001831
+        },
+        "role": "creator argument",
+        "full_week": {
+          "launches": 330061,
+          "distinct": 98477,
+          "once": 79851,
+          "mean": 3.3516557165632586,
+          "hhi": 0.0009307718885249384,
+          "effective": 1074.3770974698994,
+          "top": 3140,
+          "top_share": 0.009513392978873603,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0009277449563668111
+        },
+        "first_observed_since_oct8_roles": 5622,
+        "first_observed_since_oct8_launches": 9067,
+        "phases": {
+          "first_hour": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T13:30:00+00:00",
+            "prior_day": {
+              "launches": 1851,
+              "distinct": 891,
+              "once": 706,
+              "mean": 2.0774410774410774,
+              "hhi": 0.010272894088817323,
+              "effective": 97.34355200727335,
+              "top": 101,
+              "top_share": 0.05456509994597515,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.009737906464000468
+            },
+            "event_day": {
+              "launches": 1606,
+              "distinct": 800,
+              "once": 536,
+              "mean": 2.0075,
+              "hhi": 0.006897391320530576,
+              "effective": 144.9823496346262,
+              "top": 101,
+              "top_share": 0.06288916562889166,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.006278635801104115
+            }
+          },
+          "first_six_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T18:30:00+00:00",
+            "prior_day": {
+              "launches": 13203,
+              "distinct": 4634,
+              "once": 3440,
+              "mean": 2.849158394475615,
+              "hhi": 0.004196800824170789,
+              "effective": 238.2767355173644,
+              "top": 457,
+              "top_share": 0.03461334545179126,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.0041213726163859205
+            },
+            "event_day": {
+              "launches": 12078,
+              "distinct": 4520,
+              "once": 3359,
+              "mean": 2.67212389380531,
+              "hhi": 0.004301578296024233,
+              "effective": 232.472811415349,
+              "top": 472,
+              "top_share": 0.03907931776784236,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.004219132455028624
+            }
+          },
+          "remaining_four_hours": {
+            "start": "2026-10-14T18:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 10210,
+              "distinct": 3471,
+              "once": 2487,
+              "mean": 2.9415154134255257,
+              "hhi": 0.007890441761212385,
+              "effective": 126.73561636507759,
+              "top": 794,
+              "top_share": 0.07776689520078355,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.007793261865214855
+            },
+            "event_day": {
+              "launches": 8794,
+              "distinct": 3524,
+              "once": 2682,
+              "mean": 2.495459704880817,
+              "hhi": 0.007303111384946287,
+              "effective": 136.92794033804194,
+              "top": 614,
+              "top_share": 0.06982033204457584,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.007190215116481024
+            }
+          },
+          "full_ten_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 23413,
+              "distinct": 7550,
+              "once": 5584,
+              "mean": 3.1010596026490065,
+              "hhi": 0.004548518723991269,
+              "effective": 219.8517936675684,
+              "top": 1243,
+              "top_share": 0.05309016358433349,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.004505999866940355
+            },
+            "event_day": {
+              "launches": 20872,
+              "distinct": 7542,
+              "once": 5727,
+              "mean": 2.7674356934500133,
+              "hhi": 0.004296782549893263,
+              "effective": 232.73228011616303,
+              "top": 1002,
+              "top_share": 0.048006899195093905,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.004249075050614354
+            }
+          }
+        },
+        "omit_minute_zero": {
+          "before": {
+            "launches": 13538,
+            "distinct": 4508,
+            "once": 3299,
+            "mean": 3.0031055900621118,
+            "hhi": 0.007847479584012532,
+            "effective": 127.42944907270282,
+            "top": 775,
+            "top_share": 0.05724626975919633,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.00777418767883295
+          },
+          "after": {
+            "launches": 20841,
+            "distinct": 7532,
+            "once": 5723,
+            "mean": 2.7669941582580986,
+            "hhi": 0.004308117218304861,
+            "effective": 232.11996083836257,
+            "top": 1002,
+            "top_share": 0.04807830718295667,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.0042603392968662
+          },
+          "repeated_roles": 680,
+          "repeated_pre": 6780,
+          "repeated_post": 6891,
+          "pre_only_roles": 3828,
+          "pre_only_launches": 6758,
+          "post_only_roles": 6852,
+          "post_only_launches": 13950,
+          "leaders_in_common": 0,
+          "pre_leader_before": 775,
+          "pre_leader_after": 472
+        }
+      },
+      "four.meme": {
+        "before": {
+          "launches": 2328,
+          "distinct": 217,
+          "once": 52,
+          "mean": 10.728110599078342,
+          "hhi": 0.01245925886562511,
+          "effective": 80.2615958770215,
+          "top": 100,
+          "top_share": 0.0429553264604811,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.012034875220960575
+        },
+        "after": {
+          "launches": 2139,
+          "distinct": 200,
+          "once": 31,
+          "mean": 10.695,
+          "hhi": 0.010712472414503812,
+          "effective": 93.34913186297513,
+          "top": 83,
+          "top_share": 0.03880317905563347,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.010249756077934357
+        },
+        "repeated_roles": 120,
+        "repeated_pre": 1235,
+        "repeated_post": 1840,
+        "pre_only_roles": 97,
+        "pre_only_launches": 1093,
+        "post_only_roles": 80,
+        "post_only_launches": 299,
+        "leaders_in_common": 1,
+        "pre_leader_before": 100,
+        "pre_leader_after": 83,
+        "change": {
+          "launches": -189,
+          "breadth_term": -182.0964400921659,
+          "mean_activity_term": -6.903559907834172,
+          "common_roles": 605,
+          "composition": -794,
+          "relative_change_pct": {
+            "launches": -8.118556701030933,
+            "distinct": -7.834101382488479,
+            "mean": -0.30863402061855894,
+            "hhi": -14.01998682233543,
+            "effective": 16.306099876218028
+          },
+          "top_share_change_pp": -0.4152147404847629
+        },
+        "role": "TokenCreate.creator",
+        "full_week": {
+          "launches": 35777,
+          "distinct": 1359,
+          "once": 315,
+          "mean": 26.32597498160412,
+          "hhi": 0.0030499485361150545,
+          "effective": 327.87438481626776,
+          "top": 535,
+          "top_share": 0.014953741230399418,
+          "peak_ties": 1,
+          "same_role_pair_share": 0.0030220820878965873
+        },
+        "first_observed_since_oct8_roles": 72,
+        "first_observed_since_oct8_launches": 286,
+        "phases": {
+          "first_hour": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T13:30:00+00:00",
+            "prior_day": {
+              "launches": 378,
+              "distinct": 115,
+              "once": 8,
+              "mean": 3.2869565217391306,
+              "hhi": 0.011001931636852272,
+              "effective": 90.89312977099236,
+              "top": 10,
+              "top_share": 0.026455026455026454,
+              "peak_ties": 2,
+              "same_role_pair_share": 0.008378594585491138
+            },
+            "event_day": {
+              "launches": 363,
+              "distinct": 108,
+              "once": 20,
+              "mean": 3.361111111111111,
+              "hhi": 0.011679530086742709,
+              "effective": 85.61988304093568,
+              "top": 9,
+              "top_share": 0.024793388429752067,
+              "peak_ties": 2,
+              "same_role_pair_share": 0.008949363042783435
+            }
+          },
+          "first_six_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T18:30:00+00:00",
+            "prior_day": {
+              "launches": 1638,
+              "distinct": 151,
+              "once": 24,
+              "mean": 10.847682119205299,
+              "hhi": 0.011648709450907253,
+              "effective": 85.84641965828374,
+              "top": 61,
+              "top_share": 0.03724053724053724,
+              "peak_ties": 2,
+              "same_role_pair_share": 0.01104495179021752
+            },
+            "event_day": {
+              "launches": 1614,
+              "distinct": 149,
+              "once": 31,
+              "mean": 10.832214765100671,
+              "hhi": 0.010786196984563508,
+              "effective": 92.71108263933377,
+              "top": 42,
+              "top_share": 0.026022304832713755,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.010172921223239617
+            }
+          },
+          "remaining_four_hours": {
+            "start": "2026-10-14T18:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 557,
+              "distinct": 141,
+              "once": 53,
+              "mean": 3.950354609929078,
+              "hhi": 0.022868728021685807,
+              "effective": 43.727836504580694,
+              "top": 41,
+              "top_share": 0.07360861759425494,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.021111297676401068
+            },
+            "event_day": {
+              "launches": 525,
+              "distinct": 137,
+              "once": 37,
+              "mean": 3.832116788321168,
+              "hhi": 0.02421043083900227,
+              "effective": 41.30451071482092,
+              "top": 41,
+              "top_share": 0.07809523809523809,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.022348237004725553
+            }
+          },
+          "full_ten_hours": {
+            "start": "2026-10-14T12:30:00+00:00",
+            "stop": "2026-10-14T22:30:00+00:00",
+            "prior_day": {
+              "launches": 2195,
+              "distinct": 206,
+              "once": 31,
+              "mean": 10.655339805825243,
+              "hhi": 0.011884330197539449,
+              "effective": 84.14441397858852,
+              "top": 101,
+              "top_share": 0.04601366742596811,
+              "peak_ties": 3,
+              "same_role_pair_share": 0.011433958424612164
+            },
+            "event_day": {
+              "launches": 2139,
+              "distinct": 200,
+              "once": 31,
+              "mean": 10.695,
+              "hhi": 0.010712472414503812,
+              "effective": 93.34913186297513,
+              "top": 83,
+              "top_share": 0.03880317905563347,
+              "peak_ties": 1,
+              "same_role_pair_share": 0.010249756077934357
+            }
+          }
+        },
+        "omit_minute_zero": {
+          "before": {
+            "launches": 2327,
+            "distinct": 217,
+            "once": 52,
+            "mean": 10.723502304147466,
+            "hhi": 0.012459812492462967,
+            "effective": 80.25802961360031,
+            "top": 100,
+            "top_share": 0.042973785990545764,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.012035246633689305
+          },
+          "after": {
+            "launches": 2137,
+            "distinct": 199,
+            "once": 30,
+            "mean": 10.738693467336683,
+            "hhi": 0.0107224604528935,
+            "effective": 93.26217656789267,
+            "top": 83,
+            "top_share": 0.03883949461862424,
+            "peak_ties": 1,
+            "same_role_pair_share": 0.010259315537375193
+          },
+          "repeated_roles": 120,
+          "repeated_pre": 1235,
+          "repeated_post": 1839,
+          "pre_only_roles": 97,
+          "pre_only_launches": 1092,
+          "post_only_roles": 79,
+          "post_only_launches": 298,
+          "leaders_in_common": 1,
+          "pre_leader_before": 100,
+          "pre_leader_after": 83
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "submitted_pdf_sha256": "ce57607b4bec8d6e6d2b98f39add25522844dd5e9ce9b31144bbb71f8c6dbf43",
+  "source_history": [
+    {
+      "revision": "21c1f33dd18b15df22b2139ca3651f330f429705",
+      "git_date": "2026-12-31T21:39:09Z",
+      "figures": [
+        {
+          "path": "figures/fig2_creation_activity.pdf",
+          "git_blob_sha": "b90711aadc76ba5e14bb13da40a8292508f489f9"
+        },
+        {
+          "path": "figures/fig3_market_coverage.pdf",
+          "git_blob_sha": "a9cc491fbf0babfec1ca6c4a827a92a9db99b5ae"
+        },
+        {
+          "path": "figures/fig4_checkpoint_timing.pdf",
+          "git_blob_sha": "95c7bc87c3d73beb31c7bdd4d1768330d37a6017"
+        },
+        {
+          "path": "figures/fig5_metadata_coverage.pdf",
+          "git_blob_sha": "7988117ea4d88e47366210b270ed9b728b212f70"
+        },
+        {
+          "path": "figures/fig_reuse_gallery.pdf",
+          "git_blob_sha": "89864a8ff9bcaf5571eae5575528e259cf085452"
+        }
+      ]
+    },
+    {
+      "revision": "6ceeaa1f81430abc0053a6218b5be658e7bbc0fe",
+      "git_date": "2026-11-03T01:23:38Z",
+      "figures": [
+        {
+          "path": "figures/fig2_creation_activity.pdf",
+          "git_blob_sha": "b90711aadc76ba5e14bb13da40a8292508f489f9"
+        },
+        {
+          "path": "figures/fig3_market_coverage.pdf",
+          "git_blob_sha": "a9cc491fbf0babfec1ca6c4a827a92a9db99b5ae"
+        },
+        {
+          "path": "figures/fig4_checkpoint_timing.pdf",
+          "git_blob_sha": "95c7bc87c3d73beb31c7bdd4d1768330d37a6017"
+        },
+        {
+          "path": "figures/fig5_metadata_coverage.pdf",
+          "git_blob_sha": "7988117ea4d88e47366210b270ed9b728b212f70"
+        }
+      ]
+    },
+    {
+      "revision": "ea4d3eb11dcc4984fe88d8ee87e2262d675486bb",
+      "git_date": "2026-10-21T02:57:51Z",
+      "figures": [
+        {
+          "path": "figures/fig2_six_table_relations.pdf",
+          "git_blob_sha": "8d6a144d9b7da2cd8535298c1a1651a83f205a76"
+        },
+        {
+          "path": "figures/fig3_overview.pdf",
+          "git_blob_sha": "06ebad0180cabab7eac4c11747b9a4b6cab9030d"
+        }
+      ]
+    }
+  ],
+  "submitted_pdf_preserves_original_vector_marks": [
+    {
+      "page": 9,
+      "source": "fig2_creation_activity.pdf",
+      "content_sha256": "4bd426f977c45edc92ed001cfd1665f6fada4df3b9088a15c3b0a7343d89ad2c"
+    },
+    {
+      "page": 9,
+      "source": "fig3_market_coverage.pdf",
+      "content_sha256": "a243bdde662d201cb39d480d2fc7c6c689691a6cd38b5feda484a062d9038985"
+    },
+    {
+      "page": 11,
+      "source": "fig4_checkpoint_timing.pdf",
+      "content_sha256": "293e0720e6e42c564b1e122c101b14dbe9b24a708d253ec98debf9b5c63b70b9"
+    },
+    {
+      "page": 11,
+      "source": "fig5_metadata_coverage.pdf",
+      "content_sha256": "0def8ac861925b4425c4270373c792d54307a95e0479410552aeb561690e80e4"
+    }
+  ],
+  "table_environments_from_6ceeaa1f": {
+    "tab:comparison": {
+      "path": "related_work.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "fe55b5856e05e5ce163ebe319efe1c10c36453a24cfeec9a7d0769988e191fa1"
+    },
+    "tab:files": {
+      "path": "data_records.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "a37b96134f332e313e6068b93d4e1c01c74c9e0a9785041fb04be8196c1e8247"
+    },
+    "tab:corefiles": {
+      "path": "data_records_appendix.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "9625ef7b416fe8e2de2b2993b2da18f56255c486cc86b6261114dbe09ae0511c"
+    },
+    "tab:ecosystemfiles": {
+      "path": "data_records_appendix.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "79451f6ef87814789009782e59f7ca822315caaebee94c4ecff5d679d0343f5b"
+    },
+    "tab:scope": {
+      "path": "methods_appendix.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "027482d105a0729c076d3e2a8d013032ab01010c14b92939021576d9b04b717a"
+    },
+    "tab:clock": {
+      "path": "methods_appendix.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "06bdc36537bf06d89202f683d8a533daac0bfb2bf5154afee938ac4cfc21c298"
+    },
+    "tab:ecosystemcoverage": {
+      "path": "data_overview.tex",
+      "same_tex_at_21c1f33d": true,
+      "tex_sha256": "c4d9a3254ae09a68a6a9d1848b2ea940ce91a1b3350fed56fbf110c6b2f566e2"
+    }
+  },
+  "early_pilot": {
+    "commit": "ea4d3eb11dcc4984fe88d8ee87e2262d675486bb",
+    "population": "1,248 September candidate records, before the revised release decoder",
+    "checkpoint_ages_hours": [
+      0,
+      24,
+      60
+    ],
+    "verification": "Original source assets recovered by blob identity and caption context. Counts transcribed from historical preliminary manuscript, not part of the 42-table independent reconstruction."
+  }
+}

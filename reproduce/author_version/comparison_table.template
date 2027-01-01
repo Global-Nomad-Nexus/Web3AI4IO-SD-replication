@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{Contribution of the present dataset relative to related token datasets and ICO evidence.}
+\label{tab:comparison}
+\begingroup\footnotesize
+\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Enrollment and scope}} & \multicolumn{4}{c}{\textbf{Recorded information}} & \textbf{Access}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(l){9-9}
+\textbf{Resource} & Cohort & Chains & Platf. & Terms & Rep.\ meta. & Social & Context & Open \\
+\midrule
+@@ROWS@@
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\raggedright\scriptsize
+\cmark\ provided\quad \(\circ\) partial or limited\quad \xmark\ not provided\quad N/A not applicable.\par
+\textit{Enrollment and scope.} Cohort denotes enrollment at creation without a later migration, listing or survival requirement. Chains and Platf. count blockchains and identified launch platforms.\par
+\textit{Recorded information.} Terms covers platform rules or offering terms recorded as data. Rep.\ meta. denotes repeated observations of token metadata. Social covers social, news or web content about tokens or platforms. Context covers ecosystem series such as market-wide prices, news, macroeconomic data or prediction markets. Open denotes public data and code.\par
+\textsuperscript{a}Historical Solana subset of 4,668 tokens at T0, T24, T48 and T72.\quad
+\textsuperscript{b}Mostly Ethereum ERC-20. Chain is recorded as a token attribute.
+\endgroup
+\end{table}

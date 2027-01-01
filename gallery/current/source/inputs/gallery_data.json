@@ -1,0 +1,55 @@
+{
+  "source_revision": "379fa57b7a29d1a69693ab3b8d17f3943933acb8",
+  "cpi_release": {
+    "series": "CUUR0000SA0",
+    "reference_month": "2026-09",
+    "public_utc": "2026-10-14T12:30:00+00:00",
+    "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+  },
+  "fee_mentions": {
+    "Pump.fun": {
+      "mentions": 25,
+      "statements": 70
+    },
+    "Clanker": {
+      "mentions": 15,
+      "statements": 29
+    },
+    "Four.meme V2": {
+      "mentions": 4,
+      "statements": 22
+    }
+  },
+  "contextual_mappings": {
+    "Chain": {
+      "mappings": 22,
+      "applicable": {
+        "Solana": 11,
+        "Base": 1,
+        "BNB Smart Chain": 10
+      }
+    },
+    "Platform": {
+      "mappings": 1,
+      "applicable": {
+        "Solana": 1,
+        "Base": 0,
+        "BNB Smart Chain": 0
+      }
+    },
+    "Shared economy": {
+      "mappings": 5,
+      "applicable": {
+        "Solana": 5,
+        "Base": 5,
+        "BNB Smart Chain": 5
+      }
+    }
+  },
+  "event_example": {
+    "record_id": "BASE-NEWS-007",
+    "date": "2026-10-09",
+    "first_notice_utc": "13:48:04.839Z",
+    "url": "https://status.base.org/incidents/3sryt3zgjxxk"
+  }
+}
