@@ -32,6 +32,24 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 .bottom{padding:0 0 24px;display:flex;justify-content:space-between;font-size:12px;color:var(--low);gap:12px;flex-wrap:wrap}html[lang=zh] h1,html[lang=zh] #metric{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:0}html[lang=zh] .side p{line-height:1.7}
 @media(max-width:990px){.menu{display:grid;grid-template-columns:repeat(3,1fr)}.menu button{min-height:34px}.panel{grid-template-columns:minmax(0,1fr) 310px}.side{padding:17px}.tools{padding:13px 13px 0}.meta{font-size:12px}.meta b{font-size:15px}.logo span{display:none}.hero{padding:16px 0}.visual{min-height:315px}}
 @media(max-width:755px){.shell{width:94%}.bar{height:55px}.logo{font-size:16px;gap:6px}.links{gap:10px}.links a{font-size:12px}.links button{font-size:12px;padding:5px 8px}.hero{align-items:flex-start;gap:7px;flex-wrap:wrap}.hero .meta{text-align:left;font-size:12px}.hero .meta b{font-size:12px}.meta br{display:none}h1{font-size:29px}.menu button{font-size:12px;gap:5px;padding:6px 4px}.sub .subtag{display:none}.sub button{padding:5px 8px;font-size:13px}.sub{min-height:47px}.panel,.lower{grid-template-columns:1fr}.side{padding:19px}.visual{min-height:265px}.tools{font-size:11px}.tools .eyebrow{letter-spacing:.8px;font-size:10px}.tools button{padding:5px 7px;font-size:11px}.links{gap:8px}#legend{gap:4px;padding:0 8px 13px}#legend button{font-size:11px;flex-grow:1}#scale{font-size:11px;padding-left:13px}.lower{margin-top:12px;gap:12px}.lower>div{padding:15px}.logo svg{width:23px}#metric{font-size:37px}}@media(max-width:355px){.links a:nth-child(2){display:none}.logo{font-size:14px}}
+
+#paperBtn{border-color:#79b8b7;color:#adede3}
+#paperBtn[aria-pressed=true]{color:#0c3041;background:#93e5d8}
+#paper{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#paper svg{display:block;margin:auto;max-width:none;font-variant-numeric:tabular-nums}
+#paper [data-tip]{cursor:help;outline:none}
+#paper [data-tip]:is(:hover,:focus-visible){filter:brightness(1.25)}
+#paper [data-tip]:focus-visible .mark{stroke:#fff}
+#paper [data-hour]:focus-visible{stroke:#f7dc8b;stroke-width:1.5}
+#paper text{paint-order:stroke fill;stroke:#10283d;stroke-width:3;stroke-linejoin:round}
+@media(max-width:355px){.hero .meta{white-space:normal}.hero .meta br{display:block}}
+#controls .exploreLabel{display:block;flex-basis:100%;font-size:12px;color:#4c6873;font-weight:600}
+#data tr.dim td{color:#627485;background:#f1f5f5}
+#data tr.dim .dot{opacity:.25}
+#paper [data-hour]{cursor:crosshair}
+#paper .ribbons:has([data-tip]:is(:hover,:focus-visible)) [data-tip]:not(:hover,:focus-visible){opacity:.35}
+.visual.printChart{min-height:410px}
+@media(max-width:755px){.visual.printChart{min-height:376px}.visual.printChart.double{min-height:466px}}
 </style></head><body>
 <div class="shell">
 <header class="bar"><div class="logo"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#0c3846" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#008171" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></div>
@@ -40,8 +58,8 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 <nav class="menu" id="menu" aria-label="Figures"></nav>
 <div class="sub" id="modes"></div>
 <main class="panel">
- <section class="stage"><div class="tools"><span id="axis" class="eyebrow"></span><div class="group"><button id="flat">2D</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
- <div class="visual"><canvas id="plot" tabindex="0" role="img" aria-label="Data plot, arrow keys to rotate"></canvas><div id="bubble"></div></div>
+ <section class="stage"><div class="tools"><span id="axis" class="eyebrow"></span><div class="group"><button id="paperBtn" aria-controls="paper" aria-pressed="false" hidden>Paper view</button><button id="flat">2D</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
+ <div class="visual"><canvas id="plot" tabindex="0" role="img" aria-label="Data plot, arrow keys to rotate"></canvas><div id="paper" hidden></div><div id="bubble" role="tooltip"></div></div>
  <div id="scale"></div><div id="legend"></div></section>
  <section class="side" aria-live="polite"><div class="eyebrow" id="step"></div><div id="metric"></div><h2 id="finding"></h2><p id="summary"></p><div id="controls"></div><div id="data"></div><div id="caution"></div>
  <footer><button id="export">CSV ↓</button><a id="hf" target="_blank" rel="noopener"></a><a id="table" target="_blank" rel="noopener"></a><a id="figure" target="_blank" rel="noopener"></a></footer>

@@ -4,7 +4,7 @@
     "dataset": "zlysunshine/web3ai4io-scientific-data",
     "space": "zlysunshine/web3ai4io-explorer"
   },
-  "request_upload": false,
+  "request_upload": true,
   "files": {
     "dataset": {
       "README.md": "39198534af9375d39355d95148ee47c02d93805c59c9653a83dfaa1928fceb24",
@@ -47,9 +47,8 @@
       "products/trading_summary.csv": "c91d68a36323640e1e7d5a438aaf31e6df56cf4861b29ac77dfa27147fe5d3ef"
     },
     "space": {
-      "README.md": "f275c699056b2bbfaa90a6742e5f6b9a4def3a75cc9c1b6cdb9eb728305f278e",
-      "index.html": "e39fa7c59852ffed19a285c1f398d1fb3fc23c6230cf5e007f7610325313ada0"
+      "README.md": "bc7a139481400942927124d642c7443edcda7e5d7214257dd6c6755193563299",
+      "index.html": "e8f637a0227f548966d982dc7304c839aac189e3d276f1fb8f4bcbdebeaaeb0e"
     }
-  },
-  "request_verification": true
+  }
 }

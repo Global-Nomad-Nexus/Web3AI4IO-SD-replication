@@ -17,6 +17,7 @@ const modes=()=>[
 const fnames=()=>T(['Issuance','Token life','Trade evidence','Three dimensions','Five disciplines','Five inquiries'],['发行机制','代币生命周期','交易证据','三个维度','五门学科','五种研究']);
 const pths=['figures_1_2/source/fig1_issuance_mechanisms.pdf','figures_1_2/source/fig_token_lifecycle.pdf','current/source/inputs/address.pdf','figure4/Web3AI4IO-Figure-4.pdf','current/fig_reuse_gallery.pdf','current/fig_inquiry_examples.pdf'];
 function bins(arr,k){let z=[];for(let i=0;i<arr.length;i+=k)z.push(sum(arr.slice(i,i+k)));return z}
+let paperMode=false;
 function scene(){
  const v={names:cn.slice(),labels:[],series:[],axis:'',tip:'',head:[],rows:[],units:'',question:'',metric:'',finding:'',text:'',limit:'',exp:'',ans:'',controls:[],src:'metadata/table_catalogue.csv',conf:'table-catalogue',kind:'ridge',common:false};
  const set=(q,n,title,body,limit,test,ans)=>Object.assign(v,{question:q,metric:n,finding:title,text:body,limit,exp:test,ans});
@@ -126,17 +127,25 @@ function scene(){
 function update(reset=true){
  if(reset){vis=[true,true,true];quiz=false;flat=false;resetPose()}
  const figlist=fnames();view=scene();
+ if(fig!==4)paperMode=false;
+ $('paperBtn').hidden=fig!==4;$('paperBtn').textContent=T('Paper view','论文视图');
+ $('paperBtn').setAttribute('aria-pressed',paperMode);
+ $('paper').hidden=!paperMode;$('plot').hidden=paperMode;$('flat').hidden=paperMode;
+ const pane=$('paper').parentElement;
+ pane.classList.toggle('printChart',paperMode);pane.classList.toggle('double',paperMode&&mode===2);
+ if(paperMode)paperData(view);
+ if(reset){$('paper').scrollTop=0;$('paper').scrollLeft=0}
  document.documentElement.lang=lang?'zh':'en';
  $('menu').innerHTML=buttons(figlist.map((x,i)=>'<i>0'+(i+1)+'</i>'+x),fig-1);bind($('menu'),i=>jump(i+1,i===3?1:0));
  $('modes').innerHTML='<span class="eyebrow subtag">'+T('Explore','探索')+'</span>'+buttons(modes()[fig-1],mode);bind($('modes'),i=>jump(fig,i));
- $('controls').innerHTML=buttons(view.controls,opt);bind($('controls'),i=>{opt=i;update(false)});
+ $('controls').innerHTML=(paperMode?'<span class="exploreLabel">'+T('Open in explorer','返回交互探索')+'</span>':'')+buttons(view.controls,paperMode?-1:opt);bind($('controls'),i=>{if(paperMode){paperMode=false;zoom=1}opt=i;update(false)});
  $('meta').innerHTML='<b>'+T('8–14 October 2026','2026 年 10 月 8–14 日')+'</b><br> '+T('UTC · 3 blockchains · 367,373 launches','UTC · 3 条链 · 367,373 次发行');
  $('super').textContent=T('Market formation   /   Figure ','市场形成   /   图 ')+fig+'  '+T('of 6','共 6 图');
  const markets=T(['Market entry','Market structure','Market dynamics'],['市场进入','市场结构','市场动态']);
  $('step').textContent=(fig===4?markets[mode]+' · ':'')+modes()[fig-1][mode];
  for(let k of ['question','metric','finding','axis'])$(k).textContent=view[k];
  $('summary').textContent=view.text;$('caution').textContent=view.limit;
- $('data').innerHTML='<table><thead><tr>'+view.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+view.rows.map((a,i)=>'<tr>'+a.map((v,j)=>'<td>'+(j===0&&view.rows.length===3?'<span class="dot" style="background:'+dark[i]+'"></span>':'')+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ $('data').innerHTML='<table><thead><tr>'+view.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+view.rows.map((a,i)=>'<tr'+(paperMode&&!vis[i]?' class="dim"':'')+'>'+a.map((v,j)=>'<td>'+(j===0&&view.rows.length===3?'<span class="dot" style="background:'+dark[i]+'"></span>':'')+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  $('try').textContent=T('Classroom prompt','课堂思考');$('exercise').textContent=view.exp;$('answer').textContent=view.ans;answer();legend();
  $('layerTitle').textContent=T('How do five layers connect?','五层数据如何关联？');
  $('layers').innerHTML=T(['Token information · Anchor successful creations, native roles and metadata observations.','Token economics · Align closed intervals of reference prices and network activity.','Social sentiment · Record dated reports and announcements. Attitudes are unobserved.','Applications · Keep the platform, rule version and scope together.','Macroeconomic environment · Retain the reference period and publication time.'],['代币信息 · 锚定成功创建事件、协议角色及元数据检查。','代币经济 · 对齐已结束的参考价格与网络活动区间。','社会情绪 · 收集新闻与公告，未观测个体态度。','应用规则 · 保留平台、规则版本及适用范围。','宏观环境 · 区分统计参考期与公布时间。']).map((s,i)=>'<div class="layer"><strong>L'+(i+1)+'</strong>'+s+'</div>').join('');
@@ -152,26 +161,27 @@ function update(reset=true){
  $('next').textContent=fig===6?T('Start again ↗','重新开始 ↗'):T('Next · ','下一站 · ')+figlist[fig]+' →';
  $('plot').setAttribute('aria-label',view.question+' '+T('Drag or use arrow keys to rotate. Numerical summary alongside.','拖动或按方向键旋转。数值摘要见旁表。'));
  $('bubble').style.display='none';$('flat').textContent=flat?'3D':'2D';draw();
- try{history.replaceState(null,'','#fig='+fig+'&mode='+mode+'&option='+opt+'&lang='+(lang?'zh':'en'))}catch{}
+ try{history.replaceState(null,'','#fig='+fig+'&mode='+mode+'&option='+opt+'&lang='+(lang?'zh':'en')+(paperMode?'&view=paper':''))}catch{}
 }
 function jump(f,m){fig=f;mode=m;opt=0;update()}
 function answer(){$('answer').hidden=!quiz;$('quizBtn').textContent=quiz?T('Hide answer −','收起答案 −'):T('Reveal answer +','查看答案 +')}
 function legend(){
  $('legend').innerHTML=view.names.map((s,i)=>'<button data-idx="'+i+'" aria-pressed="'+vis[i]+'"><span class="dot" style="background:'+clr[i]+'"></span>'+s+'</button>').join('');
- bind($('legend'),i=>{if(vis[i]&&vis.slice(0,view.series.length).filter(Boolean).length===1)vis=[true,true,true];else vis[i]=!vis[i];legend();draw()});
+ bind($('legend'),i=>{if(vis[i]&&vis.slice(0,view.series.length).filter(Boolean).length===1)vis=[true,true,true];else vis[i]=!vis[i];if(paperMode){update(false);$('legend').children[i].focus({preventScroll:true})}else{legend();draw()}});
 }
 $('quizBtn').onclick=()=>{quiz=!quiz;answer()};$('lang').onclick=()=>{lang=!lang;update(false)};
 $('next').onclick=e=>{e.preventDefault();jump(fig%6+1,fig===3?1:0);$('menu').scrollIntoView({block:'start'})};
 $('export').onclick=()=>{
  let rows=[[T('Series','序列'),...view.labels],...view.series.map((r,i)=>[view.names[i],...r])];
  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.download='web3ai4io-figure'+fig+'-'+mode+'-'+opt+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const a=document.createElement('a');a.download='web3ai4io-figure'+fig+'-'+mode+'-'+(paperMode?'paper':opt)+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 const canvas=$('plot'),ctx=canvas.getContext('2d');
 let yaw=-.26,pitch=.51,zoom=1,hits=[],drag=null;
 function resetPose(){yaw=-.26;pitch=.51;zoom=1}
 function draw(){
  if(!view)return;
+ if(paperMode)return drawPaper();
  let w=canvas.clientWidth,h=canvas.clientHeight;if(w<10||h<10)return;
  let ratio=Math.min(2,window.devicePixelRatio||1);canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);hits=[];
  let narrow=w<540,small=narrow?10:12,kind=view.kind,n=view.series.length,L=view.series[0].length;
@@ -264,5 +274,150 @@ canvas.onpointerleave=()=>{$('bubble').style.display='none'};
 canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();if(flat){flat=false;$('flat').textContent='2D'}turn(yaw+(e.key==='ArrowRight'?.08:e.key==='ArrowLeft'?-.08:0),pitch+(e.key==='ArrowDown'?.07:e.key==='ArrowUp'?-.07:0))}};
 $('zoomIn').onclick=()=>{zoom=Math.min(1.55,zoom+.09);draw()};$('zoomOut').onclick=()=>{zoom=Math.max(.6,zoom-.09);draw()};
 $('flat').onclick=()=>{flat=!flat;zoom=1;$('flat').textContent=flat?'3D':'2D';draw()};$('reset').onclick=()=>update(true);
+// Figure 4. All aggregates use the same in-memory series as the explorer.
+$('paperBtn').onclick=()=>{paperMode=!paperMode;zoom=1;update(false)};
+const visibleChains=()=>[0,1,2].filter(i=>vis[i]);
+const deltaLabel=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(1)+'%';
+const eventLabels=()=>T(['Bridge notice','US inflation release'],['跨链桥公告','美国通胀发布']);
+function paperData(v){
+ const chosen=visibleChains(),chain=T('Chain','链');
+ v.axis=['4b  ·  '+T('Token-age panel','代币年龄面板'),'4c  ·  '+T('Temporal networks','时序网络'),'4d  ·  '+T('Calendar-event panel','日历事件面板')][mode];
+ if(mode===0){
+  // The union is all qualifying activity in [0,24 h). Recover the intersection.
+  v.series=D.map(d=>{
+   const a=d.creation,b=d.active_ex_creation[0],u=d.active[0],both=a+b-u;
+   return [both,a-both,b-both,70-u];
+  });
+  v.labels=T(['Both','Creation only','Later only','Neither'],['两者都有','仅创建时','仅创建后','都没有']);
+  v.head=[chain,...T(['Both','Entry only','Later only','Neither'],['都有','仅创建时','仅创建后','都无'])];
+  v.rows=v.series.map((r,i)=>[cn[i],...r]);
+  const [both,first,later]=v.labels.map((_,j)=>sum(chosen.map(i=>v.series[i][j])));
+  v.metric=both+' / '+(first+both);
+  v.finding=T('Tokens bought at creation that traded again on day one','创建时有购买的代币中首日再次成交的数量');
+  v.text=T('Of '+(first+both)+' tokens bought at creation, '+both+' traded in another transaction within 24 hours of launch. Another '+later+' first traded after creation. Ribbon width counts tokens.','创建时有购买的 '+(first+both)+' 个代币中，'+both+' 个在发行后 24 小时内另有成交。另有 '+later+' 个首次成交出现在创建交易之后。带宽表示代币数。');
+ }else if(mode===1){
+  v.labels=[T('Launch share of seven-day issuers (%)','连续七日发行的地址所占发行份额 (%)'),...v.labels.map(s=>s+' UTC')];
+  v.series=D.map(d=>[100*d.all_days_share,...d.links]);
+  v.metric=nums(sum(chosen.map(i=>sum(D[i].links))));
+  v.finding=T('Address–hour links in view','当前显示的地址与小时连接数');
+  v.text=T('Each profile counts distinct issuing addresses per hour on its own scale. The ring shows the share of launches from addresses that issued on all seven UTC dates. HHI sums squared weekly issuance shares by address.','各链逐小时统计不同发行地址数，纵轴尺度独立。圆环表示七个 UTC 日期每天都有发行的地址所占的发行份额。HHI 为各地址周发行份额的平方和。');
+ }else{
+  v.labels=eventLabels().flatMap(e=>T([' before',' after',' change (%)'],[' 前',' 后',' 变化 (%)']).map(s=>e+s));
+  v.series=D.map(d=>[d.bridge,d.cpi].flatMap(a=>{
+   const n=a.length/2,x=sum(a.slice(0,n)),y=sum(a.slice(n));
+   return [x,y,100*(y-x)/x];
+  }));
+  v.head=[chain,...eventLabels()];v.rows=v.series.map((r,i)=>[cn[i],deltaLabel(r[2]),deltaLabel(r[5])]);
+  v.metric=nums(sum(chosen.map(i=>D[i].bridge.length+D[i].cpi.length)));
+  v.finding=T('Platform-minutes in view','当前显示的平台分钟数');
+  v.text=T('Compare launches in equal windows before and after each announcement. Each percentage divides the change by the earlier count. The bridge notice uses 24 hours per side and the US inflation release uses 10.','分别比较公告前后等长窗口的发行数，以公告前发行数为分母计算变化率。跨链桥公告前后各 24 小时，美国通胀发布前后各 10 小时。');
+ }
+}
+function drawPaper(){
+ const host=$('paper'),W=host.clientWidth,H=host.clientHeight,small=W<560,selected=visibleChains();
+ if(W<100||H<100)return;
+ $('bubble').style.display='none';
+ const white='#f1f8fb',pale='#c0d6e1',grid='#406071',base='#0b2334',f=small?11:13;
+ const text=(x,y,str,size=f,col=white,a='start',wt=500)=>`<text x="${x}" y="${y}" fill="${col}" text-anchor="${a}" font-size="${size}" font-weight="${wt}">${str}</text>`;
+ const rule=(x,y,X,Y,c=grid,w=1)=>`<path d="M${x},${y}L${X},${Y}" stroke="${c}" stroke-width="${w}"/>`;
+ const item=(tip,body)=>`<g role="img" tabindex="0" aria-label="${tip}" data-tip="${tip}">${body}</g>`;
+ let s='';
+ if(mode===0){
+  const n=selected.length*70,[a,b,c,d]=view.labels.map((_,j)=>sum(selected.map(i=>view.series[i][j])));
+  const left=small?53:W*.15,right=W-left,gap=32,top=70,k=(H-top-gap-38)/n;
+  const yes=T('Yes','有'),no=T('No','无'),C=['#85deff','#f6ca77'],pad=small?12:24;
+  s+=text(pad,29,T('Purchase at creation','创建时有无购买'),f+1,white,'start',700)+text(W-pad,29,T('Trade after creation','创建后有无成交'),f+1,white,'end',700);
+  s+=text(pad,48,n+T(' tokens',' 个代币'),f,pale)+text(W-pad,48,T('First 24 hours','发行后首个 24 小时'),f,pale,'end');
+  const left2=top+(a+b)*k+gap,right2=top+(a+c)*k+gap;
+  s+='<g class="ribbons">';
+  const lineNames=T(['Both','Creation purchase only','Later trade only','Neither'],['两者都有','仅创建时有购买','仅创建后有成交','两者都没有']);
+  [a,b,c,d].forEach((v,j)=>{
+   if(!v)return;
+   const y=[top,top+a*k,left2,left2+c*k][j],Y=[top,right2,top+a*k,right2+b*k][j],h=v*k;
+   const x=left,X=right,m=W/2,fill=C[j%2];
+   const path=`M${x} ${y} C${m} ${y},${m} ${Y},${X} ${Y}v${h} C${m} ${Y+h},${m} ${y+h},${x} ${y+h}Z`;
+   // Place counts near the source, away from the crossing of the bands.
+   const pos=x+(small?18:32),cy=y+h/2;
+   s+=item(lineNames[j]+' · '+v+' / '+n,`<path class="mark" d="${path}" stroke="${fill}" stroke-opacity=".85" fill="${fill}" fill-opacity=".58"/><rect x="${pos-14}" y="${cy-10}" width="28" height="20" rx="5" fill="${base}"/>`+text(pos,cy+4,v,12,fill,'middle',700));
+  });
+  s+='</g>';
+  [[left,top,a+b,yes],[left,left2,c+d,no],[right,top,a+c,yes],[right,right2,b+d,no]].forEach(([x,y,v,l],j)=>{
+   const align=j<2?'end':'start',xx=x+(j<2?-10:10),col=j<2?white:C[j%2],cy=y+v*k/2;
+   s+=rule(x,y,x,y+v*k,col,7)+text(xx,cy-5,l,f,col,align)+text(xx,cy+14,v,f+4,col,align,700);
+  });
+  s+=text(W/2,H-10,T('Each token follows one path.','每个代币只属于一条路径。'),f,pale,'middle');
+ }else if(mode===1){
+  const l=small?14:24,right=W-(small?106:W*.24),cx=(right+W)/2,mid=(right+l)/2;
+  const row=(H-90)/selected.length,top=50,dx=(right-l)/168,r=Math.min(row*.34,(W-right)*.37,54);
+  s+=text(l,25,T('Issuing addresses / hour','每小时发行地址数'),f+1,white,'start',700)+text(cx,25,T('Launch share','发行份额'),f+1,white,'middle',700);
+  s+=text(l,43,T('Separate scales','各链独立刻度'),f,pale)+text(cx,43,T('7-day issuers','连续七日发行者'),f,pale,'middle');
+  for(let j=0;j<=7;j++){
+   const x=l+j*dx*24;
+   s+=rule(x,top+26,x,H-36);
+   if(j<7)s+=text(x+12*dx,H-24,j+8,f,pale,'middle');
+  }
+  s+=text(mid,H-8,T('October 2026 · UTC','2026 年 10 月 · UTC'),f,pale,'middle');
+  selected.forEach((i,j)=>{
+   const d=D[i],a=d.links,hi=Math.max(...a),bottom=top+(j+1)*row-3,cy=bottom-row*.415,h=row-33,c=clr[i];
+   const path=a.map((v,t)=>(t?'L':'M')+(l+(t+.5)*dx).toFixed(2)+','+(bottom-v*h/hi).toFixed(2)).join('');
+   s+=`<defs><linearGradient id="r${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".65"/><stop offset="1" stop-color="${c}" stop-opacity=".07"/></linearGradient></defs>`;
+   s+=rule(l,bottom,right,bottom)+`<path d="${path}L${right},${bottom}H${l}Z" fill="url(#r${i})"/><path d="${path}" stroke="${c}" stroke-width="1.5" fill="none" stroke-linejoin="round"/>`;
+   s+=text(l,bottom-row+22,cn[i],f+1,c,'start',700)+text(right,bottom-row+22,'0 – '+nums(hi),f,pale,'end');
+   s+=`<rect data-tip="${cn[i]}" data-hour="${i}" tabindex="0" role="slider" aria-label="${cn[i]} UTC" aria-valuemin="0" aria-valuemax="167" aria-valuenow="0" x="${l}" y="${bottom-h}" width="${right-l}" height="${h}" fill="transparent"/><line pointer-events="none" id="cursor${i}" y1="${bottom-h}" y2="${bottom}" stroke="white" visibility="hidden"/>`;
+   const part=d.all_days_share,tip=cn[i]+' · '+nums(d.active_all_days)+T(' seven-day issuers',' 个连续七日发行的地址')+' · '+nums(d.all_days_launches)+' / '+nums(sum(d.volume))+T(' launches',' 次发行');
+   s+=item(tip,`<circle cx="${cx}" cy="${cy}" r="${r}" stroke="#335060" fill="${base}" stroke-width="8"/><circle class="mark" cx="${cx}" cy="${cy}" r="${r}" stroke="${c}" stroke-width="8" fill="none" pathLength="100" stroke-dasharray="${100*part} 100" transform="rotate(-90 ${cx} ${cy})"/>`+text(cx,cy+5,(100*part).toFixed(2)+'%',f+1,c,'middle',700));
+  });
+ }else{
+  const inset=small?14:24,slot=small?W:W/2,h=small?H/2:H;
+  eventLabels().forEach((ev,e)=>{
+   const x=(small?0:e*slot)+inset,y=small?e*h:0,l=x+(small?53:61),right=x+slot-2*inset-20,unit=(right-l)/80,zero=l+20*unit,top=y+69,bt=y+h-38;
+   if(e)s+=small?rule(inset,y,W-inset,y):rule(slot,18,slot,H-19);
+   s+=text(x,y+24,ev,f+2,white,'start',700)+text(x,y+44,(e?'14 Oct · 12:30':'9 Oct · 13:48')+' UTC  ·  ±'+(e?10:24)+' h',f,pale);
+   for(let t=-20;t<=60;t+=20){
+    const X=zero+t*unit;
+    s+=rule(X,top-6,X,bt,t===0?'#b1cbd5':grid,t===0?1.6:1)+text(X,bt+19,(t<0?'−20':t>0?'+'+t:'0')+'%',f-1,pale,'middle');
+   }
+   selected.forEach((i,j)=>{
+    const [a,b,p]=view.series[i].slice(e*3),X=zero+p*unit,Y=top+(j+.5)*(bt-top)/selected.length,c=clr[i],str=deltaLabel(p);
+    const details=nums(a)+' → '+nums(b);
+    s+=item(cn[i]+' · '+ev+' · '+details+' ('+str+')',text(x,Y+4,cn[i],f,c,'start',700)+rule(zero,Y,X,Y,c,3)+`<circle class="mark" cx="${X}" cy="${Y}" r="5" fill="${c}" stroke="${base}" stroke-width="1.5"/>`+text(p>40?X-8:Math.max(X,zero)+9,Y-6,str,f+1,white,p>40?'end':'start',700)+text(l,Y+18,details,f,pale));
+   });
+  });
+ }
+ host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W*zoom}" height="${H*zoom}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${view.axis}"><title>${view.question}</title>${s}</svg>`;
+ $('scale').textContent=[T('Band width = tokens','带宽表示代币数'),T('Scale 0 to each chain’s hourly peak','各链纵轴从零至该链每小时最大值'),T('Change in launches = (after − before) / before','发行变化率 =（后 − 前）/ 前')][mode]+T(' · Inspect marks or filter chains below.',' · 悬停或轻点图形查看，点下方图例筛选链。');
+}
+function clearPaperTip(){
+ $('bubble').style.display='none';
+ $('paper').querySelectorAll('line').forEach(x=>x.setAttribute('visibility','hidden'));
+}
+function inspectPaper(e){
+ const mark=e.target.closest('[data-tip]');clearPaperTip();if(!mark)return;
+ const r=mark.getBoundingClientRect(),host=$('paper').getBoundingClientRect(),box=$('bubble');
+ let x=e.clientX??r.left+r.width/2,y=e.clientY??r.top+r.height/2,tip=mark.dataset.tip;
+ if(mark.hasAttribute('data-hour')){
+  const i=+mark.dataset.hour,c=$('cursor'+i),h=ix(e.clientX===undefined?mark.getAttribute('aria-valuenow'):168*(x-r.left)/r.width,167);
+  const pos=+mark.getAttribute('x')+(h+.5)*mark.getAttribute('width')/168;
+  c.setAttribute('x1',pos);c.setAttribute('x2',pos);c.setAttribute('visibility','visible');
+  tip+=' · '+view.labels[h+1]+' · '+nums(D[i].links[h])+T(' addresses',' 个地址');
+  mark.setAttribute('aria-valuenow',h);mark.setAttribute('aria-valuetext',tip);
+  x=r.left+(h+.5)*r.width/168;y=r.top;
+ }
+ box.textContent=tip;box.style.display='block';
+ box.style.left=Math.max(2,Math.min(x-host.left+8,host.width-box.offsetWidth-6))+'px';
+ box.style.top=Math.max(3,Math.min(y-host.top-box.offsetHeight-9,host.height-box.offsetHeight-3))+'px';
+}
+const paperHost=$('paper');
+paperHost.onpointermove=paperHost.onpointerdown=inspectPaper;
+paperHost.addEventListener("focusin",inspectPaper);
+paperHost.onpointerleave=paperHost.onscroll=clearPaperTip;
+paperHost.addEventListener("focusout",clearPaperTip);
+paperHost.onkeydown=e=>{
+ if(e.key==='Escape')clearPaperTip();
+ if(!e.target.hasAttribute('data-hour'))return;
+ const v=+e.target.getAttribute('aria-valuenow'),next={ArrowLeft:v-1,ArrowDown:v-1,ArrowUp:v+1,ArrowRight:v+1,Home:0,End:167}[e.key];
+ if(next!==undefined){e.preventDefault();e.target.setAttribute('aria-valuenow',ix(next,167));inspectPaper(e)}
+};
+
 fig=ix(hash().get('fig'),6)||4;mode=hash().has('mode')?ix(hash().get('mode'),modes()[fig-1].length-1):fig===4?1:0;
-opt=ix(hash().get('option'),Math.max(0,scene().controls.length-1));update();new ResizeObserver(()=>draw()).observe(canvas);
+opt=ix(hash().get('option'),Math.max(0,scene().controls.length-1));paperMode=fig===4&&hash().get('view')==='paper';update();new ResizeObserver(()=>draw()).observe(canvas.parentElement);

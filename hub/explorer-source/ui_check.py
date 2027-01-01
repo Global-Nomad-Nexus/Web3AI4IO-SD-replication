@@ -92,9 +92,20 @@ def reference_data(folder):
         grid = sorted(select(hours, platform), key=lambda r: r["hour_utc"])
         for o, key in enumerate(["edges", "launches"]):
             add(4, 1, o, [int(r[key]) for r in grid])
+        day = periods[24]
+        add(4, 0, "paper", [sum((r["creation_trade"] == "1", r["active_ex_creation"] == "yes") == pair
+                                for r in day)
+                            for pair in [(True, True), (True, False), (False, True), (False, False)]])
+        add(4, 1, "paper", [100 * float(w["all_days_share"]), *rows[4, 1, 0][i]])
+        changes = []
         for o, name in enumerate(["bridge", "cpi"]):
+            series = hourly(select(events, platform), name)
+            mid = len(series) // 2
+            before, after = sum(series[:mid]), sum(series[mid:])
+            changes.extend([before, after, 100 * (after - before) / before])
             for f, m in [(4, 2), (6, 3)]:
-                add(f, m, o, hourly(select(events, platform), name))
+                add(f, m, o, series)
+        add(4, 2, "paper", changes)
         add(5, 1, 0, [100 * int(c["once"]) / n, 100 * int(c["top1_volume"]) / int(c["launches"])])
         add(5, 2, 0, [100 * int(w[k]) / n for k in ("active_multiple_days", "active_all_days")])
         add(5, 4, 0, [100 * float(w[k]) for k in ("mean_jaccard", "all_days_share")])
@@ -170,17 +181,37 @@ def check_figure_four(page, mode, opt, rows, hhi, zh):
         require(list(map(float, row[1:])) == target, f"Figure 4 table mismatch: {row}")
 
 
-def check_paper(page, click, zh, stats):
+def check_paper(page, click, rows, zh, stats):
     """Optional paper view is checked only in releases that include this control."""
     button = page.locator("#paperBtn")
     if not button.count():
         return
     click("#paperBtn")
     plate = page.locator("#paper svg")
-    for mode in (1, 0, 2, 1):
+    for mode in (0, 2, 1):
         click(f"#modes button[data-idx='{mode}']")
         require(plate.is_visible() and button.get_attribute("aria-pressed") == "true", "paper view")
-        require(page.locator("#paper [data-tip]").count() > 0, "interactive paper elements")
+        marks = page.locator("#paper [data-tip]")
+        require(marks.count() == [4, 6, 6][mode], "interactive paper elements")
+        tip = page.locator("#bubble")
+        marks.first.focus()
+        require(tip.is_visible() and marks.first.get_attribute("data-tip") in tip.text_content(),
+                "missing paper tooltip")
+        if mode == 1:
+            for key, hour in [("End", 167), ("Home", 0), ("ArrowRight", 1)]:
+                marks.first.press(key)
+                require(marks.first.get_attribute("aria-valuenow") == str(hour)
+                        and str(rows[4, 1, 0][0][hour]) in tip.text_content().replace(",", ""),
+                        "hourly profile navigation")
+        marks.first.press("Escape")
+        require(tip.is_hidden(), "paper tooltip dismissal")
+        before = page.locator("#metric").inner_text()
+        click("#legend button:first-child")
+        require(page.locator("#metric").inner_text() != before, "paper chain filter")
+        click("#legend button:first-child")
+        require(page.locator("#metric").inner_text() == before, "paper chain restoration")
+        check_export(page, click, (4, mode, "paper"), rows, zh, stats)
+        stats["paper_views"] += 1
         require(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "paper overflow")
         fragment = urlsplit(page.url).fragment
         flags = dict(parse_qsl(fragment))
@@ -249,7 +280,7 @@ def test(browser, body, rows, hhi, zh, stats):
     if zh:
         click("#lang")
     state(4, 1, 0)
-    check_paper(page, click, zh, stats)
+    check_paper(page, click, rows, zh, stats)
     click("#layerTitle")
     require(by("#layers .layer").count() == 5 and by("#layers").is_visible(), "layers")
     click("#layerTitle")

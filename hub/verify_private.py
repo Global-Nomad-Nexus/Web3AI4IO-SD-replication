@@ -2,6 +2,8 @@
 import hashlib
 import json
 import logging
+import html
+from urllib.parse import urlsplit, urljoin
 import os
 from pathlib import Path
 import re
@@ -52,30 +54,56 @@ def check_page(api, token, rev):
     # Only use the fixed, owner-controlled origin. Never follow authenticated redirects.
     expected = (DEST / "space/index.html").read_bytes()
     live = DEST / "observatory.html"
-    for _ in range(18):
+    slug = "zlysunshine-web3ai4io-explorer"
+    landing = "https://huggingface.co/spaces/" + TARGET["space"]
+    for attempt in range(9):
         info = api.space_info(TARGET["space"], token=token)
         check(info.private and info.sha == rev and info.sdk == "static", "Space metadata changed")
         stage = api.get_space_runtime(TARGET["space"], token=token).stage
-        if stage != "RUNNING":
-            print("CHECK Space stage", str(stage), flush=True)
-            time.sleep(5)
-            continue
-        r = httpx.get(HOST, headers={"Authorization": "Bearer " + token}, timeout=25, follow_redirects=False)
-        if r.status_code == 200:
-            if r.content == expected:
-                print("CHECK Space RUNNING HTTP 200 exact content", flush=True)
-                live.write_bytes(r.content)
-                return
-            # The Hub may add its framing script. Test only the verified application in isolation.
-            scripts = re.findall(rb"<script>(.*?)</script>", expected, re.S)
-            if scripts and all(script in r.content for script in scripts):
-                print("CHECK Space RUNNING HTTP 200 exact app script with Hub framing", flush=True)
-                live.write_bytes(expected)
-                return
-        print("CHECK Space RUNNING HTTP", r.status_code, "checking current build", flush=True)
-        if r.status_code in (401, 403, 302, 307):
+        print("CHECK Space stage", str(stage), flush=True)
+        if stage == "RUNNING":
             break
         time.sleep(5)
+    check(stage == "RUNNING", "Space runtime pending")
+    # A private static Space can have a different delivery host from a Docker Space.
+    # Accept only the first-party route returned for this account and this Space.
+    allowed = {slug + ".hf.space", slug + ".static.hf.space"}
+    if info.subdomain and re.fullmatch(r"[a-z0-9-]+",info.subdomain):
+        allowed |= {info.subdomain+".hf.space",info.subdomain+".static.hf.space"}
+    def safe(uri):
+        x=urlsplit(uri)
+        return x.scheme=="https" and x.netloc in allowed and x.path in ("","/","/index.html")
+    headers={"Authorization":"Bearer "+token}
+    home=httpx.get(landing,headers=headers,timeout=25,follow_redirects=False)
+    print("CHECK Private Hub page HTTP",home.status_code,flush=True)
+    check(home.status_code==200, "Space landing page unavailable")
+    frames=re.findall(r'<iframe[^>]+?src=["\']([^"\']+)',home.text)
+    urls=[html.unescape(url) for url in frames if safe(html.unescape(url))]
+    official=info.host or ""
+    if safe(official):
+        urls.append(official.rstrip("/")+"/")
+    print("CHECK Hub supplied app route",bool(urls),"app URL differs from default",bool(official and official.rstrip("/")!=HOST.rstrip("/")),flush=True)
+    urls.extend([urljoin(url,"index.html") for url in list(urls)])
+    if not urls:
+        urls=[HOST,HOST+"index.html"]
+    for attempt in range(3):
+        for uri in dict.fromkeys(urls):
+            if not safe(uri):
+                continue
+            r=httpx.get(uri,headers=headers,timeout=25,follow_redirects=False)
+            print("CHECK static delivery",r.status_code,flush=True)
+            if r.status_code!=200:
+                continue
+            if r.content==expected:
+                print("CHECK Space RUNNING HTTP 200 exact content",flush=True)
+                live.write_bytes(r.content)
+                return
+            scripts=re.findall(rb"<script>(.*?)</script>",expected,re.S)
+            if scripts and all(script in r.content for script in scripts):
+                print("CHECK Space RUNNING HTTP 200 exact app script with Hub framing",flush=True)
+                live.write_bytes(expected)
+                return
+        time.sleep(4)
     raise AssertionError("Runtime page could not be confirmed")
 
 
