@@ -13,7 +13,7 @@ short_description: Explore entry, trading and participation across three chains
 
 [Data and dictionaries](https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data) · [Source and replication](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/hub) · [Reading guide](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/gallery/FIGURES.md)
 
-Start at Figure 4. Toggle launches and address–hour links. Move to individual evolution to compare daily trading with cumulative trading. Switch to environmental change and inspect the two public events. Use the 2D view for accurate comparisons and read the underlying table. Each view has a classroom question and CSV export. 中文按钮切换到中文，图例可隐藏和恢复序列。
+Start at Figure 4. Explore market structure through collective organisation by switching between launches and address–hour links. Compare weekly issuance concentration across platforms. For market entry, follow individual evolution by excluding creation transactions. For market dynamics, connect environmental change to launch counts around two announcements. Use the 2D view for accurate comparisons and read the underlying table. Each view has a classroom question and CSV export. 中文按钮切换到中文，图例可隐藏和恢复序列。
 
 Figures 1 and 2 describe issuance and token lives. Figure 3 asks which events count as trades. Figure 4 compares the three data products. Figure 5 lets students choose a discipline. Figure 6 distinguishes observed comparisons from proposed inference and optimisation. Schematic paths convey order only. An event window does not identify a causal effect.
 

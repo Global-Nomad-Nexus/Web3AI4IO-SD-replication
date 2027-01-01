@@ -85,10 +85,11 @@ function scene(){
   bars(D.map(d=>d[k]),day,T('TOKENS WITH A TRADE  /  70 PER CHAIN','有成交的代币  /  每链 70 个'),70);
   src('products/token_age.csv','token-age');
   tab([T('Chain','链'),...day],D.map((p,i)=>[cn[i],...p[k]]));
-  set(m?T('What changes when trading moves?','交易迁移以后会怎样？'):T('How long did trading continue?','发行后，交易持续了多久？'),
+  if(fig===4&&opt!==2)tab([T('Chain','链'),T('At entry','创建时'),...T(['D1','D2','D3'],['日 1','日 2','日 3'])],D.map((p,i)=>[cn[i],p.creation,...p[k]]));
+  set(m?T('What changes when trading moves?','交易迁移以后会怎样？'):T('Which tokens traded after market entry?','哪些代币在进入市场后仍有成交？'),
     m?(opt?'7 / 70':'4 / 70'):nums(sum(D.map(d=>d[k][0])))+' / 210',
     m?T('Solana tokens active on day three','Solana 第三天仍成交的代币'):opt===2?T('Tokens that had traded by 72 hours','72 小时内曾成交的代币'):T('Tokens with a trade on day one','首日有成交的代币'),
-    m?T('Three completed curves led to verified successor pools. Following them adds two active tokens on day two and three on day three.','三条曲线迁移到已核实的后续交易池。追踪后续池，第二天增加两个活跃代币，第三天增加三个。'):T('Six traded on all three days. Four skipped day two and traded again on day three. Each day starts at the token’s own launch time.','6 个代币连续三天成交，另有 4 个在第二天沉寂、第三天恢复成交。以每个代币的发行时间为起点。'),
+    m?T('Three completed curves led to verified successor pools. Following them adds two active tokens on day two and three on day three.','三条曲线迁移到已核实的后续交易池。追踪后续池，第二天增加两个活跃代币，第三天增加三个。'):opt===1?T('84 tokens traded outside the creation transaction on day one, 85 by 72 hours. The entry column is shown separately for comparison.','首日 84 个代币在创建交易之外成交，到 72 小时累计为 85 个。创建时的购买单列作对照。'):opt===2?T('All 168 tokens that traded within 72 hours had already traded on day one. The cumulative count hides a fall in daily activity.','72 小时内有成交的 168 个代币首日均已成交。累计数量掩盖了每日活跃度的下降。'):T('151 tokens had a purchase at creation. Of these, 67 traded again on day one. Another 17 first traded after creation. Each day spans 24 hours from launch.','151 个代币在创建时有购买，其中 67 个当天再次成交。另有 17 个在创建后首次成交。各日按发行后的连续 24 小时划分。'),
     T('Venue-specific indicators. The 210-token sample gives each platform equal weight.','指标只覆盖已核验场所。210 个代币的样本中，三平台等权。'),
     m?T('Toggle the successor pools. Which chain changes?','切换迁移池，哪条链受到影响？'):T('Change from all trades to cumulative activity. What does the flat series hide?','把每日成交切到累计曾成交，平坦的曲线隐藏了什么？'),
     m?T('Only Solana changes in this sample. The migration history supplies a different venue for the same token.','本样本中只有 Solana 变化。迁移记录把同一个代币连接到另一个场所。'):T('168 tokens traded in the first 24 hours. Only 14 traded on day two and ten on day three. The cumulative count stays at 168.','首日有 168 个代币成交，第二天只有 14 个，第三天只有 10 个。累计曾成交一直是 168。'));
@@ -106,10 +107,10 @@ function scene(){
   v.controls=T(['Address–hour links','Launches'],['地址与小时连接','发行量']);const key=opt?'volume':'links';
   lines(D.map(d=>d[key]),D[0].volume.map((_,j)=>(8+Math.floor(j/24))+' Oct '+String(j%24).padStart(2,'0')+':00'),opt?T('LAUNCHES  /  UTC HOUR','发行量  /  UTC 小时'):T('ISSUING ADDRESSES  /  UTC HOUR','发行地址数  /  UTC 小时'));
   v.stride=24;
-  tab([T('Chain','链'),T('Links','连接'),T('Launches','发行量')],D.map((d,i)=>[cn[i],nums(sum(d.links)),nums(sum(d.volume))]));
+  tab([T('Chain','链'),T('Links','连接'),T('Launches','发行量'),'HHI'],D.map((d,i)=>[cn[i],nums(sum(d.links)),nums(sum(d.volume)),d.hhi.toFixed(5)]));
   src('products/temporal_hours.csv','temporal-networks');
-  set(T('Who keeps a market active?','谁在持续参与市场？'),opt?'367,373':'167,136',opt?T('Launches across three chains','三链发行总量'):T('Links between issuing addresses and hours','发行地址与小时之间的连接'),
-  T('A single address can issue many tokens in an hour. Switch measures to see how counting its launches differs from counting its presence.','一个地址可在一小时内多次发行。切换指标，比较按发行次数与按在场地址计数的区别。'),
+  set(T('How concentrated is market entry?','市场进入集中在少数发行地址吗？'),opt?'367,373':'167,136',opt?T('Launches across three chains','三链发行总量'):T('Links between issuing addresses and hours','发行地址与小时之间的连接'),
+  T('An address may issue many tokens in one hour. Compare links with launches. HHI sums squared weekly issuance shares by address. A higher value means greater concentration.','一个地址一小时可以多次发行。切换连接数与发行量，比较二者。HHI 是各地址一周发行份额的平方和，数值越高，发行越集中。'),
   T('100,111 platform–address pairs in 502 occupied hours. A role address can represent several people.','100,111 个平台与地址组合，502 个有发行的平台小时。一个地址可能代表多人。'),
   T('One address issues 100 tokens within one hour. What does it contribute to each series?','同一个地址一小时内发行 100 次，两条序列各增加多少？'),
   T('One link and 100 launches. Removing duplicate address–hour combinations changes the question from output to participation.','1 条连接，100 次发行。按地址和小时去重，可以从产出转向参与。'));
@@ -131,7 +132,7 @@ function scene(){
  }else if(fig===3){if(mode===1)age(true);else{
   age(false);v.controls=T(['At creation','First day','Outside creation'],['创建交易内','首日全部','剔除创建交易']);const j=[0,1,2].map(i=>[D[i].creation,D[i].active[0],D[i].active_ex_creation[0]]);
   bars(j,v.controls,count,70);v.focus=opt;tab([T('Chain','链'),T('At issue','创建时'),T('Day 1','首日'),T('Outside','剔除后')],j.map((a,i)=>[cn[i],...a]));
-  set(T('When does a transfer count as a trade?','转账在什么条件下才算成交？'),[151,168,84][opt]+' / 210',v.controls[opt],T('A qualifying swap needs the correct venue, a successful transaction and positive amounts for both assets. A deposit alone is insufficient.','有效成交要求场所匹配、交易成功且两种资产的数量都为正。单独存入流动性不构成成交。'),T('The groups overlap. Removing creation trades does not identify independent buyers.','分组有重叠。剔除创建交易仍不能识别独立买家。'),T('Why is 168 minus 151 different from 84?','为什么 168 减 151 并不等于 84？'),T('Some tokens traded both during creation and afterwards. The exclusion counts any token with another trade.','有些代币在创建时和之后都有成交。剔除创建交易后，只要另有成交就计入。'));
+  set(T('When does a transfer count as a trade?','转账在什么条件下才算成交？'),[151,168,84][opt]+' / 210',v.controls[opt],T('A qualifying swap needs the correct venue, a successful transaction and positive amounts for both assets. A deposit alone is insufficient.','有效成交要求场所匹配、交易成功且两种资产的数量都为正。单独存入流动性不构成成交。'),T('The groups overlap. Removing creation trades does not identify independent buyers.','分组有重叠。剔除创建交易仍不能识别独立买家。'),T('Why is 168 minus 151 different from 84?','为什么 168 减 151 并不等于 84？'),T('67 tokens traded both at creation and later that day. Counting each token once gives 151 + 84 − 67 = 168. Only 17 first traded after creation.','67 个代币在创建时和当天稍后均有成交。去重后为 151 + 84 − 67 = 168，其中只有 17 个在创建后首次成交。'));
  }}else if(fig===4){[()=>age(false),weekly,calendar][mode]()}
  else if(fig===5){
   src('examples/disciplines.csv','discipline-examples');
@@ -146,6 +147,7 @@ function scene(){
    set(T('What price risk surrounded entry?','市场进入时的价格风险怎样？'),'0.72–4.84%',T('Daily reference-market volatility','参考市场每日波动率'),T('Take the square root of the sum of 24 squared hourly log returns. The endpoints summarise 21 pair-days.','将 24 个小时的对数收益平方求和后开根号。这里显示 21 个币对日的两个端点。'),T('These pairs describe the background market. The tokens have their own execution prices.','这些币对反映背景市场。新代币有独立的执行价格。'),T('Can a trader observe today’s full volatility at noon?','中午可以观察到全天波动吗？'),T('Only closed intervals are available. Use the information set at the decision time.','只能使用已经结束的区间。应按决策时刻确定信息集。'));
   }else{
    const x=mode===1,y=mode===2;
+   src(x?'products/concentration.csv':'products/participation.csv',x?'concentration':'weekly-participation');
    const vals=D.map(d=>x?[100*d.once/d.active_any_day,100*d.top1_volume/sum(d.volume)]:y?[100*d.active_multiple_days/d.active_any_day,100*d.active_all_days/d.active_any_day]:[100*d.mean_jaccard,100*d.all_days_share]);
    const lab=x?T(['One launch','Top 1% output'],['仅发行一次','前 1% 产出']):y?T(['Returned','All 7 dates'],['跨日返回','七天都在']):T(['Overlap','7-day output'],['相邻日重叠','七天活跃者产出']);
    bars(vals,lab,T('SHARE  /  %','占比 / %'),x?100:y?30:60);
@@ -184,7 +186,8 @@ function update(reset=true){
  $('controls').innerHTML=buttons(view.controls,opt);bind($('controls'),i=>{opt=i;update(false)});
  $('meta').innerHTML='<b>'+T('8–14 October 2026','2026 年 10 月 8–14 日')+'</b><br> '+T('UTC · 3 blockchains · 367,373 launches','UTC · 3 条链 · 367,373 次发行');
  $('super').textContent=T('Market formation   /   Figure ','市场形成   /   图 ')+fig+'  '+T('of 6','共 6 图');
- $('step').textContent=modes()[fig-1][mode];
+ const markets=T(['Market entry','Market structure','Market dynamics'],['市场进入','市场结构','市场动态']);
+ $('step').textContent=(fig===4?markets[mode]+' · ':'')+modes()[fig-1][mode];
  for(let k of ['question','metric','finding','axis'])$(k).textContent=view[k];
  $('summary').textContent=view.text;$('caution').textContent=view.limit;
  $('data').innerHTML='<table><thead><tr>'+view.head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+view.rows.map((a,i)=>'<tr>'+a.map((v,j)=>'<td>'+(j===0&&view.rows.length===3?'<span class="dot" style="background:'+dark[i]+'"></span>':'')+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
@@ -194,8 +197,10 @@ function update(reset=true){
  $('note').textContent=T('42 source tables · 511 fields · 19 distributed source files. The remaining 23 have provenance and reconstruction routes.','42 张来源表，511 个字段。19 张原表可分发，其余 23 张提供来源和重建路径。');
  $('lang').textContent=T('中文','English');$('reset').textContent=T('Reset','重置');
  $('fields').href=G+'/blob/main/hub/dataset/metadata/fields.csv';$('fields').textContent=T('Field dictionary ↗','字段字典 ↗');
- $('table').href=G+'/blob/main/hub/dataset/'+view.src;$('table').textContent=T('Source ↗','数据来源 ↗');
+ const network=fig===4&&mode===1;
+ $('table').href=G+'/blob/main/hub/dataset/'+(network?'products/concentration.csv':view.src);$('table').textContent=network?'HHI ↗':T('Source ↗','数据来源 ↗');
  $('figure').href=G+'/blob/main/gallery/'+pths[fig-1];$('figure').textContent=T('Figure ','图 ')+fig+' ↗';
+ $('export').title=T('Download all plotted series, including hidden ones','下载所有绘图序列，包括已隐藏的序列');
  $('hf').href=H+'/viewer/'+view.conf;$('hf').textContent=T('Dataset ↗','数据集 ↗');
  $('bottom').textContent=T('Web3AI4IO  /  Source-specific terms apply. Dataset links may require access.','Web3AI4IO  /  请遵循各来源条款。数据集页面可能需要访问权限。');
  $('next').textContent=fig===6?T('Start again ↗','重新开始 ↗'):T('Next · ','下一站 · ')+figlist[fig]+' →';

@@ -147,11 +147,11 @@ configs:
     path: metadata/product_dictionary.csv
 ---
 
-# How does an opportunity to issue become a market?
+# How might programmable rules shape market entry, structure and dynamics?
 
 **367,373 successful launches · 8–14 October 2026 UTC · three blockchains**
 
-A creation transaction can contain a purchase. In a stratified sample of 210 tokens, 168 traded in their first day at the venues tracked. Removing the creation transaction leaves 84. Compare the two columns before interpreting the purchases as evidence of independent demand.
+In a stratified sample of 210 tokens, 151 recorded a purchase at creation and 84 traded in a separate transaction within 24 hours. Both occurred for 67 tokens, so 168 distinct tokens traded on day one at the tracked venues. Compare the two columns before interpreting the purchases as evidence of independent demand.
 
 [Explore six figures](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) · [Replication code](https://github.com/sunshineluyao/Web3AI4IO-SD-replication) · [Terms by file](metadata/rights_manifest.csv) · [Rights review](metadata/rights_review.md)
 
@@ -173,7 +173,7 @@ Seven source files and twelve researcher-derived files meet the current file-spe
 
 [Ten derived and example tables](metadata/product_dictionary.csv) sit alongside that inventory. Their observation units differ. The configuration names identify separate tables. The splits 'observations', 'examples' and 'inventory' describe content and carry no assignment to a machine-learning evaluation set.
 
-### Individual evolution
+### Market entry and individual evolution
 
 The token-age table has **630 rows**. Each of seven dates contributes ten tokens per platform. Age 24, 48 or 72 is the exclusive end of a successive 24-hour interval starting at successful creation. A series identifier groups three records within this release. It cannot be joined to a public address or to the independent metadata series. Recompute the sample with seed 20261231 and a locally authorised registry. Give each token the size of its platform-date stratum divided by ten when estimating a cohort total.
 
@@ -181,11 +181,11 @@ The token-age table has **630 rows**. Each of seven dates contributes ten tokens
 
 The separate [metadata history summary](products/metadata_checkpoints.csv) covers T0 and ages 24, 48 and 72 hours for 4,668 Solana tokens. The historical schedule contains 18,672 checks and 16,736 usable responses. Failures remain in the denominator.
 
-### Collective organisation
+### Market structure and collective organisation
 
-All 367,373 launches map to 167,136 occupied role-address and hour combinations. The release reports **504 platform-hours**, including 502 occupied hours. 'edges' counts distinct issuing role addresses in an hour. 'launches' sums the edge weights. Reconstruct the full bipartite networks with [local code](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/reproduce/token_age) and the timestamped registry. Rare activity sequences can reveal public addresses. The downloadable projection removes address-level trajectories. Centrality and ownership cannot be recovered from these hourly totals alone.
+All 367,373 launches map to 167,136 occupied role-address and hour combinations. The [concentration table](products/concentration.csv) gives the weekly Herfindahl–Hirschman index for issuance by address within each platform. The release reports **504 platform-hours**, including 502 occupied hours. 'edges' counts distinct issuing role addresses in an hour. 'launches' sums the edge weights. Reconstruct the full bipartite networks with [local code](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/reproduce/token_age) and the timestamped registry. Rare activity sequences can reveal public addresses. The downloadable projection removes address-level trajectories. Centrality and ownership cannot be recovered from these hourly totals alone.
 
-### Environmental change
+### Market dynamics and environmental change
 
 The **12,240 rows** count creations around a 9 October Base bridge notice (24 hours either side) and the 14 October US inflation release (10 hours either side). Minute zero contains the disclosure and begins 4.839 seconds before the bridge notice. Empty covered minutes are zeros. Totals are 110,871 and 39,096. The windows describe changes in entry. Incumbent trading and causal exposure require additional data.
 

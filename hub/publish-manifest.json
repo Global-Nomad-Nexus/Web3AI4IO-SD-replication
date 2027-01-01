@@ -4,10 +4,10 @@
     "dataset": "zlysunshine/web3ai4io-scientific-data",
     "space": "zlysunshine/web3ai4io-explorer"
   },
-  "request_upload": false,
+  "request_upload": true,
   "files": {
     "dataset": {
-      "README.md": "477d40d590ba6790e7b5d219b3f07869430206aee826901c1a2f66fc6b93216b",
+      "README.md": "9385ef6e037e55a46d9b1a0a44b81045cdc88aeb01b474089cdf8245163de18d",
       "croissant.json": "3d6296e391cb419d27cd889debc7b4b9ddb55648ee573717b088ada836cd537c",
       "data/ecosystem/base/layer2/chain_metrics.csv": "b373d8b8e07d1eea8d1b3a00cf7b3aba84f8137216d07af406b186854a97b301",
       "data/ecosystem/base/layer3/news_facts.csv": "e295583cf0cb203615c514b71f8761e00e6c3625f6f77cdc1c20a115cb4a4bd8",
@@ -47,8 +47,8 @@
       "products/trading_summary.csv": "c91d68a36323640e1e7d5a438aaf31e6df56cf4861b29ac77dfa27147fe5d3ef"
     },
     "space": {
-      "README.md": "760169dd148896ab02e329169fd99cc4b1a8f8b874c7fd5267611dc6ae6e5c8e",
-      "index.html": "08232961ab744b9dac761dc5ec2e5aa7d3ca40bd15c2504f624e68da19873472"
+      "README.md": "f275c699056b2bbfaa90a6742e5f6b9a4def3a75cc9c1b6cdb9eb728305f278e",
+      "index.html": "e39fa7c59852ffed19a285c1f398d1fb3fc23c6230cf5e007f7610325313ada0"
     }
   }
 }
