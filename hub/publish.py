@@ -73,10 +73,16 @@ def deploy(pathmap,token,api=None):
     who=api.whoami(token=token)
     require(who.get("name")==OWNER and who.get("type","user")=="user","HF_TOKEN belongs to a different account")
     print("Authenticated personal account verified.",flush=True)
+    # A private static Space can be initialised with an example page.
+    # Limit recovery to the exact interval of this release's interrupted creation.
+    from datetime import datetime
+    first_run = (datetime.fromisoformat("2027-01-01T10:27:32Z"),datetime.fromisoformat("2027-01-01T10:28:09Z"))
     plans=[]
     for kind,rid in TARGET.items():
+        fresh=False
         try:info=api.repo_info(repo_id=rid,repo_type=kind)
         except RepositoryNotFoundError:
+            fresh=True
             api.create_repo(repo_id=rid,repo_type=kind,private=True,space_sdk="static" if kind=="space"else None,exist_ok=False)
             info=api.repo_info(repo_id=rid,repo_type=kind)
         require(info.id==rid and info.private is True,"Target must be private and owned by the specified personal account")
@@ -84,12 +90,23 @@ def deploy(pathmap,token,api=None):
         if MARKER in names:
             m=json.loads(Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename=MARKER,revision=info.sha)).read_text())
             require(m.get("source")==SOURCE and m.get("target")==rid,"Unrecognised repository provenance")
-            require(names<=set(pathmap[kind])|{MARKER,'.gitattributes'},"Unmanaged paths found. Review before changing the release.")
+            require(names<=set(pathmap[kind])|{MARKER,'.gitattributes'},"Unmanaged paths in a previous release")
         else:
-            require(names<={'.gitattributes','README.md'},"Refuse to overwrite an unrelated repository")
+            simple={'.gitattributes','README.md'}
+            static={'index.html','style.css','styles.css','script.js'}
+            bootstrap=bool(info.created_at and first_run[0]<=info.created_at<=first_run[1])
+            print("Preflight",kind,"private",info.private,"created in release",fresh or bootstrap,
+                  "files",len(names),"starter paths",sorted(names&(simple|static)),
+                  "other count",len(names-simple-static),flush=True)
+            if names-simple:
+                require(kind=="space" and (fresh or bootstrap) and names<=simple|static and 'index.html' in names,"Check unrecognised initial content before publishing")
+                history=api.list_repo_commits(repo_id=rid,repo_type=kind,token=token)
+                require(len(history)==1 and history[0].commit_id==info.sha,"Only an untouched starter Space is eligible")
             if 'README.md' in names:
-                prior=Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename="README.md",revision=info.sha)).read_text()
-                require(kind=='space' and 'sdk: static' in prior and 'https://huggingface.co/docs/hub/spaces-config-reference' in prior and len(prior)<700,"Existing README requires review")
+                prior=Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename="README.md",revision=info.sha,token=token)).read_text()
+                default='https://huggingface.co/docs/hub/spaces-config-reference' in prior and len(prior)<700
+                print("Starter card",kind,"static", 'sdk: static' in prior,"default",default,flush=True)
+                require(kind=='space' and 'sdk: static' in prior and default and (fresh or bootstrap),"Existing README requires review")
         plans.append((kind,rid,info.sha))
     revisions={}
     for kind,rid,old in plans:
