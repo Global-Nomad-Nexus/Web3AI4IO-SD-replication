@@ -4,10 +4,10 @@
     "dataset": "zlysunshine/web3ai4io-scientific-data",
     "space": "zlysunshine/web3ai4io-explorer"
   },
-  "request_upload": false,
+  "request_upload": true,
   "files": {
     "dataset": {
-      "README.md": "9aa3ce849a7266460045288f56c5fe5fbc1582340faf1e4d7dbed2ab198060a8",
+      "README.md": "e673df5461e6285cf97d946b79bc8f7b3d6f6c3b835ee952d25100590afb6085",
       "companions/calendar_event_context.csv": "ad8ac8d7b311a36d425dc7defc6ab07dcf776aff1f4636d4050ba6d55d705997",
       "companions/temporal_hours_context.csv": "fed209c88e2c1d739fff5ad2d0f4d99aa585520414365e7e19e769118e2f40f9",
       "companions/token_age_context.csv": "7b98ab7ad062675a499169e088b68bf2d7728a7f84c655c493293df316fe732f",

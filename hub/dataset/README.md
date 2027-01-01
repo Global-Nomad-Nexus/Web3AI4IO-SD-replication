@@ -167,7 +167,22 @@ configs:
 
 **367,373 successful launches · 8–14 October 2026 UTC · three blockchains**
 
-In a stratified sample of 210 tokens, 151 recorded a purchase at creation and 84 traded in a separate transaction within 24 hours. Both occurred for 67 tokens, so 168 distinct tokens traded on day one at the tracked venues. Compare the two columns before interpreting the purchases as evidence of independent demand.
+A launch, an issuing address and a minute each tell a different story. We start with the same registry and change what stays fixed. Compare tokens at the same age to study entry, group issuance by address and hour to study structure, or align platforms to the same announcement to study dynamics. Each product keeps its own denominator. Joining the three by row number would mix units and duplicate observations.
+
+## Which product fits your question?
+
+| If you study | Start with | What you can do | How to read the result |
+|---|---|---|---|
+| Finance, market design or early adoption | **Market entry** · [Token-age panel](products/token_age.csv) · individual evolution | Follow 70 tokens per platform through three consecutive 24-hour intervals. Ask whether a trade outside the creation transaction helps predict next-day trading. | Compare tokens at equal ages. Among 210 sampled tokens, 168 traded on day one, 84 outside creation. Only 14 traded on day two. A purchase at creation alone gives limited evidence of continuing demand. |
+| Industrial organisation, behavioural science or networks | **Market structure** · [Temporal networks](products/temporal_hours.csv) · collective organisation | Compare growth in the number of active addresses with growth in issuance per address. Use the weekly concentration table to test how discovery rules distribute listing opportunities. | All 367,373 launches generate 167,136 address–hour links. The public view preserves 504 platform-hours. Reconstruct edges locally for individual participation histories. Addresses can represent shared services. |
+| Macroeconomics, infrastructure resilience or public policy | **Market dynamics** · [Calendar-event panel](products/calendar_event.csv) · environmental change | Compare entry before and after the Base bridge notice and the US CPI release. Check how results change with the clock, observation window or comparison chain. | Retain zero-launch minutes. A chain-specific notice need not affect every issuer. The shared CPI release has no untreated chain in this sample. |
+
+## How the release works
+
+1. **Trace the sources.** Start with the five layers and nine linkage tables. Distinguish when a statistic was measured, when it became public and which market it covers.
+2. **Choose the unit.** Load one of the three base products for an outcome. Its companion adds context at the same keys without adding observations. A missing measurement stays missing. A covered interval with no activity counts as zero.
+3. **Select a comparison.** Use the five disciplinary examples or the [worked analyses](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/gallery/figure6) to move from a measure to an explanation, forecast, event comparison or simulated policy. Retain the aggregation level when estimating uncertainty.
+4. **Reconstruct when needed.** The Hub carries 19 eligible source tables, 13 derived or example tables and five inventories. The other 23 source tables have documented local access routes. Restricted prices and identifiable trajectories stay out of public downloads.
 
 [Explore six figures](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) · [Replication code](https://github.com/sunshineluyao/Web3AI4IO-SD-replication) · [Terms by file](metadata/rights_manifest.csv) · [Rights review](metadata/rights_review.md)
 
@@ -227,7 +242,10 @@ hours = read("temporal-networks")
 assert sum(hours["edges"]) == 167136
 base = read("calendar-event").filter(lambda r: r["chain"] == "base")
 assert len(base) == 4080
+context = read("temporal-networks-context")
+assert sum(context["pm_eligible_pairs"]) == 6232
 catalogue = read("table-catalogue", "inventory")
+source_map = read("source-to-products", "inventory")
 examples = read("inquiry-cases", "examples")
 ~~~
 
@@ -235,7 +253,7 @@ Use the revision from the release log when citing a result. Private repositories
 
 ## Interpretation and reuse
 
-This week is a bounded sample of three protocols. Solana accounts for 330,061 entries, Base for 1,535 and BSC for 35,777. The equally allocated trading pilot describes its own sample. The five disciplinary examples use different denominators. The forecast example splits 40 earlier and 30 later launches per platform. The fee ceiling in the optimisation example is intentionally empty. A policy choice and a causal effect require evidence beyond these records.
+This week is a bounded sample of three protocols. Solana accounts for 330,061 entries, Base for 1,535 and BSC for 35,777. The equally allocated trading pilot describes its own sample. The five disciplinary examples use different denominators. The classroom examples retain an earlier 40/30 split per platform and a blank fee ceiling. Figure 6 separately evaluates rolling hourly forecasts and a Pareto frontier for listing coverage and concentration. The latter holds observed issuance fixed. A policy choice and a causal effect require evidence beyond these records.
 
 These observations describe protocol roles and reported events. Avoid deanonymisation, attribution to people or financial screening. Publication times and rule activation can differ. A news item is not a measure of private attitudes. Historical files cannot recover deleted media or unavailable source revisions. No synthetic observations are mixed with measurements.
 
