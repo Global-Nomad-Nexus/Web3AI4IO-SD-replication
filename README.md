@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 720px)" srcset="docs/hero-mobile.svg">
-  <img src="docs/hero.svg" width="100%" alt="Four.meme had the highest adjacent-day address overlap and the lowest share of launches from addresses active every day. Clanker led on the second measure.">
+  <img src="docs/hero.svg" width="100%" alt="Web3AI4IO links five layers to market entry, structure and dynamics. The token pilot tracks trades, temporal networks track issuance concentration, and event windows compare launch counts.">
 </picture>
 
 <p align="center">
@@ -28,7 +28,7 @@ Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3A
 
 **A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
-Start with the crossing lines above. On Four.meme, activity on neighbouring dates had the greatest overlap in addresses. Yet the addresses active every day contributed just **4.4%** of its launches. On Clanker, three administrator addresses active every day contributed **57.3%**. Counting who returns and weighting what they contribute tell different stories. Lines connect ranks, with the highest value at the top of each column. [Read the numbers](gallery/current/participation.csv) · [Phone view](docs/hero-mobile.svg)
+Read the figure from left to right. Each dot is one token in the trading pilot. The second chart compares issuance by addresses active every day. The final chart shows changes in launch counts over ten hours on either side of the US CPI release. Pump.fun rose 53.9% relative to the preceding ten hours, yet fell 10.9% against the same hours a day earlier. The choice of baseline matters. [Inspect the observations](hub/dataset/products) · [Rebuild both covers](docs/build_hero.py) · [Phone view](docs/hero-mobile.svg)
 
 **Contents** &nbsp; [Reading guide](#reading-guide) · [Reproduce](#reproduce) · [Figure gallery](#figure-gallery) · [Data governance](#data-governance) · [Cite](#cite)
 
@@ -91,7 +91,7 @@ The first command counts creations. The second checks the fractions retained und
 
 [Editable draw.io layouts and appendix guides](gallery/FIGURES.md) · [Network results](gallery/current/comparison.csv) · [How to interpret k](gallery/current/source/temporal/README.md)
 
-A launch is a recorded attempt to start a market. The separate [210-launch pilot](reproduce/token_age) checks trades at creation and in three consecutive 24-hour windows. The event comparison describes issuance paths. The policy diagram specifies a research design. Neither establishes a causal effect or an optimal fee.
+A launch records a successful token creation. The separate [210-launch pilot](reproduce/token_age) checks trades at creation and in three consecutive 24-hour windows. The two event windows compare issuance, address concentration and first-hour changes. In the policy simulation, weekly listing caps trade coverage against concentration. The calculations hold actual launches fixed. See the [worked examples](gallery/figure6) for limits on causal and welfare claims.
 
 ## Data governance
 

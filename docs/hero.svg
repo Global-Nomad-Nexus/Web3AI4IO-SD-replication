@@ -1,33 +1,298 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-labelledby="title desc"><title id="title">Who sustains new markets?</title><desc id="desc">Three token launch platforms ranked by average overlap of active addresses on adjacent dates and the weekly share issued by addresses active every day. Four.meme ranks first on the former and last on the latter.</desc><rect width="1000" height="340" rx="15" fill="#10273F"/>
-<text x="35" y="49" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="start" letter-spacing="1.1" fill="#4BE2CB">WEB3AI4IO    /    OPEN RESEARCH</text>
-<text x="35" y="127" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="55" text-anchor="start" letter-spacing="0" fill="#F8FBFF">Who sustains</text>
-<text x="35" y="187" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="55" text-anchor="start" letter-spacing="0" fill="#F8FBFF">new markets?</text>
-<text x="35" y="254" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="21" text-anchor="start" letter-spacing="0" fill="#C0D6E8">367,373 launches across three chains</text>
-<text x="35" y="287" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#C0D6E8">8–14 October 2026   /   UTC</text>
-<path d="M458 37L458 303" fill="none" stroke="#39546A" stroke-width="1" stroke-linecap="round"/>
-<text x="494" y="57" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#F8FBFF">Adjacent-day</text>
-<text x="494" y="81" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#F8FBFF">overlap</text>
-<text x="966" y="57" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#F8FBFF">Launch share of addresses</text>
-<text x="966" y="81" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#F8FBFF">active every day</text>
-<path d="M711 278L868 204" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
-<path d="M711 278L868 204" fill="none" stroke="#4BE2CB" stroke-width="3" stroke-linecap="round"/>
-<circle cx="711" cy="278" r="6" fill="#4BE2CB"/>
-<circle cx="868" cy="204" r="6" fill="#4BE2CB"/>
-<text x="494" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#4BE2CB">Pump.fun</text>
-<text x="696" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#4BE2CB">5.8%</text>
-<text x="966" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#4BE2CB">15.2%</text>
-<path d="M711 204L868 130" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
-<path d="M711 204L868 130" fill="none" stroke="#C5ADFF" stroke-width="3" stroke-linecap="round"/>
-<rect x="705.5" y="198.5" width="11" height="11" rx="1" fill="#C5ADFF"/>
-<rect x="862.5" y="124.5" width="11" height="11" rx="1" fill="#C5ADFF"/>
-<text x="494" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#C5ADFF">Clanker</text>
-<text x="696" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#C5ADFF">14.3%</text>
-<text x="966" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#C5ADFF">57.3%</text>
-<path d="M711 130L868 278" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
-<path d="M711 130L868 278" fill="none" stroke="#FFB84D" stroke-width="3" stroke-linecap="round"/>
-<path d="M704 136l7 -13 7 13Z" fill="#FFB84D"/>
-<path d="M861 284l7 -13 7 13Z" fill="#FFB84D"/>
-<text x="494" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#FFB84D">Four.meme</text>
-<text x="696" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#FFB84D">23.4%</text>
-<text x="966" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#FFB84D">4.4%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="628" viewBox="0 0 1220 628" role="img" aria-labelledby="title desc">
+<title id="title">Web3AI4IO · Market entry, structure and dynamics</title>
+<desc id="desc">367,373 launches on three blockchains. In the pilot, 84 of 210 tokens traded outside the creation transaction on day one. Addresses active on all seven days issued 57.3% of Clanker launches. Windows spanning ten hours on each side of the US CPI release show a 53.9% increase in Pump.fun launches.</desc>
+<style>text{font-family:Arial,"Liberation Sans",sans-serif;font-variant-numeric:tabular-nums}.serif{font-family:Georgia,"Liberation Serif",serif}</style>
+<rect width="1220" height="628" rx="15" fill="#0a2031"/>
+<g transform="translate(34 27) scale(1)">
+<path d="M0 47l31 -14 31 14-31 14Z" fill="#355e78" stroke="#0a2031" stroke-width="2"/>
+<path d="M0 39l31 -14 31 14-31 14Z" fill="#3e7a8b" stroke="#0a2031" stroke-width="2"/>
+<path d="M0 31l31 -14 31 14-31 14Z" fill="#4498a0" stroke="#0a2031" stroke-width="2"/>
+<path d="M0 23l31 -14 31 14-31 14Z" fill="#53bcb5" stroke="#0a2031" stroke-width="2"/>
+<path d="M0 15l31 -14 31 14-31 14Z" fill="#69e3ce" stroke="#0a2031" stroke-width="2"/>
+</g>
+<text x="112" y="77" fill="#f1f9fb" font-size="53" font-weight="700" text-anchor="start" class="" letter-spacing="-1.8">Web3AI4IO</text>
+<text x="1186" y="52" fill="#f1f9fb" font-size="38" font-weight="400" text-anchor="end" class="serif" letter-spacing="0">How do token markets take shape?</text>
+<text x="1186" y="88" fill="#bdd0da" font-size="21" font-weight="400" text-anchor="end" class="" letter-spacing="0">367,373 launches   ·   3 blockchains   ·   8–14 October 2026 UTC</text>
+<path d="M34 115 L1186 115" stroke="#345163" stroke-width="1" />
+<text x="34" y="147" fill="#69e3ce" font-size="16" font-weight="700" text-anchor="start" class="" letter-spacing="1.7">FIVE DATA LAYERS</text>
+<text x="1186" y="147" fill="#bdd0da" font-size="16" font-weight="700" text-anchor="end" class="" letter-spacing="1.6">TWO PANELS AND TEMPORAL NETWORKS</text>
+<text x="34" y="185" fill="#69e3ce" font-size="17" font-weight="700" text-anchor="start" class="" letter-spacing="0">01</text>
+<text x="65" y="185" fill="#f1f9fb" font-size="20" font-weight="400" text-anchor="start" class="" letter-spacing="0">Token information</text>
+<text x="264" y="185" fill="#69e3ce" font-size="17" font-weight="700" text-anchor="start" class="" letter-spacing="0">02</text>
+<text x="295" y="185" fill="#f1f9fb" font-size="20" font-weight="400" text-anchor="start" class="" letter-spacing="0">Token economics</text>
+<text x="485" y="185" fill="#69e3ce" font-size="17" font-weight="700" text-anchor="start" class="" letter-spacing="0">03</text>
+<text x="516" y="185" fill="#f1f9fb" font-size="20" font-weight="400" text-anchor="start" class="" letter-spacing="0">Social sentiment</text>
+<text x="706" y="185" fill="#69e3ce" font-size="17" font-weight="700" text-anchor="start" class="" letter-spacing="0">04</text>
+<text x="737" y="185" fill="#f1f9fb" font-size="20" font-weight="400" text-anchor="start" class="" letter-spacing="0">Applications</text>
+<text x="895" y="185" fill="#69e3ce" font-size="17" font-weight="700" text-anchor="start" class="" letter-spacing="0">05</text>
+<text x="926" y="185" fill="#f1f9fb" font-size="20" font-weight="400" text-anchor="start" class="" letter-spacing="0">Macroeconomic environment</text>
+<path d="M34 207 L1186 207" stroke="#345163" stroke-width="1" />
+<g transform="translate(34 208)">
+<text x="0" y="57" fill="#f1f9fb" font-size="36" font-weight="400" text-anchor="start" class="serif" letter-spacing="-0.5">Market entry</text>
+<text x="0" y="86" fill="#69e3ce" font-size="21" font-weight="700" text-anchor="start" class="" letter-spacing="0">Token-age panel</text>
+<text x="0" y="129" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">First 24 hours · 210 pilot tokens</text>
+<text x="0" y="152" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">One dot per token</text>
+<circle cx="5" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="21.7" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="38.4" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="55.1" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="71.8" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="88.5" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="105.2" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="121.9" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="138.6" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="155.3" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="172" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="188.7" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="205.4" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="222.1" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="238.8" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="255.5" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="272.2" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="288.9" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="305.6" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="322.3" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="339" cy="185" r="4.2" fill="#69e3ce"/>
+<circle cx="5" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="21.7" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="38.4" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="55.1" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="71.8" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="88.5" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="105.2" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="121.9" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="138.6" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="155.3" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="172" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="188.7" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="205.4" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="222.1" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="238.8" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="255.5" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="272.2" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="288.9" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="305.6" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="322.3" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="339" cy="197" r="4.2" fill="#69e3ce"/>
+<circle cx="5" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="21.7" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="38.4" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="55.1" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="71.8" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="88.5" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="105.2" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="121.9" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="138.6" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="155.3" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="172" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="188.7" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="205.4" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="222.1" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="238.8" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="255.5" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="272.2" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="288.9" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="305.6" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="322.3" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="339" cy="209" r="4.2" fill="#69e3ce"/>
+<circle cx="5" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="21.7" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="38.4" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="55.1" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="71.8" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="88.5" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="105.2" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="121.9" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="138.6" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="155.3" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="172" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="188.7" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="205.4" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="222.1" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="238.8" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="255.5" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="272.2" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="288.9" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="305.6" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="322.3" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="339" cy="221" r="4.2" fill="#69e3ce"/>
+<circle cx="5" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="21.7" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="38.4" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="55.1" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="71.8" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="88.5" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="105.2" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="121.9" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="138.6" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="155.3" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="172" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="188.7" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="205.4" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="222.1" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="238.8" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="255.5" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="272.2" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="288.9" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="305.6" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="322.3" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="339" cy="233" r="4.2" fill="#8aa9b8"/>
+<circle cx="5" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="21.7" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="38.4" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="55.1" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="71.8" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="88.5" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="105.2" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="121.9" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="138.6" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="155.3" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="172" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="188.7" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="205.4" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="222.1" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="238.8" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="255.5" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="272.2" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="288.9" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="305.6" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="322.3" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="339" cy="245" r="4.2" fill="#8aa9b8"/>
+<circle cx="5" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="21.7" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="38.4" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="55.1" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="71.8" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="88.5" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="105.2" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="121.9" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="138.6" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="155.3" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="172" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="188.7" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="205.4" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="222.1" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="238.8" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="255.5" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="272.2" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="288.9" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="305.6" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="322.3" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="339" cy="257" r="4.2" fill="#8aa9b8"/>
+<circle cx="5" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="21.7" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="38.4" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="55.1" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="71.8" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="88.5" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="105.2" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="121.9" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="138.6" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="155.3" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="172" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="188.7" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="205.4" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="222.1" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="238.8" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="255.5" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="272.2" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="288.9" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="305.6" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="322.3" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="339" cy="269" r="4.2" fill="#8aa9b8"/>
+<circle cx="5" cy="281" r="4.2" fill="#496274"/>
+<circle cx="21.7" cy="281" r="4.2" fill="#496274"/>
+<circle cx="38.4" cy="281" r="4.2" fill="#496274"/>
+<circle cx="55.1" cy="281" r="4.2" fill="#496274"/>
+<circle cx="71.8" cy="281" r="4.2" fill="#496274"/>
+<circle cx="88.5" cy="281" r="4.2" fill="#496274"/>
+<circle cx="105.2" cy="281" r="4.2" fill="#496274"/>
+<circle cx="121.9" cy="281" r="4.2" fill="#496274"/>
+<circle cx="138.6" cy="281" r="4.2" fill="#496274"/>
+<circle cx="155.3" cy="281" r="4.2" fill="#496274"/>
+<circle cx="172" cy="281" r="4.2" fill="#496274"/>
+<circle cx="188.7" cy="281" r="4.2" fill="#496274"/>
+<circle cx="205.4" cy="281" r="4.2" fill="#496274"/>
+<circle cx="222.1" cy="281" r="4.2" fill="#496274"/>
+<circle cx="238.8" cy="281" r="4.2" fill="#496274"/>
+<circle cx="255.5" cy="281" r="4.2" fill="#496274"/>
+<circle cx="272.2" cy="281" r="4.2" fill="#496274"/>
+<circle cx="288.9" cy="281" r="4.2" fill="#496274"/>
+<circle cx="305.6" cy="281" r="4.2" fill="#496274"/>
+<circle cx="322.3" cy="281" r="4.2" fill="#496274"/>
+<circle cx="339" cy="281" r="4.2" fill="#496274"/>
+<circle cx="5" cy="293" r="4.2" fill="#496274"/>
+<circle cx="21.7" cy="293" r="4.2" fill="#496274"/>
+<circle cx="38.4" cy="293" r="4.2" fill="#496274"/>
+<circle cx="55.1" cy="293" r="4.2" fill="#496274"/>
+<circle cx="71.8" cy="293" r="4.2" fill="#496274"/>
+<circle cx="88.5" cy="293" r="4.2" fill="#496274"/>
+<circle cx="105.2" cy="293" r="4.2" fill="#496274"/>
+<circle cx="121.9" cy="293" r="4.2" fill="#496274"/>
+<circle cx="138.6" cy="293" r="4.2" fill="#496274"/>
+<circle cx="155.3" cy="293" r="4.2" fill="#496274"/>
+<circle cx="172" cy="293" r="4.2" fill="#496274"/>
+<circle cx="188.7" cy="293" r="4.2" fill="#496274"/>
+<circle cx="205.4" cy="293" r="4.2" fill="#496274"/>
+<circle cx="222.1" cy="293" r="4.2" fill="#496274"/>
+<circle cx="238.8" cy="293" r="4.2" fill="#496274"/>
+<circle cx="255.5" cy="293" r="4.2" fill="#496274"/>
+<circle cx="272.2" cy="293" r="4.2" fill="#496274"/>
+<circle cx="288.9" cy="293" r="4.2" fill="#496274"/>
+<circle cx="305.6" cy="293" r="4.2" fill="#496274"/>
+<circle cx="322.3" cy="293" r="4.2" fill="#496274"/>
+<circle cx="339" cy="293" r="4.2" fill="#496274"/>
+<circle cx="5" cy="315" r="4" fill="#69e3ce"/>
+<text x="19" y="320" fill="#69e3ce" font-size="19" font-weight="700" text-anchor="start" class="" letter-spacing="0">84 traded outside creation</text>
+<circle cx="5" cy="338" r="4" fill="#8aa9b8"/>
+<text x="19" y="343" fill="#b1c6d2" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">84 traded only at creation</text>
+<circle cx="5" cy="361" r="4" fill="#496274"/>
+<text x="19" y="366" fill="#b1c6d2" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">42 had no observed trade</text>
+</g>
+<path d="M404 232 L404 600" stroke="#345163" stroke-width="1" />
+<g transform="translate(438 208)">
+<text x="0" y="57" fill="#f1f9fb" font-size="36" font-weight="400" text-anchor="start" class="serif" letter-spacing="-0.5">Market structure</text>
+<text x="0" y="86" fill="#c5b1ff" font-size="21" font-weight="700" text-anchor="start" class="" letter-spacing="0">Temporal networks</text>
+<text x="0" y="129" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">Share of launches by addresses</text>
+<text x="0" y="152" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">that issued on all seven days</text>
+<text x="0" y="197" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Pump.fun</text>
+<path d="M104 191 L269 191" stroke="#345163" stroke-width="12" />
+<path d="M104 191 L129.156 191" stroke="#c5b1ff" stroke-width="12" />
+<text x="344" y="197" fill="#c5b1ff" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">15.25%</text>
+<text x="0" y="242" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Clanker</text>
+<path d="M104 236 L269 236" stroke="#345163" stroke-width="12" />
+<path d="M104 236 L198.593 236" stroke="#c5b1ff" stroke-width="12" />
+<text x="344" y="242" fill="#c5b1ff" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">57.33%</text>
+<text x="0" y="287" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Four.meme</text>
+<path d="M104 281 L269 281" stroke="#345163" stroke-width="12" />
+<path d="M104 281 L111.236 281" stroke="#c5b1ff" stroke-width="12" />
+<text x="344" y="287" fill="#c5b1ff" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">4.39%</text>
+<text x="0" y="331" fill="#c5b1ff" font-size="19" font-weight="700" text-anchor="start" class="" letter-spacing="0">167,136 address–hour links</text>
+<text x="0" y="355" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">One week of issuance</text>
+</g>
+<path d="M808 232 L808 600" stroke="#345163" stroke-width="1" />
+<g transform="translate(842 208)">
+<text x="0" y="57" fill="#f1f9fb" font-size="36" font-weight="400" text-anchor="start" class="serif" letter-spacing="-0.5">Market dynamics</text>
+<text x="0" y="86" fill="#ffba7c" font-size="21" font-weight="700" text-anchor="start" class="" letter-spacing="0">Calendar-event panel</text>
+<text x="0" y="129" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">Launches after vs before US CPI</text>
+<text x="0" y="152" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">10 hours each side · 14 October</text>
+<text x="0" y="197" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Pump.fun</text>
+<path d="M127.571 176 L127.571 296" stroke="#bdd0da" stroke-width="1.2" />
+<path d="M104 191 L269 191" stroke="#345163" stroke-width="1.4" />
+<path d="M127.571 191 L254.73 191" stroke="#ffba7c" stroke-width="3" />
+<circle cx="254.73" cy="191" r="6" fill="#ffba7c"/>
+<text x="344" y="197" fill="#ffba7c" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">+53.9%</text>
+<text x="0" y="242" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Clanker</text>
+<path d="M104 236 L269 236" stroke="#345163" stroke-width="1.4" />
+<path d="M127.571 236 L116.017 236" stroke="#ffba7c" stroke-width="3" />
+<circle cx="116.017" cy="236" r="6" fill="#ffba7c"/>
+<text x="344" y="242" fill="#ffba7c" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">−4.9%</text>
+<text x="0" y="287" fill="#f1f9fb" font-size="18" font-weight="400" text-anchor="start" class="" letter-spacing="0">Four.meme</text>
+<path d="M104 281 L269 281" stroke="#345163" stroke-width="1.4" />
+<path d="M127.571 281 L108.435 281" stroke="#ffba7c" stroke-width="3" />
+<circle cx="108.435" cy="281" r="6" fill="#ffba7c"/>
+<text x="344" y="287" fill="#ffba7c" font-size="19" font-weight="700" text-anchor="end" class="" letter-spacing="0">−8.1%</text>
+<text x="0" y="331" fill="#ffba7c" font-size="19" font-weight="700" text-anchor="start" class="" letter-spacing="0">12,240 platform-minutes</text>
+<text x="0" y="355" fill="#bdd0da" font-size="19" font-weight="400" text-anchor="start" class="" letter-spacing="0">Two events · CPI shown here</text>
+</g>
 </svg>

@@ -194,7 +194,13 @@ def check_paper(page, click, rows, zh, stats):
         marks = page.locator("#paper [data-tip]")
         require(marks.count() == [4, 6, 6][mode], "interactive paper elements")
         tip = page.locator("#bubble")
+        # Let SVG layout complete before transferring keyboard focus.
+        page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
         marks.first.focus()
+        page.wait_for_function("""() => {
+          const m=document.querySelector('#paper [data-tip]'), b=document.getElementById('bubble');
+          return document.activeElement===m && !!b.getClientRects().length && b.textContent.includes(m.dataset.tip);
+        }""",timeout=3000)
         require(tip.is_visible() and marks.first.get_attribute("data-tip") in tip.text_content(),
                 "missing paper tooltip")
         if mode == 1:

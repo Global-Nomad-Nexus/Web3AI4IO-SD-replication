@@ -629,10 +629,18 @@ function inspectPaper(e){
  box.style.top=Math.max(3,Math.min(y-host.top-box.offsetHeight-9,host.height-box.offsetHeight-3))+'px';
 }
 const paperHost=$('paper');
-paperHost.onpointermove=paperHost.onpointerdown=inspectPaper;
-paperHost.addEventListener("focusin",inspectPaper);
-paperHost.onpointerleave=paperHost.onscroll=clearPaperTip;
-paperHost.addEventListener("focusout",clearPaperTip);
+// Pointer movement during focus scrolling must not clear a keyboard tooltip.
+let paperKeyFocus=false;
+paperHost.onpointerdown=e=>{paperKeyFocus=false;inspectPaper(e)};
+paperHost.onpointermove=e=>{
+ if(paperKeyFocus && paperHost.contains(document.activeElement) && !(e.movementX||e.movementY))return;
+ inspectPaper(e);
+};
+paperHost.addEventListener("focusin",e=>{paperKeyFocus=true;inspectPaper(e)});
+paperHost.onpointerleave=paperHost.onscroll=()=>{
+ if(!paperKeyFocus||!paperHost.contains(document.activeElement))clearPaperTip();
+};
+paperHost.addEventListener("focusout",()=>{paperKeyFocus=false;clearPaperTip()});
 paperHost.onkeydown=e=>{
  if(e.key==='Escape')clearPaperTip();
  if(!e.target.hasAttribute('data-hour'))return;
@@ -641,6 +649,17 @@ paperHost.onkeydown=e=>{
 };
 
 fig=ix(hash().get('fig'),6)||4;mode=hash().has('mode')?ix(hash().get('mode'),modes()[fig-1].length-1):fig===4?1:0;
-opt=ix(hash().get('option'),Math.max(0,scene().controls.length-1));paperMode=fig===4&&hash().get('view')==='paper';update();new ResizeObserver(()=>draw()).observe(canvas.parentElement);
+opt=ix(hash().get('option'),Math.max(0,scene().controls.length-1));paperMode=fig===4&&hash().get('view')==='paper';update();new ResizeObserver(()=>{
+ const host=$('paper'),svg=host.querySelector('svg');
+ if(paperMode && svg && svg.viewBox.baseVal.width===host.clientWidth && svg.viewBox.baseVal.height===host.clientHeight)return;
+ const marks=[...host.querySelectorAll('[data-tip]')],index=marks.indexOf(document.activeElement);
+ const old=marks[index]?.getAttribute('aria-valuenow');
+ draw();
+ if(paperMode && index>=0){
+  const mark=host.querySelectorAll('[data-tip]')[index];
+  if(mark && old!==null && old!==undefined)mark.setAttribute('aria-valuenow',old);
+  if(mark)mark.focus({preventScroll:true});
+ }
+}).observe(canvas.parentElement);
 </script>
 </body></html>

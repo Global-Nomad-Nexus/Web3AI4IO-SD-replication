@@ -77,21 +77,6 @@ def deploy(pathmap,token,api=None):
     # Limit recovery to the exact interval of this release's interrupted creation.
     from datetime import datetime
     first_run = (datetime.fromisoformat("2027-01-01T10:27:32Z"),datetime.fromisoformat("2027-01-01T10:28:09Z"))
-    # One-time private rename, tied to the exact verified prior release.
-    prior=OWNER+"/web3ai4io-scientific-data"
-    before="61d96b4044a8dd5935f7131ddf5fb9d070dc8095"
-    try:
-        current=api.repo_info(repo_id=TARGET["dataset"],repo_type="dataset")
-    except RepositoryNotFoundError:
-        former=api.repo_info(repo_id=prior,repo_type="dataset")
-        require(former.id==prior and former.private is True and former.sha==before,"Unexpected pre-rename repository")
-        proof=json.loads(Path(api.hf_hub_download(repo_id=prior,repo_type="dataset",filename=MARKER,revision=before,token=token)).read_text())
-        require(proof.get("source")==SOURCE and proof.get("target")==prior and proof.get("revision")=="2af4b0614cc4f2679c68d0ed8709e42dc9eff857","Unexpected pre-rename marker")
-        api.move_repo(from_id=prior,to_id=TARGET["dataset"],repo_type="dataset",token=token)
-        current=api.repo_info(repo_id=TARGET["dataset"],repo_type="dataset")
-        require(current.sha==before,"Unexpected rename head")
-        print("Private dataset renamed with history preserved",flush=True)
-    require(current.id==TARGET["dataset"] and current.private is True,"Personal dataset must remain private")
     plans=[]
     for kind,rid in TARGET.items():
         fresh=False
@@ -106,7 +91,7 @@ def deploy(pathmap,token,api=None):
         extras = {}
         if MARKER in names:
             m=json.loads(Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename=MARKER,revision=info.sha)).read_text())
-            require(m.get("source")==SOURCE and (m.get("target")==rid or (kind=="dataset" and info.sha==before and m.get("target")==prior)),"Unrecognised repository provenance")
+            require(m.get("source")==SOURCE and m.get("target")==rid,"Unrecognised repository provenance")
             previous = m
             extras = m.get("starter_files",{})
             require(set(extras) <= ({"style.css"} if kind=="space" else set()),"Unknown template files")

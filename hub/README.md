@@ -75,7 +75,7 @@ The [GitHub Actions workflow](../.github/workflows/publish-hub.yml) validates ch
 
 The workflow verifies the source SHA, manifest, account, ownership and visibility. Each destination receives a release record with the GitHub revision and file digests. The Space record points to the dataset commit. A read-back verifies each remote blob. The two Hub commits are independent. If a later step fails, inspect both revisions before retrying. The existing organisation release remains separate.
 
-For a public organisation copy, update the dataset and Space links, file-specific attribution, Croissant URLs and revision pointers. Test downloads and the teaching route without login. Archive the exact public package in a suitable durable repository before citing a DOI. Check [Scientific Data's deposition policy](https://www.nature.com/sdata/policies/data-policies) separately. A working teaching site cannot replace the data deposit.
+For a public organisation copy, update the dataset and Space links, file-specific attribution, Croissant URLs and revision pointers. Test downloads and the teaching route without login. Archive the exact public package in a suitable durable repository before citing a DOI. A working teaching site cannot replace the data deposit.
 
 ### Testing a published version
 
