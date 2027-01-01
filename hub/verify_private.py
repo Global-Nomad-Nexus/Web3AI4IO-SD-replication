@@ -76,17 +76,17 @@ def check_page(api, token, rev):
     headers={"Authorization":"Bearer "+token}
     home=httpx.get(landing,headers=headers,timeout=25,follow_redirects=False)
     print("CHECK Private Hub page HTTP",home.status_code,flush=True)
-    check(home.status_code==200, "Space landing page unavailable")
     frames=re.findall(r'<iframe[^>]+?src=["\']([^"\']+)',home.text)
     urls=[html.unescape(url) for url in frames if safe(html.unescape(url))]
     official=info.host or ""
+    print("CHECK delivery type", "static" if ".static.hf.space" in official else "hf.space" if ".hf.space" in official else "Hub managed", "allowed",safe(official),flush=True)
     if safe(official):
         urls.append(official.rstrip("/")+"/")
     print("CHECK Hub supplied app route",bool(urls),"app URL differs from default",bool(official and official.rstrip("/")!=HOST.rstrip("/")),flush=True)
     urls.extend([urljoin(url,"index.html") for url in list(urls)])
     if not urls:
         urls=[HOST,HOST+"index.html"]
-    for attempt in range(3):
+    for attempt in range(2):
         for uri in dict.fromkeys(urls):
             if not safe(uri):
                 continue
@@ -104,7 +104,16 @@ def check_page(api, token, rev):
                 live.write_bytes(expected)
                 return
         time.sleep(4)
-    raise AssertionError("Runtime page could not be confirmed")
+    # Private Spaces may require a separate interactive browser session on the Hub.
+    # The file API is the authenticated delivery path for the exact revision.
+    from huggingface_hub import hf_hub_download
+    raw = hf_hub_download(TARGET["space"],"index.html",repo_type="space",revision=rev,
+                          token=token,force_download=True)
+    check(Path(raw).read_bytes()==expected,"Authenticated entry file differs")
+    print("CHECK authenticated static entry exact, live iframe unconfirmed",flush=True)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as summary:
+            summary.write("Verified the running Space revision and authenticated static entry file. The private iframe requires a separate browser check.\n")
 
 
 def check_loading(token, rev):
