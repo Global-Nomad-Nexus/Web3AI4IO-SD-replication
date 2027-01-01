@@ -4,7 +4,7 @@
 
 ## Public replication
 
-Run `python3 reproduce/token_age/summarize.py` from the repository root. It needs only the Python standard library. It checks the 210 trajectories, the metadata denominators, the 504 platform-hours, the event grids and the Figure 4 input. To rebuild the plate, use `python3 reproduce/token_age/summarize.py --write`, install reportlab 4.4.10 and run `python3 gallery/figure4/gallery.py`. The vector PDF and editable draw.io layout use the included Liberation Sans fonts and their OFL notice.
+Run `python3 reproduce/token_age/summarize.py` from the repository root. It needs only the Python standard library. It checks the 210 trajectories, the metadata denominators, the 504 platform-hours, the event grids and the summary in gallery.json. To check the full Figure 4 inputs, including hourly series and issuer concentration, run `python3 gallery/figure4/measure.py`. To rebuild the plate, install ReportLab 4.4.10 and run `python3 gallery/figure4/gallery.py`. The vector PDF and editable draw.io layout use the included Liberation Sans fonts and their OFL notice.
 
 | Protocol | Tokens | First 24 h | First 24 h excluding creation transactions | Second day | Third day |
 |---|---:|---:|---:|---:|---:|

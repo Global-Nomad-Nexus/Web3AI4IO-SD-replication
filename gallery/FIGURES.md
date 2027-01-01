@@ -7,7 +7,7 @@
 | [1 · Issuance mechanisms](current/layouts/figure1.drawio) | IPO, ICO and platform issuance share the first-trade reference point. |
 | [2 · Token lifecycle](current/layouts/figure2.drawio) | Read protocol stages, the illustrative curve and platform totals separately. |
 | [3 · Address activity](current/layouts/fig_address_activity.drawio) | Trace the roles and distinguish a payment edge from a confirmed trade. |
-| [4 · Five layers and three dimensions](figure4/Web3AI4IO-Figure-4.drawio) | [Print plate](figure4/Web3AI4IO-Figure-4.pdf) and [reproduction](../reproduce/token_age). Read a for the five sources and b–d for individual evolution, collective organisation and environmental change. |
+| [4 · Five layers and three dimensions](figure4/Web3AI4IO-Figure-4.drawio) | [Print plate](figure4/Web3AI4IO-Figure-4.pdf) and [reproduction](../reproduce/token_age). Panel a maps inputs and context. Panels b–d pair individual evolution with market entry, collective organisation with market structure and environmental change with market dynamics. |
 | [5a–e · Measurement](current/layouts/fig_reuse_gallery.drawio) | [Print plate](current/fig_reuse_gallery.pdf) and [5e detail board](current/layouts/Core-and-concentration.drawio). Compare hourly core breadth and relative depth with daily address concentration. |
 | [6a–f · Five modes](current/layouts/fig_inquiry_examples.drawio) | [Print plate](current/fig_inquiry_examples.pdf). Fee language and shared outcomes suggest explanations, d uses a pilot split, e compares event paths and f sketches a policy design. |
 | [A1a,b · Seven questions](current/layouts/fig6_research_roadmap.drawio) | Retains the research questions in original Figure 6. |
