@@ -44,11 +44,14 @@ jobs:
           python3 -I - <<'PYTHON' >> "$GITHUB_OUTPUT"
           import json
           with open("hub/publish-manifest.json", encoding="utf-8") as stream:
-              ready = json.load(stream).get("request_upload") is True
+              manifest = json.load(stream)
+              ready = manifest.get("request_upload") is True
+              verify = manifest.get("request_verification") is True
+          print("verify=" + ("yes" if verify else "no"))
           print("upload=" + ("yes" if ready else "no"))
           PYTHON
       - name: Record a validation-only run
-        if: github.event_name != 'workflow_dispatch' && steps.review.outputs.upload != 'yes'
+        if: github.event_name != 'workflow_dispatch' && steps.review.outputs.upload != 'yes' && steps.review.outputs.verify != 'yes'
         run: echo 'Data and site verified. Validation only. No Hub deployment requested.' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload only verified files to the two private personal targets
         if: github.event_name == 'workflow_dispatch' || steps.review.outputs.upload == 'yes'
@@ -62,3 +65,41 @@ jobs:
             exit 1
           fi
           "$RUNNER_TEMP/hub-tools/bin/python" -I hub/publish.py --publish
+
+      - name: Install verification dependencies without credentials
+        if: github.event_name == 'workflow_dispatch' || steps.review.outputs.upload == 'yes' || steps.review.outputs.verify == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/check-tools"
+          "$RUNNER_TEMP/check-tools/bin/python" -m pip install -q --disable-pip-version-check 'datasets==5.2.0' 'huggingface_hub==2.9.0' 'PyYAML==6.0.3' 'playwright==1.62.0'
+      - name: Read back private snapshots and verify the live static page
+        id: remote
+        if: github.event_name == 'workflow_dispatch' || steps.review.outputs.upload == 'yes' || steps.review.outputs.verify == 'yes'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/check-tools/bin/python" -I hub/verify_private.py
+      - name: Read every downloaded configuration offline and check all six figures without credentials
+        if: always() && (steps.remote.outcome == 'success' || steps.remote.outcome == 'failure')
+        env:
+          HF_HUB_OFFLINE: '1'
+          HF_DATASETS_OFFLINE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          check="$RUNNER_TEMP/check-tools/bin/python"
+          readback="$RUNNER_TEMP/checked-hub"
+          test -e "$readback/dataset/README.md"
+          cp hub/validate_datasets.py "$readback/validate_datasets.py"
+          "$check" -I "$readback/validate_datasets.py"
+          page="$readback/observatory.html"
+          if [[ ! -f "$page" ]]; then
+            echo "Testing downloaded index. Live page was not confirmed."
+            page="$readback/space/index.html"
+          fi
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$check" -I hub/explorer-source/ui_check.py "$page" --dataset "$readback/dataset"
