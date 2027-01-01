@@ -1,0 +1,6 @@
+cache/
+derived/
+derived-dictionary.csv
+exports/
+__pycache__/
+*.pyc

@@ -1,0 +1,78 @@
+{
+  "figure1": [
+    "figure1-header",
+    "figure1-a",
+    "figure1-b",
+    "figure1-c",
+    "figure1-legend"
+  ],
+  "figure2": [
+    "figure2-a",
+    "figure2-b",
+    "figure2-c",
+    "figure2-d",
+    "figure2-e",
+    "figure2-legend"
+  ],
+  "fig_address_activity": [
+    "3a",
+    "3b",
+    "3c",
+    "3d"
+  ],
+  "fig_coverage_gallery": [
+    "4a",
+    "4b",
+    "4c",
+    "4d",
+    "4e",
+    "4f",
+    "4g"
+  ],
+  "fig_reuse_gallery": [
+    "5a1",
+    "5a2",
+    "5a3-key",
+    "5a3-1",
+    "5a3-2",
+    "5a3-3",
+    "5b",
+    "5c",
+    "5d",
+    "5e",
+    "5f"
+  ],
+  "fig6_research_roadmap": [
+    "A1-key",
+    "A1-1",
+    "A1-2",
+    "A1-3",
+    "A1-4",
+    "A1-5",
+    "A1-6",
+    "A1-7",
+    "A1-layers"
+  ],
+  "fig_inquiry_matrix": [
+    "A1c-modes",
+    "A1c-1",
+    "A1c-2",
+    "A1c-3",
+    "A1c-4",
+    "A1c-5",
+    "A1d"
+  ],
+  "fig_validation": [
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "fig2_six_table_relations": [
+    "pilot-relations"
+  ],
+  "fig3_overview": [
+    "pilot-a",
+    "pilot-b",
+    "pilot-c"
+  ]
+}

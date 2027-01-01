@@ -1,0 +1,26 @@
+discipline,mode,question,status
+Computer science,Measurement,How soon is metadata readable?,measured
+Computer science,Explanation,Why do some retrievals fail?,research_opportunity
+Computer science,Prediction,Which requests will time out?,research_opportunity
+Computer science,Causal inference,Does a new gateway cut delays?,research_opportunity
+Computer science,Optimisation,Which retry rule saves bandwidth?,research_opportunity
+Economics,Measurement,How concentrated is issuance?,measured
+Economics,Explanation,Why do a few addresses issue so often?,research_opportunity
+Economics,Prediction,Where will entry grow next week?,research_opportunity
+Economics,Causal inference,Does a fee cut attract new issuers?,research_opportunity
+Economics,Optimisation,Which fee expands access within budget?,research_opportunity
+Behavioural science,Measurement,How many addresses return?,measured
+Behavioural science,Explanation,What motivates repeat activity?,research_opportunity
+Behavioural science,Prediction,Which first-time users will return?,research_opportunity
+Behavioural science,Causal inference,Does showing fees change participation?,research_opportunity
+Behavioural science,Optimisation,Which disclosure improves understanding?,research_opportunity
+Finance,Measurement,How volatile are reference assets?,measured
+Finance,Explanation,Why does liquidity vary at entry?,research_opportunity
+Finance,Prediction,Which tokens will trade on day 30?,research_opportunity
+Finance,Causal inference,Do rate surprises change market depth?,research_opportunity
+Finance,Optimisation,Which route limits costs for small orders?,research_opportunity
+Network science,Measurement,How much do daily address sets overlap?,measured
+Network science,Explanation,Why do the same addresses recur?,research_opportunity
+Network science,Prediction,Which addresses recur next week?,research_opportunity
+Network science,Causal inference,Does a bridge outage affect linked pools?,research_opportunity
+Network science,Optimisation,Which backup links preserve access?,research_opportunity

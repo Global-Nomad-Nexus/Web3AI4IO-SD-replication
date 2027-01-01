@@ -1,0 +1,52 @@
+{
+  "pump.fun": {
+    "n": 70,
+    "venues": 70,
+    "launch_trade": 55,
+    "found_7d": 59,
+    "verified_migrations": 2,
+    "same_at_second_read": 70,
+    "evidence": {
+      "creation_transaction": 55,
+      "later_tx_same_slot": 4,
+      "no_further_success_in_curve_index": 11
+    },
+    "day30": {
+      "no_success_observed_primary_venues": 14,
+      "not_sampled": 56
+    }
+  },
+  "clanker": {
+    "n": 70,
+    "venues": 70,
+    "launch_trade": 47,
+    "found_7d": 55,
+    "verified_migrations": 0,
+    "same_at_second_read": 70,
+    "evidence": {
+      "unknown_7d": 15,
+      "creation_transaction": 47,
+      "v4_swap_next_99_blocks": 8
+    },
+    "day30": {
+      "unknown_incomplete_range": 14,
+      "not_sampled": 56
+    }
+  },
+  "four.meme": {
+    "n": 70,
+    "venues": 70,
+    "launch_trade": 49,
+    "found_7d": 49,
+    "verified_migrations": 0,
+    "same_at_second_read": 70,
+    "evidence": {
+      "creation_transaction": 49,
+      "unknown_7d": 21
+    },
+    "day30": {
+      "unknown_incomplete_range": 14,
+      "not_sampled": 56
+    }
+  }
+}
