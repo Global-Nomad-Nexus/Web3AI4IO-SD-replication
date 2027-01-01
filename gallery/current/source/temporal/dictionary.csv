@@ -26,9 +26,26 @@ sensitivity,active_bins,interval,Nonempty intervals observed across the platform
 sensitivity,share,fraction,All weekly launches by these addresses divided by all platform launches
 sensitivity,jaccard_hour,fraction,Intersection over union of these members with those for 60 minute bins
 sensitivity,core_intersection,address,Members also in the 60 minute core
-rewired and within,platform,index,0 Pump.fun / 1 Clanker / 2 Four.meme
-rewired and within,replicate,index,0 observed and 1 to 99 seeded runs. Within restricts both edges to one UTC date
-rewired and within,proposals_per_edge,count,0 observed / 5 intermediate / 20 reported
-rewired and within,successful_swaps,count,Accepted two-edge switches since the start of the replicate
-rewired and within,k,degree,Deepest nonempty minimum degree at this checkpoint
-rewired and within,core_addresses,address,Number of members at the deepest level
+rewired and within (all widths),platform,index,0 Pump.fun / 1 Clanker / 2 Four.meme
+rewired and within (all widths),replicate,index,0 observed and 1 to 99 seeded runs. Within restricts both edges to one UTC date
+rewired and within (all widths),proposals_per_edge,count,0 observed / 5 intermediate / 20 reported
+rewired and within (all widths),successful_swaps,count,Accepted two-edge switches since the start of the replicate
+rewired and within (all widths),k,degree,Deepest nonempty minimum degree at this checkpoint
+rewired and within (all widths),core_addresses,address,Number of members at the deepest level
+sensitivity,two_core,address,Addresses retained when both sides must have at least two neighbours
+comparison,platform,category,Protocol role in a single platform
+comparison,minutes,minute,30 or 60 or 120 minutes aligned to midnight UTC
+comparison,shuffle,category,Week-wide swaps preserve both degrees. Within-day swaps also preserve active bins per date and address
+comparison,steps_per_edge,proposal,Proposals per observed binary link. Report 20 and use 5 as an intermediate check
+comparison,addresses,address,All active addresses on that platform during the week
+comparison,two_core,address,Addresses retained at the same minimum degree of two
+comparison,two_core_fraction,fraction,two_core divided by addresses
+comparison,deepest_k,degree,Largest common minimum degree leaving any edges
+comparison,deepest_addresses,address,Members at the deepest observed level
+comparison,deepest_fraction,fraction,deepest_addresses divided by addresses
+comparison,launch_share,fraction,Share of all weekly launches by deepest core members
+comparison,draws,run,Rewired graphs at this checkpoint. Runs at the two checkpoints are paired
+comparison,minimum,degree,Smallest reference depth
+comparison,mean,degree,Arithmetic mean of the reference depths
+comparison,maximum,degree,Largest reference depth
+comparison,ratio,multiple,deepest_k divided by mean. Compare with one at a fixed bin width and shuffle design

@@ -1,4 +1,4 @@
-"""Draw five numbered main figures on six sheets and six appendix sheets. No API calls."""
+"""Draw six numbered main figures and six appendix sheets. No API calls."""
 from pathlib import Path
 import hashlib,shutil,subprocess,sys,csv,json,base64,tempfile
 import pymupdf as pdf
@@ -48,9 +48,9 @@ def verify(out):
     for name in ('fig_reuse_gallery','fig_inquiry_examples','fig_inquiry_matrix','fig_core_timing'):
         with pdf.open(out/'plates'/(name+'.pdf')) as doc:
             doc[0].get_pixmap(matrix=pdf.Matrix(3,3)).save(out/'plates'/(name+'.png'))
-    n=sum(map(len,info.values()));assert n==54,n
+    n=sum(map(len,info.values()));assert n==57,n
     (out/'figure-index.json').write_text(json.dumps(info,indent=2))
-    print('Verified 12 vector sheets, 54 movable components and 23 nested network objects')
+    print('Verified 12 vector sheets, 57 movable components and 23 nested network objects')
 def run(out):
     out.mkdir(exist_ok=True,parents=True)
     for mod in [address,coverage_art,reuse,roadmap,inquiry]:mod.build(out)

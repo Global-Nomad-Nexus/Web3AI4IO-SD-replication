@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse, csv, json, subprocess, tempfile, os, shutil
 from analysis import compute
 from load_data import ingest
+from normalise import compute as verify_reference, drawfile
 
 HERE=Path(__file__).resolve().parent
 def run(registry,derived):
@@ -16,20 +17,15 @@ def run(registry,derived):
         if not compiler:
             raise RuntimeError('A C++17 compiler with OpenMP is needed to repeat both swap experiments.')
         subprocess.run([compiler,'-O3','-fopenmp','-std=c++17',str(HERE/'swap.cpp'),'-o',str(tmp/'swap')],check=True)
-        for filename,extra in [('rewired.csv',[]),('within.csv',['within'])]:
-            with (tmp/filename).open('w') as f:
-                subprocess.run([str(tmp/'swap'),str(cache)]+extra,stdout=f,check=True)
-            with (tmp/filename).open() as f:
-                records=list(csv.DictReader(f))
-            for i,row in enumerate(rows):
-                results=[v for v in records if int(v['platform'])==i]
-                ref=next(v for v in results if v['replicate']=='0')
-                hourly=next(v for v in row['sensitivity'] if v['minutes']==60)
-                assert int(ref['k'])==hourly['k'] and int(ref['core_addresses'])==hourly['addresses']
-                for checkpoint in (5,20):
-                    assert sorted(int(v['replicate']) for v in results if int(v['proposals_per_edge'])==checkpoint)==list(range(1,100))
-                print(filename,row['name'],hourly['addresses'],'addresses at k =',hourly['k'])
-        for name in ('sample.json','rewired.csv','within.csv'):
+        for minutes in (30,60,120):
+            for method in ('week','within'):
+                with (tmp/drawfile(method,minutes)).open('w') as f:
+                    subprocess.run([str(tmp/'swap'),str(cache),method,str(minutes)],stdout=f,check=True)
+        results=verify_reference(tmp)
+        for r in results:
+            if r['steps_per_edge']==20:
+                print(r['platform'],r['minutes'],r['shuffle'],'ratio',round(r['ratio'],3))
+        for name in ['sample.json']+[drawfile(m,v) for v in (30,60,120) for m in ('week','within')]:
             shutil.copyfile(tmp/name,HERE/name)
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

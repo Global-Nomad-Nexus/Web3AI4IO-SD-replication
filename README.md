@@ -1,69 +1,93 @@
-# Token launches across three blockchain ecosystems
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/hero-mobile.svg">
+  <img src="docs/hero.svg" width="100%" alt="Four.meme had the highest adjacent-day address overlap and the lowest share of launches from addresses active every day. Clanker led on the second measure.">
+</picture>
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sunshineluyao/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb)
+<p align="center">
+  <a href="https://colab.research.google.com/github/sunshineluyao/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb"><img height="36" alt="Open in Colab" src="docs/button-colab.svg"></a>
+  <a href="docs/REPRODUCE.md"><img height="36" alt="Reproduce" src="docs/button-run.svg"></a>
+  <a href="gallery/FIGURES.md"><img height="36" alt="Figure gallery" src="docs/button-figures.svg"></a>
+  <a href="release/governance.md"><img height="36" alt="Data governance" src="docs/button-rights.svg"></a>
+</p>
 
-**Reproduce all figures.** Run the [Colab notebook](notebooks/reproduce_all_figures.ipynb) or follow the [local instructions](gallery/current/README.md). The [figure index](gallery/FIGURES.md) covers 12 sheets and 54 components. [Figure 5a3](gallery/current/fig_reuse_gallery.pdf) compares weekly network membership with daily launch concentration across 367,373 launches. The notebook generates Appendix Figure A2 locally to inspect hourly activity, daily turnover and sensitivity to time resolution and rewiring. The [appendix roadmap](gallery/current/fig_inquiry_matrix.pdf) pairs five disciplines with five modes of scientific inquiry.
+# Market formation on token launch platforms
 
-Replication code for *A five-layer data resource for token launches across three blockchain ecosystems*. The October 2026 creation cohort contains 367,373 launches on Pump.fun (Solana), Clanker (Base) and Four.meme V2 (BNB Smart Chain). The five layers connect launch records to market and network activity, dated news, platform rules and macroeconomic series. Each layer has its own observation dates. The pilot checks trades on a stratified sample. Complete histories for all launches require additional follow-up.
+**A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
-[Manuscript](https://github.com/sunshineluyao/WEB3AI4IO-SD-paper) · [Frozen source, 379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) · [Table inventory](release/table_manifest.csv) · [Variable dictionary](release/variable_dictionary.csv) · [Data governance and permissions](release/governance.md)
+Start with the crossing lines above. On Four.meme, activity on neighbouring dates had the greatest overlap in addresses. Yet the addresses active every day contributed just **4.4%** of its launches. On Clanker, three administrator addresses active every day contributed **57.3%**. Counting who returns and weighting what they contribute tell different stories. Lines connect ranks, with the highest value at the top of each column. [Read the numbers](gallery/current/participation.csv) · [Phone view](docs/hero-mobile.svg)
 
-The [original 210-address protocol](release/trade-followup.md) specifies how to adjudicate venue links, first trades and observation gaps before choosing a follow-up route.
+**Contents** &nbsp; [Reading guide](#reading-guide) · [Reproduce](#reproduce) · [Figure gallery](#figure-gallery) · [Data governance](#data-governance) · [Cite](#cite)
 
-Read the [42-table rights register](release/rights_manifest.csv) and [dataset card](release/metadata/README.md) for the distinction between the paper inventory and the 19 tables eligible for this candidate distribution. The [release check](release/governance.md#file-level-review-and-reproducible-dry-run) can be repeated without Hugging Face credentials.
+## Reading guide
 
-## Compare the three platforms offline
+The cohort includes **367,373 successful creations** on Pump.fun on Solana, Clanker on Base and Four.meme V2 on BNB Smart Chain during 8–14 October 2026 UTC. It includes launches even when later trading is unknown. Five layers connect each creation to market conditions, public reports, platform rules and the wider economy. Source windows differ.
 
-Run from the repository root. Both commands use the Python standard library and require no API keys. The first reads 21 counts derived from chain-qualified launch records. It calculates each platform’s share and the Herfindahl–Hirschman index, the sum of the squared shares across the three observed platforms. This is a measure of issuance concentration within the cohort. A conclusion about market power would also require a relevant market definition.
+| Start with a question | What to open | What to look for |
+|---|---|---|
+| Who can start a market? | [Figures 1–3](gallery/FIGURES.md) | Protocol rules, native creation records and evidence of a trade |
+| What could someone know at launch? | [Two observation clocks](docs/WORKFLOW.md) | Compare tokens at the same age or compare platforms around the same public event |
+| Is access widely exercised? | [Measurement glossary](docs/MEASUREMENTS.md) | Concentration, repeat participation, visibility, market risk and network structure |
+| What can my field investigate? | [Five disciplines × five modes of inquiry](gallery/current/fig_inquiry_matrix.pdf) | Observed measures, open questions and the evidence needed for each design |
+| Which series can I combine? | [42 tables](release/table_manifest.csv) · [511 source fields](release/variable_dictionary.csv) | Units, frequency, observation periods, identifiers and missingness |
 
-```sh
+## Reproduce
+
+Choose how much of the evidence you want to rebuild. No wallet or API key is needed for these archived comparisons.
+
+| Goal | First step | Expected result |
+|---|---|---|
+| Check two comparisons offline | Run the commands below after cloning | Platform concentration of 0.816688 and nine comparisons of network breadth and depth |
+| Redraw the figures | [Run all cells in Colab](https://colab.research.google.com/github/sunshineluyao/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb) or [run locally](gallery/current/README.md) | Two archived tables, saved figure inputs, 10 derived views, 12 vector sheets and 57 components. First data download is about 105 MB |
+| Restore all source tables | [Reconstruction guide](docs/REPRODUCE.md) | 15 core and 27 ecosystem CSVs from the frozen edition |
+| Audit the evidence independently | [Native replay and original panel checks](reproduce/REBUILD.md) | A 1.89 GB evidence archive, six preserved inputs and 74 original chart values |
+| Study a later event | [Plan a new week](docs/WORKFLOW.md#another-event-week) | Identify verified dates to reuse and the gaps needing acquisition |
+
+~~~bash
+git clone --depth 1 https://github.com/sunshineluyao/Web3AI4IO-SD-replication.git
+cd Web3AI4IO-SD-replication
 python3 reproduce/compare_issuance.py
+python3 reproduce/check_network.py
 python3 reproduce/plan_event_week.py 2026-10-14 2026-10-16
-```
+~~~
 
-The second command reads the [frozen scope and coverage receipt](validation/creation_coverage.csv). It marks three completed chain-days on 14 October for reuse and flags the six later chain-days for acquisition and verification. Under the same creation definition, a researcher can cache accepted days and query overlapping windows incrementally. For a new protocol version or changed factory address, verify the scope again. This command plans issuance coverage. Rule versions, economic release vintages and trading follow-up carry separate evidence requirements.
+The quick check verifies aggregate calculations. The [notebook](notebooks/reproduce_all_figures.ipynb) reconstructs the address networks from the launch registry and repeats both rewiring comparisons at three resolutions.
 
-| Workload | What can be measured |
-| --- | --- |
-| Historical collection | The [archived formal invocation](validation/collection-invocation.json) records 437 network requests, 7,900 RPC elements and 4,682 seconds. These figures describe that invocation only. |
-| Reader’s comparison | After a clone, the concentration calculation reads one 574-byte CSV locally. |
-| Repeat event window | The planner reports the chain-days that still require acquisition. Query volume and elapsed time for a future window can be measured once those dates are acquired. |
+<details>
+<summary>Watch the three offline checks or read the steps</summary>
 
-## Restore the 15 core and 27 ecosystem tables
+![Three steps. Count entries, compare the hourly two-core, then plan the next event window.](docs/walkthrough.gif)
 
-Use Python 3.11 or newer for the reader tools. Provide a writable volume with space for multiple gigabytes. The first command downloads the selected, checksum-pinned dependencies from the historical source and reuses verified cached files on subsequent runs. The second assembles the published CSVs into a new output directory, restoring split files and the creation-events alias. Existing output directories are preserved.
+The first command counts creations. The second checks the fractions retained under a common network rule. The last identifies three reusable and six missing chain-days. [Text walkthrough](docs/REPRODUCE.md)
 
-```sh
-python3 reproduce/fetch_inputs.py --cache work/source --scope all
-python3 reproduce/tables.py restore --source work/source --out work/tables --scope all
-```
+</details>
 
-For the four original manuscript panels only, use `--scope panels` in both commands. To regenerate the ecosystem tables from their 493 archived inputs and compare the results with the frozen CSVs, run the following after fetching the ecosystem scope. Inspect `verification.json` for byte equality and the original field-level comparison. The command returns a nonzero exit status when any table misses its declared criterion, after writing all output files.
+**Verification status.** All 42 row counts matched. Forty files were byte-identical, one Solana estimate passed its declared tolerance and one BNB return differed by the last digit under an exact comparison. [Inspect the exceptions](docs/REPRODUCE.md#verification-relative-to-the-frozen-release).
 
-```sh
-python3 reproduce/tables.py rebuild-ecosystem --source work/source --out work/eco-rebuilt
-```
+## Figure gallery
 
-For **independent reconstruction**, follow the [native input replay and PDF verification procedure](reproduce/REBUILD.md). It pins the 1.89 GB evidence capsule and separates values derived from it from six preserved market input tables.
+| [1 · Routes to market](docs/figure-1.png) | [2 · Token lifecycle](docs/figure-2.png) | [3 · Evidence of exchange](docs/figure-3.png) |
+|---|---|---|
+| [![Issuance mechanisms](docs/figure-1.png)](docs/figure-1.png) | [![Trading venues at launch and migration](docs/figure-2.png)](docs/figure-2.png) | [![Payment, fee and transfer edges](docs/figure-3.png)](docs/figure-3.png) |
 
-## Verification relative to the frozen release
+| [4 · Coverage and clocks](docs/figure-4.png) | [5 · Five disciplinary views](gallery/current/fig_reuse_gallery.pdf) | [6 · Five modes of inquiry](gallery/current/fig_inquiry_examples.pdf) |
+|---|---|---|
+| [![Observation times and sample coverage](docs/figure-4.png)](docs/figure-4.png) | [![Issuance, volatility and three temporal networks](docs/figure-5.png)](gallery/current/fig_reuse_gallery.pdf) | [![Measurement, explanation, prediction, causal inference and optimisation](docs/figure-6.png)](gallery/current/fig_inquiry_examples.pdf) |
 
-| Evidence | Independent result |
-| --- | --- |
-| [15 core CSVs](validation/core-rebuild.json) | Eight distinct tables are regenerated, one file aliases the creation table, and six market tables are preserved inputs. All 15 match the frozen reference in rows, schema, bytes and SHA-256. |
-| [27 ecosystem CSVs](validation/ecosystem-rebuild.json) | Of 27 rebuilt tables, 25 are byte-identical and the Solana hourly RPC estimate passes its original numeric tolerance. One BNB/USDC hourly log return differs in its last digit under the published exact-match rule. |
-| [Four original manuscript panels](validation/paper-panels.json) | The 74 derived counts and timing statistics agree with the original PDF marks within 0.01 point. The original PDFs are pinned separately in the audit instructions. |
+[Editable draw.io layouts and appendix guides](gallery/FIGURES.md) · [Network results](gallery/current/comparison.csv) · [How to interpret k](gallery/current/source/temporal/README.md)
 
-## Recalculate the four empirical figure panels
+A launch is a recorded attempt to start a market. The separate [210-launch pilot](release/trade-followup.md) checks trades at creation and selected follow-up. The event comparison describes issuance paths. The policy diagram specifies a research design. Neither establishes a causal effect or an optimal fee.
 
-Set up the pinned plotting dependency in a virtual environment. The script derives the figure values from the restored or independently reconstructed core tables and the frozen mapping review. It compares 74 values to the figure reference and writes four new PDFs.
+## Data governance
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r reproduce/requirements-figures.txt
-python reproduce/panels.py --core work/tables/core --source work/source --out work/panels
-```
+The [rights register](release/rights_manifest.csv) applies to the 15 + 27 edition at [379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8). The earlier 15 + 31 inventory included six one-second Parquet products and uses different groupings. Keep those editions separate.
 
-The [six-panel reuse gallery](gallery/README.md) gives readers three worked applications and three designs requiring additional evidence. The observed panels use the release as supplied. The prediction, causal and policy-learning examples identify follow-up, credible comparisons and policy support that a future dataset would need.
+- **Distribution.** Seven source tables and twelve research derivatives are eligible under their stated terms. Six require narrower derivatives and review. Seventeen use code and documentation only. The [MIT licence](LICENSE) covers repository code. Data rights follow the source. The candidate Hugging Face distribution remains unpublished.
+- **Responsible use.** An address records a protocol role. Avoid identity inference, cross-service profiling or claims about common control. Keep fine-grained histories private. Review applicable community authority and rights before extending the dataset.
+- **Information quality.** Keep publication, reference and retrieval dates distinct. Unknown coverage is missing evidence. An interval has zero activity only when its coverage is established.
+
+[Data card](release/metadata/README.md) · [Croissant](release/metadata/croissant.json) · [Responsible AI metadata](release/metadata/rai_metadata.json) · [Rights review](release/rights_review.md) · [Verification without upload](release/governance.md#file-level-review-and-reproducible-dry-run)
+
+## Cite
+
+Shilin Ou, Yutian Wang, Luyao Zhang, Xuewen Yu, Lingfang Li and Lin William Cong. *A five-layer dataset for studying market formation on token launch platforms across three blockchains*. Research software and documentation for a Data Descriptor manuscript. Cite the [source revision](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) and the code commit you ran. [Report a reproducibility issue](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/issues).
 

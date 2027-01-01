@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": {
-    "title": "Figures 5a3 and A2. Which addresses form the core of issuance?",
+    "title": "Figures 5e and A2. Which addresses form the core of issuance?",
     "claim": "The weekly cores have different activity dates and shares of issuance. The second plate checks time aggregation and degree-preserving perturbations.",
     "evidence_state": "observed",
     "cross_discipline_mode": true,
@@ -157,7 +157,7 @@
   "outputs": {
     "editable_source": "art/Core-and-concentration.drawio",
     "svg": "art/Core-and-concentration.svg",
-    "pdf": "art/Web3AI4IO-Figure-5a3.pdf",
+    "pdf": "art/Web3AI4IO-Figure-5e.pdf",
     "png": "art/Core-and-concentration.png",
     "caption": "Squares are dates. Circles group addresses with matching active dates and weekly core status. Edges record issuance on those dates. Day-specific HHI uses all launches on each platform."
   },

@@ -1,4 +1,13 @@
-# Six ways to study market formation
+# Explore the data through the figures
+
+**Current edition** · [Figure guide](FIGURES.md) · [Rebuild the figures](current/README.md) · [Interdisciplinary measurement](current/fig_reuse_gallery.pdf) · [Five modes of inquiry](current/fig_inquiry_examples.pdf)
+
+The current Figure 5 separates five disciplinary views. Figure 6 presents the event calendar, two explanations, a pilot forecast, an event comparison and a policy design. For current results and interpretation use the links above.
+
+<details>
+<summary>Earlier teaching gallery and previous figure numbering</summary>
+
+This earlier edition preserves the original teaching examples. Its numbering and prospective outcomes predate the trading pilot. Consult the current guide for the manuscript.
 
 Figures 3 and 4 and the six-part Figure 5 have individually downloadable panels, diagrams.net masters and independent plotting instructions. [Publication artwork](artwork/README.md)
 
@@ -54,3 +63,6 @@ python gallery/verify_panel.py /path/to/processed/registry.csv
 The extractor checks SHA-256 hashes for the registry, prediction-market mapping, three rule master tables, Base news facts and BLS initial-release data. It verifies 367,373 unique tokens and dates the two public records independently of the calendar. The verifier accepts a CSV or CSV.GZ. Within the 48-hour interval [8 October 13:48, 10 October 13:48) UTC, it checks six counts from the registry. The entire minute of the first Base notice belongs to the second 24 hours for this descriptive count. The six cells contain 110,871 launches. There are 8,640 possible platform-minutes across the verified registry window. An observed minute can have zero creations. Trade outcomes require separate evidence of coverage.
 
 The calendar lists half-open UTC boundaries, display dates and a source for each row in `calendar_inputs.csv`. News selection intervals document which dates the curators searched. Macroeconomic observation months, publication timestamps and the protocol versions in force have different meanings. [Frozen source revision](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) · [Base status notice](https://status.base.org/incidents/3sryt3zgjxxk) · [US Bureau of Labor Statistics first release](https://www.bls.gov/news.release/archives/cpi_10142026.htm)
+
+
+</details>

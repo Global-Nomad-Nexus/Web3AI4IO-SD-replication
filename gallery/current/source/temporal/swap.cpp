@@ -1,6 +1,7 @@
 // Replicated, degree-preserving perturbation of the *binary* address × hour graph.
 // g++ -O3 -fopenmp -std=c++17 swap.cpp -o swap
-// ./swap cache.csv > rewired.csv
+// ./swap cache.csv [week|within] [30|60|120]
+#include <string>
 #include <array>
 #include <bitset>
 #include <vector>
@@ -10,26 +11,27 @@
 #include <algorithm>
 #include <cassert>
 using namespace std;
-using Mask=bitset<168>;
+int bin_minutes=60, slots=168, daily=24;
+using Mask=bitset<336>;
 struct Network{
  vector<pair<int,int>> e;
  vector<Mask> mask;
  vector<int> deg;
- array<int,168> col{};
+ array<int,336> col{};
  int maxk;
  void add(int a,int b){
    if(a>=int(mask.size())) {mask.resize(a+1);deg.resize(a+1);}
    if(!mask[a][b]){e.emplace_back(a,b);mask[a][b]=1;deg[a]++;col[b]++;}
  }
  void check(){
-   vector<int> rows(deg.size());array<int,168> cols{};
+   vector<int> rows(deg.size());array<int,336> cols{};
    for(auto [a,h]:e){assert(mask[a][h]);rows[a]++;cols[h]++;}
    assert(rows==deg&&cols==col);
    for(int a=0;a<int(deg.size());++a)assert(mask[a].count()==(size_t)deg[a]);
  }
  void bound(){
    maxk=0;
-   for(int k=1;k<=168;k++){
+   for(int k=1;k<=slots;k++){
      if(count_if(deg.begin(),deg.end(),[k](int d){return d>=k;})<k)break;
      if(count_if(col.begin(),col.end(),[k](int d){return d>=k;})<k)break;
      maxk=k;
@@ -41,13 +43,13 @@ struct Network{
       for(int i=0;i<(int)deg.size();i++)if(deg[i]>=k)possible.push_back(i);
       Mask cols; cols.set();
       while(true){
-        vector<int> keep;array<int,168> b{};
+        vector<int> keep;array<int,336> b{};
         for(int a:possible)if((mask[a]&cols).count()>=(size_t)k){
           keep.push_back(a);
-          for(int i=0;i<168;i++)b[i]+=mask[a][i];
+          for(int i=0;i<slots;i++)b[i]+=mask[a][i];
         }
         if((int)keep.size()<k)break;
-        Mask nxt;for(int i=0;i<168;i++)if(cols[i]&&b[i]>=k)nxt.set(i);
+        Mask nxt;for(int i=0;i<slots;i++)if(cols[i]&&b[i]>=k)nxt.set(i);
         if((int)nxt.count()<k)break;
         if(nxt==cols)return {k,(int)keep.size()};
         cols=nxt;possible.swap(keep);
@@ -57,10 +59,18 @@ struct Network{
  }
 };
 int main(int argc, char**argv){
- assert(argc==2||argc==3); bool within=argc==3;FILE*in=fopen(argv[1],"r");assert(in);
+ assert(argc>=2&&argc<=4);
+ const string kind=argc>=3?argv[2]:"week";
+ assert(kind=="within"||kind=="week");
+ const bool within=kind=="within";
+ if(argc==4)bin_minutes=stoi(argv[3]);
+ assert(bin_minutes==30||bin_minutes==60||bin_minutes==120);
+ daily=1440/bin_minutes;
+ slots=7*daily;
+ FILE*in=fopen(argv[1],"r");assert(in);
  array<Network,3> data;
  int p,a,t,v;
- while(fscanf(in,"%d,%d,%d,%d",&p,&a,&t,&v)==4)data[p].add(a,t/60);
+ while(fscanf(in,"%d,%d,%d,%d",&p,&a,&t,&v)==4)data[p].add(a,t/bin_minutes);
  fclose(in);
  cout<<"platform,replicate,proposals_per_edge,successful_swaps,k,core_addresses\n";
  for(int p=0;p<3;p++){
@@ -74,13 +84,13 @@ int main(int argc, char**argv){
      array<vector<int>,7> groups;
      vector<array<int,7>> activity(s.deg.size());
      if(within) for(int i=0;i<(int)s.e.size();i++){
-       auto [aa,hh]=s.e[i];groups[hh/24].push_back(i);activity[aa][hh/24]++;
+       auto [aa,hh]=s.e[i];groups[hh/daily].push_back(i);activity[aa][hh/daily]++;
      }
      int done=0,steps=0,kidx=0;
      for(int depth: {5,20}){
        for(;steps<depth*(int)s.e.size();++steps){
          auto&u=s.e[idx(gen)];
-         auto&pool=groups[u.second/24];
+         auto&pool=groups[u.second/daily];
          int which=within ? pool[uniform_int_distribution<int>(0,(int)pool.size()-1)(gen)] : idx(gen);
          auto&w=s.e[which];
          int a1=u.first,a2=w.first,h1=u.second,h2=w.second;
@@ -92,7 +102,7 @@ int main(int argc, char**argv){
        s.check();
        if(within){
          auto current=activity;
-         for(auto [ad,hr]:s.e)current[ad][hr/24]--;
+         for(auto [ad,hr]:s.e)current[ad][hr/daily]--;
          for(auto &r:current)for(auto val:r)assert(val==0);
        }
        auto [k,c]=s.peel();res[rep][kidx++]={done,k,c};

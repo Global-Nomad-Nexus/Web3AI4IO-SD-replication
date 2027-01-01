@@ -37,7 +37,7 @@ def compute(cache,ref,output):
             valid(g,km,h)
             if step==60: base=a
             span=sum(w[i]for i in a)
-            scales.append(dict(minutes=step,k=km,addresses=len(a),time_bins=len(b),links=h.size(),active_bins=len(g)-len(ids),share=span/float(part[:,2].sum()),jaccard_hour=len(a&base)/len(a|base),core_intersection=len(a&base),daily=[sum(r[i]for i in a)/sum(r.values()) for r in edges]))
+            scales.append(dict(minutes=step,two_core=sum(n for idx,n in cnt.items() if idx>=2),k=km,addresses=len(a),time_bins=len(b),links=h.size(),active_bins=len(g)-len(ids),share=span/float(part[:,2].sum()),jaccard_hour=len(a&base)/len(a|base),core_intersection=len(a&base),daily=[sum(r[i]for i in a)/sum(r.values()) for r in edges]))
             kdata[step]=g,k,km,h,cnt,a,b,w
         g,k,km,h,cnt,a,b,w=kdata[60]
         hour_map=sorted(["".join("1" if (-j-1) in g[ad] else "0" for j in range(168)) for ad in a],reverse=True)

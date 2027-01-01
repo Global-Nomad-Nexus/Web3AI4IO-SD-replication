@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-labelledby="title desc"><title id="title">Who sustains new markets?</title><desc id="desc">Three token launch platforms ranked by average overlap of active addresses on adjacent dates and the weekly share issued by addresses active every day. Four.meme ranks first on the former and last on the latter.</desc><rect width="1000" height="340" rx="15" fill="#10273F"/>
+<text x="35" y="49" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="17" text-anchor="start" letter-spacing="1.1" fill="#4BE2CB">WEB3AI4IO    /    OPEN RESEARCH</text>
+<text x="35" y="127" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="55" text-anchor="start" letter-spacing="0" fill="#F8FBFF">Who sustains</text>
+<text x="35" y="187" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="55" text-anchor="start" letter-spacing="0" fill="#F8FBFF">new markets?</text>
+<text x="35" y="254" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="21" text-anchor="start" letter-spacing="0" fill="#C0D6E8">367,373 launches across three chains</text>
+<text x="35" y="287" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" font-size="19" text-anchor="start" letter-spacing="0" fill="#C0D6E8">8–14 October 2026   /   UTC</text>
+<path d="M458 37L458 303" fill="none" stroke="#39546A" stroke-width="1" stroke-linecap="round"/>
+<text x="494" y="57" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#F8FBFF">Adjacent-day</text>
+<text x="494" y="81" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#F8FBFF">overlap</text>
+<text x="966" y="57" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#F8FBFF">Launch share of addresses</text>
+<text x="966" y="81" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#F8FBFF">active every day</text>
+<path d="M711 278L868 204" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
+<path d="M711 278L868 204" fill="none" stroke="#4BE2CB" stroke-width="3" stroke-linecap="round"/>
+<circle cx="711" cy="278" r="6" fill="#4BE2CB"/>
+<circle cx="868" cy="204" r="6" fill="#4BE2CB"/>
+<text x="494" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#4BE2CB">Pump.fun</text>
+<text x="696" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#4BE2CB">5.8%</text>
+<text x="966" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#4BE2CB">15.2%</text>
+<path d="M711 204L868 130" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
+<path d="M711 204L868 130" fill="none" stroke="#C5ADFF" stroke-width="3" stroke-linecap="round"/>
+<rect x="705.5" y="198.5" width="11" height="11" rx="1" fill="#C5ADFF"/>
+<rect x="862.5" y="124.5" width="11" height="11" rx="1" fill="#C5ADFF"/>
+<text x="494" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#C5ADFF">Clanker</text>
+<text x="696" y="211.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#C5ADFF">14.3%</text>
+<text x="966" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#C5ADFF">57.3%</text>
+<path d="M711 130L868 278" fill="none" stroke="#10273F" stroke-width="8" stroke-linecap="round"/>
+<path d="M711 130L868 278" fill="none" stroke="#FFB84D" stroke-width="3" stroke-linecap="round"/>
+<path d="M704 136l7 -13 7 13Z" fill="#FFB84D"/>
+<path d="M861 284l7 -13 7 13Z" fill="#FFB84D"/>
+<text x="494" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="start" letter-spacing="0" fill="#FFB84D">Four.meme</text>
+<text x="696" y="137.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#FFB84D">23.4%</text>
+<text x="966" y="285.0" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="20" text-anchor="end" letter-spacing="0" fill="#FFB84D">4.4%</text>
+</svg>

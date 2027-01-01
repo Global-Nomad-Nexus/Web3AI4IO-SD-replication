@@ -5,6 +5,7 @@ from math import pi,sin,cos,atan2,hypot,log2,sqrt,ceil,floor
 from xml.sax.saxutils import escape
 from collections import Counter
 import pymupdf as fitz
+import normalise
 BASE=Path(__file__).resolve().parent
 OUT=BASE/'art';OUT.mkdir(exist_ok=True)
 data=json.loads((BASE/'sample.json').read_text())
@@ -17,12 +18,12 @@ def fmt(v):return f"{v:.2f}".rstrip('0').rstrip('.')
 def xy(x,y):return fmt(x)+','+fmt(y)
 class Page:
  def __init__(self,stem,height,title):
-    self.stem=stem;self.h=height
+    self.offset=0;self.stem=stem;self.h=height
     self.s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="540pt" height="{height*.6:g}pt" viewBox="0 0 900 {height}"><title>{escape(title)}</title>']
     self.parts=[];self.x=0;self.y=0
     self.rect(0,0,W,height,white)
  def start(self,id,rx=0,ry=0):
-    self.x=rx;self.y=ry;self.s.append(f'<g id="{id}" transform="translate({rx},{ry})">')
+    ry+=self.offset;self.x=rx;self.y=ry;self.s.append(f'<g id="{id}" transform="translate({rx},{ry})">')
  def end(self):self.s.append('</g>');self.x=0;self.y=0
  def line(self,x,y,X,Y,c=grid,w=1,dash=''):
     self.path('M'+xy(x,y)+' L'+xy(X,Y),c,w,dash=dash)
@@ -130,8 +131,11 @@ def headline(p,id,title,right):
     p.txt(20,62,title,27,navy,True)
     p.end()
 def main():
-    p=Page('Core-and-concentration',824,'A weekly core and daily concentration of token issuance')
-    headline(p,'5a3    /    NETWORK SCIENCE','Which addresses form the core of issuance?','8–14 OCTOBER 2026    /    UTC')
+    p=Page('Core-and-concentration',864,'A weekly core and daily concentration of token issuance')
+    rows=normalise.compute()
+    normalise.save(rows,OUT/'comparison.csv')
+    hourly=[r for r in rows if r['shuffle']=='week' and r['minutes']==60 and r['steps_per_edge']==20]
+    headline(p,'5e    /    NETWORK SCIENCE','Which addresses form the core of issuance?','8–14 OCTOBER 2026    /    UTC')
     p.txt(20,86,'Across 367,373 launches, each address links once to every UTC hour in which it issued at least one token.',14.5,mid)
     for j,x in enumerate([158,450,742]):
         d=data[j];c=colors[j];dc=deep[j]
@@ -145,9 +149,21 @@ def main():
         p.end()
         net(p,d,j,x,287)
         p.start('network-summary-'+str(j),x,0)
-        p.txt(0,433,f"{d['n_core']} core addresses",16.5,dc,True,'middle')
+        p.txt(0,433,f"{d['n_core']} core addresses  ·  {d['n_core']/d['n']:.2%}",16.5,dc,True,'middle')
         p.txt(0,452,f"{d['core_issue_share']:.1%} of weekly launches",14,text,False,'middle')
         p.end()
+        row=hourly[j]
+        assert row['platform']==d['name']
+        p.start('ratio-'+str(j),x,0)
+        p.txt(-136,476,f"2-core   {row['two_core_fraction']:.1%}",14,navy,True)
+        p.txt(-25,476,'Depth',13.7,mid)
+        p.line(21,471,84,471,grid,3.5)
+        p.line(52.5,464,52.5,478,navy,1.4)
+        p.mark(52.5+105*(row['ratio']-1),471,j,5)
+        p.txt(136,476,f"{row['ratio']:.3f}×",14.2,dc,True,'end')
+        p.end()
+    p.txt(450,498,'2-core shows the share of addresses retained at k = 2. Depth compares maximum k with the mean of 99 rewired networks (tick = 1).',13.35,mid,False,'middle')
+    p.offset=40
     p.start('key')
     p.line(20,466,880,466)
     p.rect(20,478,13,13,navy,r=2.5);p.txt(41,489,'October date',13,navy,True)
@@ -188,9 +204,9 @@ def main():
             p.txt(tx,689,f'{values[i]:.0f}' if j==1 else f'{values[i]:.1f}',12.85,dc,True,'middle')
             p.txt(tx,756,str(8+i),12.7,mid,False,'middle')
         p.end()
-    p.line(20,769,880,769)
-    p.txt(20,786,'Repeatedly remove addresses and hours with fewer than k links. The highest k that leaves any links defines the weekly core.',13,mid)
-    p.txt(20,803,'HHI = 10,000 × the sum of squared daily launch shares by address. Addresses record protocol roles, which can be shared.',13,mid)
+    p.line(20,809,880,809)
+    p.txt(20,826,'Repeatedly remove addresses and hours with fewer than k links. The highest k that leaves any links defines the weekly core.',13,mid)
+    p.txt(20,843,'HHI = 10,000 × the sum of squared daily launch shares by address. Addresses record protocol roles, which can be shared.',13,mid)
     p.finish()
 if __name__=='__main__':main()
 

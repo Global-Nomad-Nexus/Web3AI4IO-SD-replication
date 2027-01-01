@@ -3,7 +3,7 @@ def explorer():
     from html import escape
     tpl="""<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>三平台的发行核心 | Figure 5a3</title>
+<title>三平台的发行核心 | Figure 5e</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#152d48;font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1170px;margin:0 auto;background:white;min-height:100vh}
 nav{background:white;position:sticky;top:0;z-index:5;padding:12px 2.2% 8px;border-bottom:1px solid #d3dfe8}header,#dlist,#mode,#toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}h1{font-size:19px;margin:0 0 0 1px;letter-spacing:-.25px}header{justify-content:space-between;margin-bottom:10px}
@@ -69,6 +69,6 @@ q('#network').onclick=()=>select(false);q('#time').onclick=()=>select(true);docu
 </script></html>"""
     trimmed=[{k:v for k,v in x.items() if k in ('n','name','core_issues','launches','daily','n_core')}for x in data]
     page=tpl.replace('__ONE__',(OUT/'Core-and-concentration.svg').read_text()).replace('__TWO__',(OUT/'Core-through-time.svg').read_text()).replace('__STATS__',json.dumps(trimmed))
-    (OUT/'Web3AI4IO-5a3-Explorer.html').write_text(page)
+    (OUT/'Web3AI4IO-5e-Explorer.html').write_text(page)
 if __name__=='__main__':explorer()
 

@@ -4,8 +4,8 @@ from visual import *
 import intervals, shutil, tempfile, subprocess, sys
 
 def clock(out):
-    p=Panel(out,'5a1',FULL,102)
-    p.title('a1','Measurement  /  What was public at launch?','Observation windows  ·  UTC',TEAL)
+    p=Panel(out,'6a',FULL,102)
+    heading(p,'a','Measurement     /     What was public at launch?','Observation windows  ·  UTC')
     rows=records('calendar_inputs.csv')
     date=lambda t:datetime.fromisoformat(t.replace('Z','+00:00')).timestamp()/86400
     start=date(rows[0]['start_utc'])
@@ -53,70 +53,96 @@ def clock(out):
     p.txt(467,97,f'{total2:,} launches',7.9,TEXT,False,'right')
     p.finish()
 
+def heading(p,letter,field,tag,col=TEAL):
+    p.rule(.6,0,p.w,col,1.15)
+    p.txt(0,12,letter,10.8,col,True)
+    p.txt(13,12,field,9.5,INK,True)
+    p.txt(p.w,12,tag,7.75,col,True,'right')
+
 def measure(out):
     d=data('measures.json')
-    p=Panel(out,'5a2',FULL,100)
-    p.title('a2','Measurement  /  What can five disciplines learn from the same launches?','Observed',TEAL)
-    for x in [84,160,253,386]:p.line([(x,20),(x,87.5 if x==386 else 98)],GRID,.65)
-    for x,t in [(0,'Computer science'),(90,'Economics'),(166,'Finance'),(259,'Behavioural science'),(392,'Network science')]:
-        p.txt(x,26,t,8.35,INK,True)
-    for x,t in [(0,'Metadata by age'),(90,'Platform HHI'),(166,'Volatility (%)')]:
-        p.txt(x,38,t,7.95,SUB,True)
+    p=Panel(out,'5a',HALF,84)
+    heading(p,'a','Computer science','Metadata  /  Pump.fun')
+    p.txt(0,24,'How soon could a reader retrieve token details?',8.35,INK,True)
     z=[r for r in intervals.read('token_age') if r['checkpoint']=='T0']
     assert len(z)==4668
     for j,t in enumerate([15,30,60,300]):
-        y=48+11.3*j
-        v=sum(r['state']=='observed' and float(r['actual_age_s'])<=t for r in z)/len(z)
-        p.txt(20,y+2.4,f'{t} s',7.8,TEXT,False,'right')
-        p.rule(y,24,49,SOFT,4.1)
-        p.rule(y,24,24+25*v,TEAL,4.1)
-        p.txt(79,y+2.5,f'{100*v:.1f}%',7.9,INK,True,'right')
-    p.txt(0,96,'4,668 T0 checks',7.8,SUB)
+        y=34+10.6*j
+        n=sum(r['state']=='observed' and float(r['actual_age_s'])<=t for r in z)
+        v=n/len(z)
+        p.txt(22,y+2.45,f'{t} s',7.9,TEXT,False,'right')
+        p.rule(y,28,142,SOFT,4.9)
+        p.rule(y,28,28+114*v,TEAL,4.9)
+        p.txt(181,y+2.45,f'{n:,}',8,TEXT,False,'right')
+        p.txt(225,y+2.45,f'{100*v:.1f}%',8.1,INK,True,'right')
+    p.txt(0,81,'Valid first responses by age  ·  4,668 initial checks',7.85,SUB)
+    p.finish()
+    p=Panel(out,'5b',HALF,84)
+    heading(p,'b','Economics','Issuance concentration',BLUE)
+    p.txt(0,24,'How concentrated was entry?',8.35,INK,True)
     shares=lambda n:sum((v/sum(n.values()))**2 for v in n.values())
     days=[shares(n) for n in d['launches_by_day'].values()]
     total=shares({k:v['launches'] for k,v in d['creator_addresses'].items()})
     assert abs(total-.816688)<.000001
-    x=lambda j:108+j*7.6
-    y=lambda v:74-(v-.70)*148
+    x=lambda j:21+j*14
+    y=lambda v:61-(v-.70)*137
     for tick in [.70,.80,.90]:
-        p.txt(105,y(tick)+2.5,f'{tick:.2f}',7.8,SUB,False,'right')
-        p.rule(y(tick),108,154)
+        p.txt(18,y(tick)+2.5,f'{tick:.2f}',7.8,SUB,False,'right')
+        p.rule(y(tick),21,105)
     pts=[(x(j),y(v)) for j,v in enumerate(days)]
     p.line(pts,BLUE,1.15)
-    for point in pts:p.dot(*point,1.8,BLUE)
-    for j in (0,3,6):p.txt(x(j),85,str(8+j),7.8,SUB,False,'center')
-    p.txt(90,96,f'Week  {total:.3f}',7.85,INK,True)
-    x=lambda j:181+j*10.65
-    y=lambda v:74-5.73*v
-    for tick in [0,2.5,5]:
-        p.rule(y(tick),181,246)
-        p.txt(178,y(tick)+2.35,f'{tick:g}',7.8,SUB,False,'right')
-    for j in [0,3,6]:p.txt(x(j),85,str(8+j),7.8,SUB,False,'center')
-    for i,(k,(_,_,col,sh)) in enumerate(zip(['SOL/USDT','ETH/USDC','BNB/USDC'],CHAIN)):
-        pts=[(x(j),y(v)) for j,v in enumerate(d['daily_realised_volatility_pct'][k].values())]
-        p.line(pts,col,1.05)
-        for pt in pts:p.point(*pt,sh,col,1.85)
-        p.marker_label(164+i*29.7,96,k.split('/')[0],col,sh,7.8)
+    for point in pts:p.dot(*point,1.85,BLUE)
+    for j in (0,3,6):p.txt(x(j),71,str(8+j),7.8,SUB,False,'center')
+    p.txt(0,81,f'Platform HHI  ·  week {total:.3f}',7.85,INK,True)
+    p.txt(119,34,'Top 1% of addresses',7.9,SUB,True)
+    stats={r['platform']:r for r in intervals.read('creator_indices') if r['window']=='week'}
+    for i,(name,_,col,sh) in enumerate(CHAIN):
+        row=stats[PLATFORMS[i]]
+        pos=45+11.7*i
+        p.marker_label(119,pos,name,col,sh,7.85)
+        p.txt(225,pos,f"{int(row['top1_volume'])/int(row['launches']):.1%}",8.05,INK,True,'right')
+    p.txt(119,81,'Share of weekly launches',7.85,SUB)
+    p.finish()
+    p=Panel(out,'5c',HALF,84)
+    heading(p,'c','Behavioural science','Repeat activity',PLUM)
+    p.txt(0,24,'How often did the same addresses return?',8.35,INK,True)
     stats={r['platform']:r for r in intervals.read('participation')}
-    p.txt(259,39,'Platform',7.9,SUB,True)
-    for x0,lab in [(344,'1 launch'),(382,'2+ days'),(428,'Overlap'),(467,'Output')]:
-        p.txt(x0,39,lab,7.85,SUB,True,'right')
+    for x0,lab in [(98,'1 issue'),(138,'2+ days'),(180,'Overlap'),(225,'Output')]:
+        p.txt(x0,36,lab,7.9,SUB,True,'right')
     for j,(name,_,col,sh) in enumerate(CHAIN):
         n=d['creator_addresses'][PLATFORMS[j]]
         rec=stats[PLATFORMS[j]]
-        pos=51+j*14.5
-        p.marker_label(259,pos+2.6,name,col,sh,7.9)
-        for x0,ratio in [(344,n['one_launch']/n['addresses']),(382,int(rec['active_multiple_days'])/int(rec['active_any_day'])),(428,float(rec['mean_jaccard'])),(467,float(rec['all_days_share']))]:
-            p.box(x0-33,pos-5.4,33,11.2,mix(col,.055+.35*ratio),r=1)
-            p.txt(x0-2,pos+2.7,f'{100*ratio:.1f}%',7.95,INK,True,'right')
-    p.txt(259,96,'Address shares',7.8,SUB)
-    p.txt(467,96,'Daily overlap  ·  Output share¹',7.85,SUB,False,'right')
+        pos=45+j*14.5
+        p.marker_label(0,pos+2.6,name,col,sh,7.85)
+        for x0,v in [(98,n['one_launch']/n['addresses']),(138,int(rec['active_multiple_days'])/int(rec['active_any_day'])),(180,float(rec['mean_jaccard'])),(225,float(rec['all_days_share']))]:
+            p.box(x0-37,pos-5.7,37,12.1,mix(col,.055+.35*v),r=1.4)
+            p.txt(x0-3,pos+2.9,f'{100*v:.1f}%',8,INK,True,'right')
+    p.finish()
+    p=Panel(out,'5d',HALF,84)
+    heading(p,'d','Finance','Reference markets',AMBER)
+    p.txt(0,24,'How volatile were prices during the launch week?',8.35,INK,True)
+    x=lambda j:17+j*21.3
+    y=lambda v:66-6.7*v
+    for tick in [0,2.5,5]:
+        p.rule(y(tick),17,145)
+        p.txt(14,y(tick)+2.35,f'{tick:g}',7.8,SUB,False,'right')
+    for j in range(7):p.txt(x(j),78,str(8+j),7.8,SUB,False,'center')
+    for i,(k,(_,_,col,sh)) in enumerate(zip(['SOL/USDT','ETH/USDC','BNB/USDC'],CHAIN)):
+        pts=[(x(j),y(v)) for j,v in enumerate(d['daily_realised_volatility_pct'][k].values())]
+        p.line(pts,col,1.05)
+        for pt in pts:p.point(*pt,sh,col,2.0)
+        p.marker_label(157,36+i*11,k,col,sh,7.8)
+    p.txt(157,69,'Daily volatility',7.9,SUB,True)
+    p.txt(157,79,'(%)  ·  October',7.8,SUB)
     p.finish()
 
 
 def language(out,g):
-    p=Panel(out,'5b',HALF,99)
-    p.title('b','Explanation  /  Are fees mentioned?','Text',TEAL)
+    p=Panel(out,'6b',HALF,143)
+    heading(p,'b','Explanation','Rule texts',PLUM)
+    p.txt(0,28,'What do platforms say about fees?',9.05,INK,True)
+    p.c.saveState()
+    p.c.translate(0,-15)
     p.txt(0,27,'Statements mentioning fees',7.85,SUB)
     p.txt(225,27,'Share',7.8,SUB,True,'right')
     for i,((name,row),(_,_,col,sh)) in enumerate(zip(g['fee_mentions'].items(),CHAIN)):
@@ -131,11 +157,17 @@ def language(out,g):
     for i in (0,20,40,60):
         x=62+i*86/60
         p.txt(x,94,f'{i}%',7.8,SUB,False,'center')
+    p.c.restoreState()
+    p.box(0,121,p.w,21,mix(PLUM,.065),r=2)
+    p.txt(5,134.5,'The text records disclosure. Payments need receipts.',7.9,TEXT,False,limit=p.w-8)
     p.finish()
 
 def network(out,g):
-    p=Panel(out,'5c',HALF,99)
-    p.title('c','Explanation  /  Which links overlap?','Links',TEAL)
+    p=Panel(out,'6c',HALF,143)
+    heading(p,'c','Explanation','Shared outcomes',PLUM)
+    p.txt(0,28,'Which forecasts span several chains?',9.05,INK,True)
+    p.c.saveState()
+    p.c.translate(0,-15)
     p.txt(0,27,'28 mappings',7.8,SUB,True)
     p.txt(225,27,'38 chain links',7.8,SUB,True,'right')
     groups=g['contextual_mappings']
@@ -161,11 +193,17 @@ def network(out,g):
     for j,(s,num) in enumerate(zip(['Solana','Base','BSC'],n)):
         p.box(174,right[j],4,unit*num,CHAIN[j][2])
         p.txt(183,right[j]+unit*num/2+2.5,s+'  '+str(num),7.8,INK,True)
+    p.c.restoreState()
+    p.box(0,121,p.w,21,mix(PLUM,.065),r=2)
+    p.txt(5,134.5,'Five shared outcomes contribute 15 links.',7.9,TEXT,False,limit=p.w-8)
     p.finish()
 
 def calibration(out,example):
-    p=Panel(out,'5d',HALF,122)
-    p.title('d','Prediction  /  Does the rate hold?','Pilot',TEAL)
+    p=Panel(out,'6d',HALF,165)
+    heading(p,'d','Prediction','Trading pilot',BLUE)
+    p.txt(0,28,'Do early trade rates predict later ones?',9.05,INK,True)
+    p.c.saveState()
+    p.c.translate(0,-15)
     p.txt(0,27,'Share with a trade in the launch transaction',7.8,SUB)
     X=lambda u:24+118*(u-.5)/.5
     Y=lambda u:94-60*(u-.5)/.5
@@ -187,12 +225,18 @@ def calibration(out,example):
     p.line([(151,79),(164,79)],SUB,.9,[3,2])
     p.txt(168,81.6,'Equality',7.8,TEXT)
     p.lines(151,98,['Vertical axis','Observed (%)','12–14 Oct'],7.8,SUB,leading=9.5)
+    p.c.restoreState()
+    p.box(0,143,p.w,21,mix(BLUE,.065),r=2)
+    p.txt(5,156.5,'40 early and 30 later launches per platform.',7.9,TEXT,False,limit=p.w-8)
     p.finish()
 
 def did(out,example):
-    p=Panel(out,'5e',HALF,122)
-    p.title('e','Causal inference / Did entry shift?','DiD design',TEAL)
-    p.txt(0,27,'Entry per 6 h  ·  no effect estimated',7.8,SUB)
+    p=Panel(out,'6e',HALF,165)
+    heading(p,'e','Causal inference','Event design',BLUE)
+    p.txt(0,28,'Did issuance change after the notice?',9.05,INK,True)
+    p.c.saveState()
+    p.c.translate(0,-15)
+    p.txt(0,27,'Launches per 6 h',7.8,SUB)
     vals=example['event_bins_6h']
     X=lambda j:21+18.4*j
     Y=lambda v:94-60*v/200
@@ -214,12 +258,18 @@ def did(out,example):
         p.txt(170,y0,name,7.8,INK,True)
     p.txt(225,27,'Prior mean = 100',7.8,SUB,False,'right')
     p.txt(85,118,'Hours from Base notice',7.8,TEXT,False,'center')
+    p.c.restoreState()
+    p.box(0,143,p.w,21,mix(BLUE,.065),r=2)
+    p.txt(5,156.5,'A causal claim needs a credible comparison.',7.9,TEXT,False,limit=p.w-8)
     p.finish()
 
 
 def rl(out):
-    p=Panel(out,'5f',FULL,77)
-    p.title('f','Optimisation  /  Which fee best serves participants?','Reinforcement learning design',TEAL)
+    p=Panel(out,'6f',FULL,116)
+    heading(p,'f','Optimisation','Reinforcement learning design',TEAL)
+    p.txt(0,28,'Can a fee policy encourage participation while limiting small-order costs?',9.05,INK,True)
+    p.c.saveState()
+    p.c.translate(0,-15)
     for x,icon,txt,note,col in [(0,'policy','Policy agent','Choose a permitted fee',PLUM),(333,'market','Market environment','Observe trades and costs',TEAL)]:
         p.box(x,24,135,39,mix(col,.075),r=3)
         p.semantic(icon,x+14,43.5,16,col)
@@ -230,6 +280,9 @@ def rl(out):
     p.arrow([(330,51),(137,51)],TEAL,1.25)
     p.txt(234,63,'Next state and reward',8,INK,True,'center')
     p.txt(234,73,'Next interval’s liquidity and the chosen measure of participation',7.8,SUB,False,'center')
+    p.c.restoreState()
+    p.box(0,94,p.w,21,mix(TEAL,.065),r=2)
+    p.txt(5,107.5,'Evaluation requires records of fee choices and outcomes or a validated market simulator.',7.9,TEXT,False,limit=p.w-8)
     p.finish()
 
 def networks(out):
@@ -243,13 +296,13 @@ def networks(out):
         for script in ['design','timing','assemble','explorer']:
             subprocess.run([sys.executable,str(scratch/(script+'.py'))],check=True,cwd=scratch)
         work=scratch/'art'
-        for name,component in [('Core-and-concentration','5a3'),('Core-through-time','A2-core')]:
+        for name,component in [('Core-and-concentration','5e'),('Core-through-time','A2-core')]:
             for ext in ['.pdf','.svg']:
                 shutil.copyfile(work/(name+ext),out/'panels'/(component+ext))
         dest=out/'network'
         shutil.copytree(work,dest,dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.png'))
         assert len(list((dest/'panels').glob('*.svg')))==23
-        for item in ['rewired.csv','within.csv','dictionary.csv']:
+        for item in ['rewired.csv','within.csv','dictionary.csv','rewired30.csv','rewired120.csv','within30.csv','within120.csv']:
             shutil.copyfile(src/item,dest/item)
 
 def assemble_sheet(out,stem,parts):
@@ -257,7 +310,7 @@ def assemble_sheet(out,stem,parts):
     for name,x,y,width in parts:
         with pdf.open(out/'panels'/(name+'.pdf')) as doc:
             height=doc[0].rect.height*width/doc[0].rect.width
-        assert x>=0 and x+width<=504 and all(y>=p[2]+p[4] for p in entries)
+        assert x>=0 and x+width<=504 and all(y>=p[2]+p[4] or x>=p[1]+p[3] or x+width<=p[1] for p in entries)
         entries.append((name,x,y,width,height))
     board=out/'layouts'/(stem+'.drawio')
     layout(out/'panels',(504,y+height),entries,board)
@@ -270,6 +323,6 @@ def build(out):
     evidence=data('gallery-extension.json')
     clock(out);measure(out);networks(out);language(out,g);network(out,g)
     calibration(out,evidence);did(out,evidence);rl(out)
-    assemble_sheet(out,'fig_reuse_gallery',[('5a1',18,0,468),('5a2',18,104,468),('5a3',0,205,504)])
-    place(out,'fig_inquiry_examples',[('5b',0,0),('5c',242,0),('5d',0,101),('5e',242,101),('5f',0,226)])
+    assemble_sheet(out,'fig_reuse_gallery',[('5a',12,0,231),('5b',261,0,231),('5c',12,90,231),('5d',261,90,231),('5e',0,180,504)])
+    assemble_sheet(out,'fig_inquiry_examples',[('6a',0,0,504),('6b',0,125,243),('6c',261,125,243),('6d',0,293,243),('6e',261,293,243),('6f',0,485,504)])
     assemble_sheet(out,'fig_core_timing',[('A2-core',0,0,504)])

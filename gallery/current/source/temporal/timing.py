@@ -77,7 +77,7 @@ def draw():
     p.txt(20,851,'Is the weekly core deeper than in rewired networks?',17.4,navy,True)
     p.txt(880,851,'Hourly links   ·   99 trials per comparison',13.3,mid,False,'end')
     p.txt(20,874,'Each trial holds fixed the number of active hours per address and the number of active addresses per hour.',13.5,mid)
-    p.txt(20,893,'The second comparison also fixes each address’s active hours per date. Ranges show the lowest and highest k across trials.',13.3,mid)
+    p.txt(20,893,'The second comparison also fixes each address’s active hours per date. Each row gives the range of k and observed k divided by the trial mean.',13.3,mid)
     checks=[]
     for fname in ['rewired.csv','within.csv']:
         trials=list(csv.DictReader((BASE/fname).open()))
@@ -89,7 +89,7 @@ def draw():
             yy=931+22*l
             if l:
                 a=checks[l-1][j];assert len(a)==99
-                msg=str(min(a))+'–'+str(max(a))
+                msg=f"{min(a)}–{max(a)}   /   {data[j]['k']/(sum(a)/len(a)):.3f}×"
             else:msg=str(data[j]['k'])
             p.txt(-135,yy,title,13.4,navy if not l else mid,not l)
             p.txt(135,yy,msg,14.3,deep[j] if not l else text,True,'end')

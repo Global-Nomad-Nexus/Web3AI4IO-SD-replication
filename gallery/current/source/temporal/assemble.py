@@ -9,7 +9,7 @@ base=Path(__file__).parent
 art=base/'art'
 svg='{http://www.w3.org/2000/svg}'
 E.register_namespace('',svg[1:-1])
-groups={'Core-and-concentration':{'net-':(156,260),'share-':(549,92),'hhi-':(674,89)},'Core-through-time':{'hourly-':(100,257),'daily-':(453,194),'bins-':(703,82),'reference-':(905,78)}}
+groups={'Core-and-concentration':{'net-':(156,260),'share-':(589,92),'hhi-':(714,89)},'Core-through-time':{'hourly-':(100,257),'daily-':(453,194),'bins-':(703,82),'reference-':(905,78)}}
 def pages():
  b=fitz.open()
  for name,bands in groups.items():
@@ -39,9 +39,9 @@ def pages():
     assert len(decoded_model(path).findall('root/object'))==len(figs)
     for o in decoded_model(path).findall('root/object'):
         assert base64.b64decode(o.find('mxCell').get('style').split('image=data:image/svg+xml,')[1].split(';')[0])==(pcs/(o.get('panel')+'.svg')).read_bytes()
- b.set_metadata({'title':'Figure 5a3 | Issuance networks and daily concentration','author':'Web3AI4IO'})
+ b.set_metadata({'title':'Figure 5e | Issuance networks and daily concentration','author':'Web3AI4IO'})
  b.set_toc([[1,'Weekly core and daily concentration',1],[1,'Hourly activity and daily core changes',2]])
- b.save(art/'Web3AI4IO-Figure-5a3.pdf',deflate=True,garbage=4)
+ b.save(art/'Web3AI4IO-Figure-5e.pdf',deflate=True,garbage=4)
  b.close()
  d=json.loads((base/'sample.json').read_text())
  for k in ['daily','sensitivity']:
