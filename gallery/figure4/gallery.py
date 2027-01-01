@@ -88,7 +88,7 @@ for i,(name,values,kinds) in enumerate(rows):
   x=edges[j+1]
   box(x,y-17,edges[j+2]-x-3,24,[white,pale,pale2][k])
   center((edges[j+2]+x-3)/2,y,v,13.9,k==1,[gray,green,gray][k],w=185)
-txt(6,221,'Nine of the 42 tables link prediction markets by scope and time. Panel b also uses separately verified trade events.',14,0,gray,w=810)
+txt(6,221,'Polymarket  ·  9 linkage tables align expectations at launch and daily. Separate trade checks inform panel b.',14,0,gray,w=810)
 
 # Use the same Matplotlib geometry for the press PDF and for each editable
 # diagrams.net shape. Each shape has its own local bounds and no raster fallback.

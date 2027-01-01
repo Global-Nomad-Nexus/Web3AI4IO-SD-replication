@@ -347,6 +347,34 @@ def test(browser, body, rows, hhi, zh, stats):
         stats["figures"] += 1
     click("#next")
     state(1, 0, 0)
+    if page.locator('#f6More').count():
+        click("#menu button[data-idx='5']")
+        for m in range(1,5):
+            click(f"#modes button[data-idx='{m}']")
+            if not page.locator("#f6Viz").is_visible():
+                click("#f6More summary")
+            require(page.locator("#f6Viz").is_visible(),"Figure 6 supplemental control")
+            require(page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),"Figure 6 overflow")
+            if m==1:
+                require(page.locator("#f6Viz .cloud b").first.inner_text()=="44","Fee count")
+            if m==2:
+                require("0.1092" in page.locator("#f6Viz").inner_text(),"Forecast MAE")
+            if m==3:
+                require([x.replace("−","-") for x in page.locator("#f6Viz .signed b").all_text_contents()]==["+15.94","-12.99","+8.02","+9.34"],"Event diagnostics")
+            if m==4:
+                cap=page.locator("#f6Cap")
+                require("0.15408" in page.locator("#capText").inner_text(),"90 percent coverage")
+                for key, val in [("Home","0.00364"),("End","0.19756")]:
+                    cap.press(key)
+                    require(val in page.locator("#capText").inner_text(),"Policy frontier endpoint")
+                stats["pareto"]+=1
+                for selector in ["#f6Order","#f6Trial"]:
+                    slider=page.locator(selector)
+                    slider.press("Home")
+                    require(page.locator("#f6Share0").inner_text()=="10.00%" if selector=="#f6Order" else "0/101" in page.locator("#f6Search").inner_text(),"Low endpoint")
+                    slider.press("End")
+                    require(page.locator("#f6Share0").inner_text()=="1.00%" if selector=="#f6Order" else "85/101" in page.locator("#f6Search").inner_text(),"High endpoint")
+            stats["inquiry_extensions"]+=1
     require(not errors, errors)
     ctx.close()
 

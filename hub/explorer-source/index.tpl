@@ -50,13 +50,54 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 #paper .ribbons:has([data-tip]:is(:hover,:focus-visible)) [data-tip]:not(:hover,:focus-visible){opacity:.35}
 .visual.printChart{min-height:410px}
 @media(max-width:755px){.visual.printChart{min-height:376px}.visual.printChart.double{min-height:466px}}
-</style></head><body>
+/* Native disclosure keeps the data views and their CSVs independently accessible. */
+#f6More{margin-bottom:13px;border:1px solid #b5d5ce;border-radius:12px;background:#fff}
+#f6More summary{display:flex;align-items:center;gap:16px;padding:11px 17px;font-size:15px;border-radius:12px;list-style:none;cursor:pointer;background:#e6f3ed;line-height:1.32}
+#f6More summary::-webkit-details-marker{display:none}
+#f6More summary:after{content:'+';color:var(--teal);margin-left:auto;font-size:21px;line-height:1}
+#f6More[open] summary{border-radius:12px 12px 0 0}
+#f6More[open] summary:after{content:'−'}
+#f6More summary:hover{background:#d9ede6}
+#f6More summary .eyebrow{white-space:nowrap}
+#f6Body{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,1.05fr);align-items:center;gap:25px;padding:18px 20px;font-size:14px}
+#f6Body p{color:#345466;line-height:1.5;margin-bottom:8px}
+#f6Body a{font-weight:600;font-size:13px}
+#f6Viz{min-width:0}
+#f6Viz caption{color:#345466;text-align:left;font-size:12px;padding-bottom:4px}
+#f6Viz table{font-size:13px}
+#f6Viz th{font-size:12px}
+#f6Viz th small{display:block;font-weight:400;color:#43616e;font-size:11px}
+#f6Viz td,#f6Viz th{padding:6px 4px}
+#f6Viz .best{color:#005e52;background:#e1f6ea;font-weight:700}
+#f6Viz .cloud{display:flex;align-items:baseline;justify-content:center;gap:7px 17px;flex-wrap:wrap;padding:13px 10px;border-radius:10px;line-height:1.05;background:#102d40}
+#f6Viz .cloud span{font-weight:600;white-space:nowrap}
+#f6Viz .cloud b{font-size:.66em;font-variant-numeric:tabular-nums;color:#eff9fa}
+#f6Viz .subtext{color:#3d596b;font-size:12.5px;padding-top:6px}
+#f6Viz .signed{display:grid;grid-template-columns:minmax(119px,1.15fr) 1fr 60px;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+#f6Viz .signed b{text-align:right;font-variant-numeric:tabular-nums}
+#f6Viz .track{position:relative;height:9px;border-radius:4px;background:#edf2f3}
+#f6Viz .track span{position:absolute;top:0;height:100%;border-radius:3px}
+#f6Viz .signed .track:after{content:'';position:absolute;left:50%;top:-4px;height:17px;border-left:1px solid #577082}
+#f6Viz .signed.placebo{margin-top:3px;padding-top:8px;border-top:1px dashed #adc0bc}
+#f6Viz .amount{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#f6Viz output{color:var(--teal);font-variant-numeric:tabular-nums}
+#f6Order{accent-color:var(--teal);width:100%;height:26px;margin:3px 0;cursor:pointer}
+#f6Order:focus-visible{outline:2px solid #bd5c00;outline-offset:3px}
+#f6Viz .feeLine{display:grid;grid-template-columns:minmax(86px,1fr) minmax(50px,1.5fr) 56px 91px;align-items:center;gap:6px;font-size:13px;padding:4px 0}
+#f6Viz .feeLine b,#f6Viz .feeLine output{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:880px){#f6Body{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}#f6More summary{padding:11px 13px;font-size:14px;gap:10px}}
+@media(max-width:450px){#f6Body{padding:11px 10px;font-size:13px}#f6More summary .eyebrow{font-size:10px;letter-spacing:.3px}#f6Viz .feeLine{grid-template-columns:76px minmax(25px,1fr) 47px 82px;font-size:12px;gap:3px}#f6Viz .signed{gap:5px;font-size:12px}#f6Viz table{font-size:12px}#f6Viz th{font-size:11px}#f6Viz td,#f6Viz th{padding:6px 1px}#f6Viz .cloud{gap:7px 11px;padding:12px 5px}}
+#f6Trial{width:100%;margin:9px 0;accent-color:#087c70}#f6Search{font-size:13px;font-weight:600;color:#26535a}</style></head><body>
 <div class="shell">
 <header class="bar"><div class="logo"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#0c3846" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#008171" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></div>
 <div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data">Dataset ↗</a><button id="lang">中文</button></div></header>
 <section class="hero split"><div><div class="super" id="super"></div><h1 id="question"></h1></div><div class="meta" id="meta"></div></section>
 <nav class="menu" id="menu" aria-label="Figures"></nav>
 <div class="sub" id="modes"></div>
+<details id="f6More" hidden>
+ <summary><span id="f6Code" class="eyebrow"></span><span id="f6Title"></span></summary>
+ <div id="f6Body"><div id="f6Viz"></div><div><div id="f6Explain"></div><a id="f6Link" rel="noopener" target="_blank"></a></div></div>
+</details>
 <main class="panel">
  <section class="stage"><div class="tools"><span id="axis" class="eyebrow"></span><div class="group"><button id="paperBtn" aria-controls="paper" aria-pressed="false" hidden>Paper view</button><button id="flat">2D</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
  <div class="visual"><canvas id="plot" tabindex="0" role="img" aria-label="Data plot, arrow keys to rotate"></canvas><div id="paper" hidden></div><div id="bubble" role="tooltip"></div></div>

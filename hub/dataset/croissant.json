@@ -380,6 +380,42 @@
       "encodingFormat": "text/csv",
       "sha256": "4a593482df9f9ac6405370d8d6c9c2bdb9ff4fda2582dcd0737979211a2311f9",
       "description": "Product guide records"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file-source-to-products",
+      "name": "metadata/source_to_products.csv",
+      "contentUrl": "metadata/source_to_products.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "3268273a70bc73a189dfc3db2f2d16134703d7ce5536f6a6e4800ceacda95d70",
+      "description": "Source to products records"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file-token-age-context",
+      "name": "companions/token_age_context.csv",
+      "contentUrl": "companions/token_age_context.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "7b98ab7ad062675a499169e088b68bf2d7728a7f84c655c493293df316fe732f",
+      "description": "Token age context records"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file-temporal-networks-context",
+      "name": "companions/temporal_hours_context.csv",
+      "contentUrl": "companions/temporal_hours_context.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "fed209c88e2c1d739fff5ad2d0f4d99aa585520414365e7e19e769118e2f40f9",
+      "description": "Temporal networks context records"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "file-calendar-event-context",
+      "name": "companions/calendar_event_context.csv",
+      "contentUrl": "companions/calendar_event_context.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "ad8ac8d7b311a36d425dc7defc6ab07dcf776aff1f4636d4050ba6d55d705997",
+      "description": "Calendar event context records"
     }
   ],
   "recordSet": [
@@ -5461,6 +5497,1939 @@
         }
       ],
       "description": "Product guide records"
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "source-to-products",
+      "name": "source-to-products",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f0",
+          "name": "layer",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "layer"
+            }
+          },
+          "description": "Layer"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f1",
+          "name": "group",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "group"
+            }
+          },
+          "description": "Group"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f2",
+          "name": "component",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "component"
+            }
+          },
+          "description": "Component"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f3",
+          "name": "scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "scope"
+            }
+          },
+          "description": "Scope"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f4",
+          "name": "table",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "table"
+            }
+          },
+          "description": "Table"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f5",
+          "name": "rows",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "rows"
+            }
+          },
+          "description": "Rows"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f6",
+          "name": "fields",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "fields"
+            }
+          },
+          "description": "Fields"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f7",
+          "name": "native_grain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "native_grain"
+            }
+          },
+          "description": "Native grain"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f8",
+          "name": "frequency",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "frequency"
+            }
+          },
+          "description": "Frequency"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f9",
+          "name": "sample_scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "sample_scope"
+            }
+          },
+          "description": "Sample scope"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f10",
+          "name": "token_age_panel_role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "token_age_panel_role"
+            }
+          },
+          "description": "Token age panel role"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f11",
+          "name": "token_age_panel",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "token_age_panel"
+            }
+          },
+          "description": "Token age panel"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f12",
+          "name": "temporal_networks_role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "temporal_networks_role"
+            }
+          },
+          "description": "Temporal networks role"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f13",
+          "name": "temporal_networks",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "temporal_networks"
+            }
+          },
+          "description": "Temporal networks"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f14",
+          "name": "calendar_event_panel_role",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "calendar_event_panel_role"
+            }
+          },
+          "description": "Calendar event panel role"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f15",
+          "name": "calendar_event_panel",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "calendar_event_panel"
+            }
+          },
+          "description": "Calendar event panel"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f16",
+          "name": "access",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "access"
+            }
+          },
+          "description": "Access"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f17",
+          "name": "distribution",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "distribution"
+            }
+          },
+          "description": "Distribution"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f18",
+          "name": "decision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "decision"
+            }
+          },
+          "description": "Decision"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f19",
+          "name": "included_path",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "included_path"
+            }
+          },
+          "description": "Included path"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f20",
+          "name": "config",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "config"
+            }
+          },
+          "description": "Config"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "source-to-products/f21",
+          "name": "source_revision",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-source-to-products"
+            },
+            "extract": {
+              "column": "source_revision"
+            }
+          },
+          "description": "Source revision"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "token-age-context",
+      "name": "token-age-context",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f0",
+          "name": "chain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "chain"
+            }
+          },
+          "description": "Chain"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f1",
+          "name": "platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          },
+          "description": "Platform"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f2",
+          "name": "series_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "series_id"
+            }
+          },
+          "description": "Series id"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f3",
+          "name": "age_h",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "age_h"
+            }
+          },
+          "description": "Age h"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f4",
+          "name": "creation_trade",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "creation_trade"
+            }
+          },
+          "description": "Creation trade"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f5",
+          "name": "active",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "active"
+            }
+          },
+          "description": "Active"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f6",
+          "name": "active_ex_creation",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "active_ex_creation"
+            }
+          },
+          "description": "Active ex creation"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f7",
+          "name": "event_count_scope",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "event_count_scope"
+            }
+          },
+          "description": "Event count scope"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f8",
+          "name": "context_at_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "context_at_utc"
+            }
+          },
+          "description": "Context at utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f9",
+          "name": "l2_retro_start_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_start_utc"
+            }
+          },
+          "description": "L2 retro start utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f10",
+          "name": "l2_retro_end_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_end_utc"
+            }
+          },
+          "description": "L2 retro end utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f11",
+          "name": "l2_retro_sol_tx_estimate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_estimate"
+            }
+          },
+          "description": "L2 retro sol tx estimate"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f12",
+          "name": "l2_retro_sol_tx_se",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_se"
+            }
+          },
+          "description": "L2 retro sol tx se"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f13",
+          "name": "l2_retro_base_tx",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_tx"
+            }
+          },
+          "description": "L2 retro base tx"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f14",
+          "name": "l2_retro_base_fees_eth",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_fees_eth"
+            }
+          },
+          "description": "L2 retro base fees eth"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f15",
+          "name": "l3_base_notice_prior",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_prior"
+            }
+          },
+          "description": "L3 base notice prior"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f16",
+          "name": "l3_base_notice_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_utc"
+            }
+          },
+          "description": "L3 base notice utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f17",
+          "name": "l3_chain_prior_timed",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l3_chain_prior_timed"
+            }
+          },
+          "description": "L3 chain prior timed"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f18",
+          "name": "l3_chain_latest_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l3_chain_latest_utc"
+            }
+          },
+          "description": "L3 chain latest utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f19",
+          "name": "l3_retro_lagged_dates",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l3_retro_lagged_dates"
+            }
+          },
+          "description": "L3 retro lagged dates"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f20",
+          "name": "l4_prior_doc_count",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l4_prior_doc_count"
+            }
+          },
+          "description": "L4 prior doc count"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f21",
+          "name": "l5_cpi_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_cpi_reference"
+            }
+          },
+          "description": "L5 cpi reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f22",
+          "name": "l5_cpi_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_cpi_release_utc"
+            }
+          },
+          "description": "L5 cpi release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f23",
+          "name": "l5_cpi",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_cpi"
+            }
+          },
+          "description": "L5 cpi"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f24",
+          "name": "l5_unemployment_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_reference"
+            }
+          },
+          "description": "L5 unemployment reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f25",
+          "name": "l5_unemployment_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_release_utc"
+            }
+          },
+          "description": "L5 unemployment release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f26",
+          "name": "l5_unemployment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_unemployment"
+            }
+          },
+          "description": "L5 unemployment"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f27",
+          "name": "l5_global_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_global_generated_utc"
+            }
+          },
+          "description": "L5 global generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f28",
+          "name": "l5_global_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_global_capture_utc"
+            }
+          },
+          "description": "L5 global capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f29",
+          "name": "l5_global_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_global_cap_usd"
+            }
+          },
+          "description": "L5 global cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f30",
+          "name": "l5_assets_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_assets_generated_utc"
+            }
+          },
+          "description": "L5 assets generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f31",
+          "name": "l5_assets_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_assets_capture_utc"
+            }
+          },
+          "description": "L5 assets capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f32",
+          "name": "l5_btc_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_btc_cap_usd"
+            }
+          },
+          "description": "L5 btc cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f33",
+          "name": "l5_eth_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_eth_cap_usd"
+            }
+          },
+          "description": "L5 eth cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f34",
+          "name": "l5_sol_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "l5_sol_cap_usd"
+            }
+          },
+          "description": "L5 sol cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f35",
+          "name": "pm_platform_sample_candidate_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "pm_platform_sample_candidate_pairs"
+            }
+          },
+          "description": "Pm platform sample candidate pairs"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "token-age-context/f36",
+          "name": "pm_platform_sample_eligible_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-token-age-context"
+            },
+            "extract": {
+              "column": "pm_platform_sample_eligible_pairs"
+            }
+          },
+          "description": "Pm platform sample eligible pairs"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "temporal-networks-context",
+      "name": "temporal-networks-context",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f0",
+          "name": "chain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "chain"
+            }
+          },
+          "description": "Chain"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f1",
+          "name": "platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          },
+          "description": "Platform"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f2",
+          "name": "hour_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "hour_utc"
+            }
+          },
+          "description": "Hour utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f3",
+          "name": "launches",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "launches"
+            }
+          },
+          "description": "Launches"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f4",
+          "name": "edges",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "edges"
+            }
+          },
+          "description": "Edges"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f5",
+          "name": "context_at_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "context_at_utc"
+            }
+          },
+          "description": "Context at utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f6",
+          "name": "l2_retro_start_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_start_utc"
+            }
+          },
+          "description": "L2 retro start utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f7",
+          "name": "l2_retro_end_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_end_utc"
+            }
+          },
+          "description": "L2 retro end utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f8",
+          "name": "l2_retro_sol_tx_estimate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_estimate"
+            }
+          },
+          "description": "L2 retro sol tx estimate"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f9",
+          "name": "l2_retro_sol_tx_se",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_se"
+            }
+          },
+          "description": "L2 retro sol tx se"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f10",
+          "name": "l2_retro_base_tx",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_tx"
+            }
+          },
+          "description": "L2 retro base tx"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f11",
+          "name": "l2_retro_base_fees_eth",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_fees_eth"
+            }
+          },
+          "description": "L2 retro base fees eth"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f12",
+          "name": "l3_base_notice_prior",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_prior"
+            }
+          },
+          "description": "L3 base notice prior"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f13",
+          "name": "l3_base_notice_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_utc"
+            }
+          },
+          "description": "L3 base notice utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f14",
+          "name": "l3_chain_prior_timed",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l3_chain_prior_timed"
+            }
+          },
+          "description": "L3 chain prior timed"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f15",
+          "name": "l3_chain_latest_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l3_chain_latest_utc"
+            }
+          },
+          "description": "L3 chain latest utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f16",
+          "name": "l3_retro_lagged_dates",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l3_retro_lagged_dates"
+            }
+          },
+          "description": "L3 retro lagged dates"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f17",
+          "name": "l4_prior_doc_count",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l4_prior_doc_count"
+            }
+          },
+          "description": "L4 prior doc count"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f18",
+          "name": "l5_cpi_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_cpi_reference"
+            }
+          },
+          "description": "L5 cpi reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f19",
+          "name": "l5_cpi_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_cpi_release_utc"
+            }
+          },
+          "description": "L5 cpi release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f20",
+          "name": "l5_cpi",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_cpi"
+            }
+          },
+          "description": "L5 cpi"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f21",
+          "name": "l5_unemployment_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_reference"
+            }
+          },
+          "description": "L5 unemployment reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f22",
+          "name": "l5_unemployment_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_release_utc"
+            }
+          },
+          "description": "L5 unemployment release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f23",
+          "name": "l5_unemployment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_unemployment"
+            }
+          },
+          "description": "L5 unemployment"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f24",
+          "name": "l5_global_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_global_generated_utc"
+            }
+          },
+          "description": "L5 global generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f25",
+          "name": "l5_global_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_global_capture_utc"
+            }
+          },
+          "description": "L5 global capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f26",
+          "name": "l5_global_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_global_cap_usd"
+            }
+          },
+          "description": "L5 global cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f27",
+          "name": "l5_assets_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_assets_generated_utc"
+            }
+          },
+          "description": "L5 assets generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f28",
+          "name": "l5_assets_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_assets_capture_utc"
+            }
+          },
+          "description": "L5 assets capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f29",
+          "name": "l5_btc_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_btc_cap_usd"
+            }
+          },
+          "description": "L5 btc cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f30",
+          "name": "l5_eth_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_eth_cap_usd"
+            }
+          },
+          "description": "L5 eth cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f31",
+          "name": "l5_sol_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "l5_sol_cap_usd"
+            }
+          },
+          "description": "L5 sol cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f32",
+          "name": "pm_candidate_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "pm_candidate_pairs"
+            }
+          },
+          "description": "Pm candidate pairs"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "temporal-networks-context/f33",
+          "name": "pm_eligible_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-temporal-networks-context"
+            },
+            "extract": {
+              "column": "pm_eligible_pairs"
+            }
+          },
+          "description": "Pm eligible pairs"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "calendar-event-context",
+      "name": "calendar-event-context",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f0",
+          "name": "chain",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "chain"
+            }
+          },
+          "description": "Chain"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f1",
+          "name": "platform",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "platform"
+            }
+          },
+          "description": "Platform"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f2",
+          "name": "event",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "event"
+            }
+          },
+          "description": "Event"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f3",
+          "name": "minute",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "minute"
+            }
+          },
+          "description": "Minute"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f4",
+          "name": "launches",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "launches"
+            }
+          },
+          "description": "Launches"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f5",
+          "name": "context_at_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "context_at_utc"
+            }
+          },
+          "description": "Context at utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f6",
+          "name": "l2_retro_start_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_start_utc"
+            }
+          },
+          "description": "L2 retro start utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f7",
+          "name": "l2_retro_end_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_end_utc"
+            }
+          },
+          "description": "L2 retro end utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f8",
+          "name": "l2_retro_sol_tx_estimate",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_estimate"
+            }
+          },
+          "description": "L2 retro sol tx estimate"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f9",
+          "name": "l2_retro_sol_tx_se",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_sol_tx_se"
+            }
+          },
+          "description": "L2 retro sol tx se"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f10",
+          "name": "l2_retro_base_tx",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_tx"
+            }
+          },
+          "description": "L2 retro base tx"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f11",
+          "name": "l2_retro_base_fees_eth",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l2_retro_base_fees_eth"
+            }
+          },
+          "description": "L2 retro base fees eth"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f12",
+          "name": "l3_base_notice_prior",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_prior"
+            }
+          },
+          "description": "L3 base notice prior"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f13",
+          "name": "l3_base_notice_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l3_base_notice_utc"
+            }
+          },
+          "description": "L3 base notice utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f14",
+          "name": "l3_chain_prior_timed",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l3_chain_prior_timed"
+            }
+          },
+          "description": "L3 chain prior timed"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f15",
+          "name": "l3_chain_latest_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l3_chain_latest_utc"
+            }
+          },
+          "description": "L3 chain latest utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f16",
+          "name": "l3_retro_lagged_dates",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l3_retro_lagged_dates"
+            }
+          },
+          "description": "L3 retro lagged dates"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f17",
+          "name": "l4_prior_doc_count",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l4_prior_doc_count"
+            }
+          },
+          "description": "L4 prior doc count"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f18",
+          "name": "l5_cpi_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_cpi_reference"
+            }
+          },
+          "description": "L5 cpi reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f19",
+          "name": "l5_cpi_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_cpi_release_utc"
+            }
+          },
+          "description": "L5 cpi release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f20",
+          "name": "l5_cpi",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_cpi"
+            }
+          },
+          "description": "L5 cpi"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f21",
+          "name": "l5_unemployment_reference",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_reference"
+            }
+          },
+          "description": "L5 unemployment reference"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f22",
+          "name": "l5_unemployment_release_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_unemployment_release_utc"
+            }
+          },
+          "description": "L5 unemployment release utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f23",
+          "name": "l5_unemployment",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_unemployment"
+            }
+          },
+          "description": "L5 unemployment"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f24",
+          "name": "l5_global_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_global_generated_utc"
+            }
+          },
+          "description": "L5 global generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f25",
+          "name": "l5_global_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_global_capture_utc"
+            }
+          },
+          "description": "L5 global capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f26",
+          "name": "l5_global_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_global_cap_usd"
+            }
+          },
+          "description": "L5 global cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f27",
+          "name": "l5_assets_generated_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_assets_generated_utc"
+            }
+          },
+          "description": "L5 assets generated utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f28",
+          "name": "l5_assets_capture_utc",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_assets_capture_utc"
+            }
+          },
+          "description": "L5 assets capture utc"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f29",
+          "name": "l5_btc_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_btc_cap_usd"
+            }
+          },
+          "description": "L5 btc cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f30",
+          "name": "l5_eth_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_eth_cap_usd"
+            }
+          },
+          "description": "L5 eth cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f31",
+          "name": "l5_sol_cap_usd",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "l5_sol_cap_usd"
+            }
+          },
+          "description": "L5 sol cap usd"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f32",
+          "name": "pm_candidate_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "pm_candidate_pairs"
+            }
+          },
+          "description": "Pm candidate pairs"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "calendar-event-context/f33",
+          "name": "pm_eligible_pairs",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "file-calendar-event-context"
+            },
+            "extract": {
+              "column": "pm_eligible_pairs"
+            }
+          },
+          "description": "Pm eligible pairs"
+        }
+      ]
     }
   ],
   "rai:dataCollection": "The study identifies successful Pump.fun, Clanker and Four.meme V2 creations from normalized native instructions and event evidence. It links historical metadata and reviewed prediction-market context by chain, platform and time. Ecosystem tables add provider market series, sampled block statistics, selected public announcements, rule records and macroeconomic observations.",

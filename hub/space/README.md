@@ -17,4 +17,6 @@ Start at Figure 4. Switch on **Paper view** to trace first-day trades, compare h
 
 Figures 1 and 2 describe issuance and token lives. Figure 3 asks which events count as trades. Figure 4 compares the three data products. Figure 5 lets students choose a discipline. Figure 6 distinguishes observed comparisons from proposed inference and optimisation. Schematic paths convey order only. An event window does not identify a causal effect.
 
+In Figure 6, open the [worked examples](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/gallery/figure6) for a rule word cloud, Polymarket linkages, time-series forecasts, two event windows, a Pareto frontier for discovery listings and a separate fee simulation.
+
 The single HTML file contains the teaching aggregates and works offline. No third-party scripts, wallets, API keys or visitor data are required. Browser links to private data require authorised access. See the dataset's file-level attribution and access conditions. Cite the Web3AI4IO authors and the revision used. No licence for underlying third-party records is implied.

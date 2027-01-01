@@ -145,6 +145,22 @@ configs:
   data_files:
   - split: inventory
     path: metadata/product_dictionary.csv
+- config_name: source-to-products
+  data_files:
+  - split: inventory
+    path: metadata/source_to_products.csv
+- config_name: token-age-context
+  data_files:
+  - split: observations
+    path: companions/token_age_context.csv
+- config_name: temporal-networks-context
+  data_files:
+  - split: observations
+    path: companions/temporal_hours_context.csv
+- config_name: calendar-event-context
+  data_files:
+  - split: observations
+    path: companions/calendar_event_context.csv
 ---
 
 # How might programmable rules shape market entry, structure and dynamics?
@@ -154,6 +170,12 @@ configs:
 In a stratified sample of 210 tokens, 151 recorded a purchase at creation and 84 traded in a separate transaction within 24 hours. Both occurred for 67 tokens, so 168 distinct tokens traded on day one at the tracked venues. Compare the two columns before interpreting the purchases as evidence of independent demand.
 
 [Explore six figures](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) · [Replication code](https://github.com/sunshineluyao/Web3AI4IO-SD-replication) · [Terms by file](metadata/rights_manifest.csv) · [Rights review](metadata/rights_review.md)
+
+## From 42 source tables to three products
+
+[Browse all tables by layer](metadata/source_to_products.md) or load **source-to-products**. The five layers cover 6 information, 9 economic, 3 news, 7 application and 8 macroeconomic tables. Nine additional tables connect Polymarket event outcomes by time and scope. Field names, applicable sources and limitations appear in the [context guide](metadata/context.md).
+
+Three optional configurations preserve the original row keys and counts. **token-age-context** uses the common start of the week for context and reports matching coverage for the 70 tokens on each platform. Count each platform once. **temporal-networks-context** and **calendar-event-context** use the start of each hour and minute. The counts describe available matches. They contain neither individual launch links nor prices. Use the [local recipe](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/reproduce/context) for time-aligned prices with authorised inputs. The five shared outcomes refer to Fed policy. No matched contract covers the bridge announcement or this CPI release directly.
 
 ## Five ways into the data
 

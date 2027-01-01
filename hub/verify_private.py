@@ -120,12 +120,12 @@ def check_loading(token, rev):
     from datasets import load_dataset, disable_progress_bars
     disable_progress_bars()
     configs = yaml.safe_load((DEST / "dataset/README.md").read_text().split("---")[1])["configs"]
-    check(len(configs) == 33, "Unexpected configuration count")
-    for name in ("token-age", "temporal-networks", "calendar-event"):
+    check(len(configs) == 37, "Unexpected configuration count")
+    for name in ("token-age", "temporal-networks", "calendar-event", "token-age-context", "temporal-networks-context", "calendar-event-context"):
         dataset = load_dataset(TARGET["dataset"], name, split="observations", revision=rev, token=token)
-        if name == "token-age":
+        if name.startswith("token-age"):
             check(len(dataset)==630 and sum(v["age_h"]==24 and v["active"]=="yes" for v in dataset)==168, "Age rows")
-        elif name == "temporal-networks":
+        elif name.startswith("temporal-networks"):
             check(len(dataset)==504 and sum(dataset["edges"])==167136 and sum(dataset["launches"])==367373, "Network sums")
         else:
             check(len(dataset)==12240 and list(dataset["chain"]).count("base")==4080, "Event coverage")

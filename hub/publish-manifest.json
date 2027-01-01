@@ -4,11 +4,14 @@
     "dataset": "zlysunshine/web3ai4io-scientific-data",
     "space": "zlysunshine/web3ai4io-explorer"
   },
-  "request_upload": false,
+  "request_upload": true,
   "files": {
     "dataset": {
-      "README.md": "39198534af9375d39355d95148ee47c02d93805c59c9653a83dfaa1928fceb24",
-      "croissant.json": "3d6296e391cb419d27cd889debc7b4b9ddb55648ee573717b088ada836cd537c",
+      "README.md": "9aa3ce849a7266460045288f56c5fe5fbc1582340faf1e4d7dbed2ab198060a8",
+      "companions/calendar_event_context.csv": "ad8ac8d7b311a36d425dc7defc6ab07dcf776aff1f4636d4050ba6d55d705997",
+      "companions/temporal_hours_context.csv": "fed209c88e2c1d739fff5ad2d0f4d99aa585520414365e7e19e769118e2f40f9",
+      "companions/token_age_context.csv": "7b98ab7ad062675a499169e088b68bf2d7728a7f84c655c493293df316fe732f",
+      "croissant.json": "4e16a26a0822c9205c4538770fbc0c5b140b0b48a61fb5b05a376636ce8533d2",
       "data/ecosystem/base/layer2/chain_metrics.csv": "b373d8b8e07d1eea8d1b3a00cf7b3aba84f8137216d07af406b186854a97b301",
       "data/ecosystem/base/layer3/news_facts.csv": "e295583cf0cb203615c514b71f8761e00e6c3625f6f77cdc1c20a115cb4a4bd8",
       "data/ecosystem/base/layer4/mechanism-facts.csv": "f7b0023abda40edbf30f10c9b2136cabc97a37e46ca9c595113ac3fde9e59d38",
@@ -31,11 +34,14 @@
       "examples/disciplines.csv": "56aaf7d46820039669d21da8d94fa8d8e4307b2f828aece530efa1eaf9efbe6c",
       "examples/inquiry.csv": "73c993d5fe003d83355cf1dd736ec4970404d47e4717383e906e79bf2d6475a3",
       "metadata/chain_index.csv": "3f2f4b6ac66f48b583d73af0e15d4b7d2b91dd3bd7ffc7c8005a1adaa1b96080",
+      "metadata/context.md": "ef54f40903bd8d2dbad1bfc29c91377f948340c39b10ca57fe8d1abe183985f2",
       "metadata/fields.csv": "1d31edee9483d2a2ec9b7491b9cffdb87b859492ad6c97311fd4bffe29e4a49d",
       "metadata/product_dictionary.csv": "4a593482df9f9ac6405370d8d6c9c2bdb9ff4fda2582dcd0737979211a2311f9",
       "metadata/rai.json": "24ffaa63c1eafc26e637c32dd75fb2f9958d8f28df55d8e2abb2dca746ebda0b",
       "metadata/rights_manifest.csv": "889df6ab72036481d00d6e9d1015f2c99809183dd215ff4039a2ae2887e0eb66",
       "metadata/rights_review.md": "86cafded84a97afbe0ab578bfe2ded30a67434edab128d325d68986a1f654edb",
+      "metadata/source_to_products.csv": "3268273a70bc73a189dfc3db2f2d16134703d7ce5536f6a6e4800ceacda95d70",
+      "metadata/source_to_products.md": "157f09cfcc8ff0a4340a07e5f8c4c0b299311fab82600d8e5debb524f5e982af",
       "metadata/table_catalogue.csv": "41f84637b781dea1c1a7b4e9ec883aa63e781d49ee87a4722a58fce94249a0c0",
       "products/calendar_event.csv": "e70489ea11ba876b6ece04a3d85c2ff58ce4ca2b9713a480de5db42a340b051a",
       "products/concentration.csv": "15c996d31ea8a9eb533ae8e9888f57cc761d89c6a981c332ccf92996987d5eb6",
@@ -47,9 +53,8 @@
       "products/trading_summary.csv": "c91d68a36323640e1e7d5a438aaf31e6df56cf4861b29ac77dfa27147fe5d3ef"
     },
     "space": {
-      "README.md": "bc7a139481400942927124d642c7443edcda7e5d7214257dd6c6755193563299",
-      "index.html": "e8f637a0227f548966d982dc7304c839aac189e3d276f1fb8f4bcbdebeaaeb0e"
+      "README.md": "5f9bffb06c5c6df497d84e528ffd21fbca657b06b9aed8b936c6be183a62a46c",
+      "index.html": "eed856b177d231aeabf4b412a31f651d84d74af97e8f49edd2c161b76e012a78"
     }
-  },
-  "request_verification": true
+  }
 }

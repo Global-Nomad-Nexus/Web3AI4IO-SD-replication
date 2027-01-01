@@ -1,0 +1,163 @@
+{
+  "figure": "6f supplementary exercise",
+  "title": "How high can a minimum fee be?",
+  "scope": "Four.meme guide benchmark and hypothetical orders. No deployment claim.",
+  "guide": {
+    "rate_pct": 1.0,
+    "floor_bnb": 0.001,
+    "kink_order_bnb": 0.1,
+    "basket_fees_bnb": 0.004
+  },
+  "problem": {
+    "order_definition": "BNB notional before the platform fee",
+    "fee_bnb": "max(0.01 * order_bnb, floor_bnb)",
+    "objective": "Maximise total platform fees on one fixed order of each size.",
+    "constraint": "Keep the fee share at or below the ceiling for all q >= q_min.",
+    "q_min_bnb": 0.01,
+    "ceiling_pct": 2.0,
+    "floor_range_bnb": [
+      0,
+      0.001
+    ],
+    "method": "Exact monotone bound checked by exhaustive grid search.",
+    "verification_step_bnb": 1e-06,
+    "verification_grid_size": 1001
+  },
+  "solution": {
+    "ceiling_pct": 2.0,
+    "feasible": true,
+    "floor_bnb": 0.0002,
+    "kink_order_bnb": 0.02,
+    "basket_fees_bnb": 0.0019,
+    "change_pct": -52.5
+  },
+  "orders": [
+    {
+      "order_bnb": 0.01,
+      "guide_fee_bnb": 0.001,
+      "scenario_fee_bnb": 0.0002,
+      "guide_fee_pct": 10.0,
+      "scenario_fee_pct": 2.0
+    },
+    {
+      "order_bnb": 0.02,
+      "guide_fee_bnb": 0.001,
+      "scenario_fee_bnb": 0.0002,
+      "guide_fee_pct": 5.0,
+      "scenario_fee_pct": 1.0
+    },
+    {
+      "order_bnb": 0.05,
+      "guide_fee_bnb": 0.001,
+      "scenario_fee_bnb": 0.0005,
+      "guide_fee_pct": 2.0,
+      "scenario_fee_pct": 1.0
+    },
+    {
+      "order_bnb": 0.1,
+      "guide_fee_bnb": 0.001,
+      "scenario_fee_bnb": 0.001,
+      "guide_fee_pct": 1.0,
+      "scenario_fee_pct": 1.0
+    }
+  ],
+  "sensitivity": [
+    {
+      "ceiling_pct": 0.5,
+      "feasible": false
+    },
+    {
+      "ceiling_pct": 1.0,
+      "feasible": true,
+      "floor_bnb": 0.0001,
+      "kink_order_bnb": 0.01,
+      "basket_fees_bnb": 0.0018,
+      "change_pct": -55.0
+    },
+    {
+      "ceiling_pct": 1.5,
+      "feasible": true,
+      "floor_bnb": 0.00015,
+      "kink_order_bnb": 0.015,
+      "basket_fees_bnb": 0.00185,
+      "change_pct": -53.75
+    },
+    {
+      "ceiling_pct": 2.0,
+      "feasible": true,
+      "floor_bnb": 0.0002,
+      "kink_order_bnb": 0.02,
+      "basket_fees_bnb": 0.0019,
+      "change_pct": -52.5
+    },
+    {
+      "ceiling_pct": 3.0,
+      "feasible": true,
+      "floor_bnb": 0.0003,
+      "kink_order_bnb": 0.03,
+      "basket_fees_bnb": 0.0021,
+      "change_pct": -47.5
+    },
+    {
+      "ceiling_pct": 5.0,
+      "feasible": true,
+      "floor_bnb": 0.0005,
+      "kink_order_bnb": 0.05,
+      "basket_fees_bnb": 0.0025,
+      "change_pct": -37.5
+    },
+    {
+      "ceiling_pct": 10.0,
+      "feasible": true,
+      "floor_bnb": 0.001,
+      "kink_order_bnb": 0.1,
+      "basket_fees_bnb": 0.004,
+      "change_pct": 0.0
+    }
+  ],
+  "limitations": [
+    "The hypothetical basket is unweighted by launches or trading activity.",
+    "The ceiling excludes orders below 0.01 BNB.",
+    "F22 distinguishes base protocol fees from other charges. Excludes gas, price impact, taxes and anti-sniper charges.",
+    "No estimated order response, platform revenue forecast, participation effect or welfare result."
+  ],
+  "pilot_context": {
+    "source": "products/token_age.csv",
+    "platform": "four.meme",
+    "horizon_hours": 24,
+    "tokens": 70,
+    "purchase_at_creation": 49,
+    "trade_outside_creation": 6,
+    "both": 3,
+    "use": "Scope only. Indicators supply neither order amounts nor policy responses."
+  },
+  "source": {
+    "path": "data/ecosystem/bsc/layer4/four_meme_mechanisms.csv",
+    "sha256": "e2658c49786088cc22688d13ea8b390d6f2bd865edcb7e6b1f99a90f6affa622",
+    "source_revision": "379fa57b7a29d1a69693ab3b8d17f3943933acb8",
+    "attribution": "Web3AI4IO (NatureSD research team); Four.meme documentation authors",
+    "terms": "metadata/rights_manifest.csv",
+    "records": [
+      {
+        "fact_id": "F05",
+        "source_id": "FM01",
+        "source_url": "https://four-meme.gitbook.io/four.meme/guide/how-it-works",
+        "version_scope": "Current guide or dated announcement as identified by evidence_type; not all deployed tokens.",
+        "evidence_type": "current_documentation",
+        "source_section": "See source register and rule statement.",
+        "source_commit": "",
+        "target_window_applicability": "not_independently_verified"
+      },
+      {
+        "fact_id": "F22",
+        "source_id": "FM09",
+        "source_url": "https://github.com/four-meme-community/fourmeme-docs/blob/5f7f589b042e4e3b41c2c214d0fe3a81b36725a9/docs/trade-guide.md",
+        "version_scope": "Classic V2 event and helper accounting.",
+        "evidence_type": "commit_pinned_integration_documentation",
+        "source_section": "2.3 trySell; 4.3 Events",
+        "source_commit": "5f7f589b042e4e3b41c2c214d0fe3a81b36725a9",
+        "target_window_applicability": "not_independently_verified"
+      }
+    ]
+  }
+}

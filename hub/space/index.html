@@ -50,13 +50,54 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 #paper .ribbons:has([data-tip]:is(:hover,:focus-visible)) [data-tip]:not(:hover,:focus-visible){opacity:.35}
 .visual.printChart{min-height:410px}
 @media(max-width:755px){.visual.printChart{min-height:376px}.visual.printChart.double{min-height:466px}}
-</style></head><body>
+/* Native disclosure keeps the data views and their CSVs independently accessible. */
+#f6More{margin-bottom:13px;border:1px solid #b5d5ce;border-radius:12px;background:#fff}
+#f6More summary{display:flex;align-items:center;gap:16px;padding:11px 17px;font-size:15px;border-radius:12px;list-style:none;cursor:pointer;background:#e6f3ed;line-height:1.32}
+#f6More summary::-webkit-details-marker{display:none}
+#f6More summary:after{content:'+';color:var(--teal);margin-left:auto;font-size:21px;line-height:1}
+#f6More[open] summary{border-radius:12px 12px 0 0}
+#f6More[open] summary:after{content:'−'}
+#f6More summary:hover{background:#d9ede6}
+#f6More summary .eyebrow{white-space:nowrap}
+#f6Body{display:grid;grid-template-columns:minmax(310px,1fr) minmax(0,1.05fr);align-items:center;gap:25px;padding:18px 20px;font-size:14px}
+#f6Body p{color:#345466;line-height:1.5;margin-bottom:8px}
+#f6Body a{font-weight:600;font-size:13px}
+#f6Viz{min-width:0}
+#f6Viz caption{color:#345466;text-align:left;font-size:12px;padding-bottom:4px}
+#f6Viz table{font-size:13px}
+#f6Viz th{font-size:12px}
+#f6Viz th small{display:block;font-weight:400;color:#43616e;font-size:11px}
+#f6Viz td,#f6Viz th{padding:6px 4px}
+#f6Viz .best{color:#005e52;background:#e1f6ea;font-weight:700}
+#f6Viz .cloud{display:flex;align-items:baseline;justify-content:center;gap:7px 17px;flex-wrap:wrap;padding:13px 10px;border-radius:10px;line-height:1.05;background:#102d40}
+#f6Viz .cloud span{font-weight:600;white-space:nowrap}
+#f6Viz .cloud b{font-size:.66em;font-variant-numeric:tabular-nums;color:#eff9fa}
+#f6Viz .subtext{color:#3d596b;font-size:12.5px;padding-top:6px}
+#f6Viz .signed{display:grid;grid-template-columns:minmax(119px,1.15fr) 1fr 60px;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+#f6Viz .signed b{text-align:right;font-variant-numeric:tabular-nums}
+#f6Viz .track{position:relative;height:9px;border-radius:4px;background:#edf2f3}
+#f6Viz .track span{position:absolute;top:0;height:100%;border-radius:3px}
+#f6Viz .signed .track:after{content:'';position:absolute;left:50%;top:-4px;height:17px;border-left:1px solid #577082}
+#f6Viz .signed.placebo{margin-top:3px;padding-top:8px;border-top:1px dashed #adc0bc}
+#f6Viz .amount{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#f6Viz output{color:var(--teal);font-variant-numeric:tabular-nums}
+#f6Order{accent-color:var(--teal);width:100%;height:26px;margin:3px 0;cursor:pointer}
+#f6Order:focus-visible{outline:2px solid #bd5c00;outline-offset:3px}
+#f6Viz .feeLine{display:grid;grid-template-columns:minmax(86px,1fr) minmax(50px,1.5fr) 56px 91px;align-items:center;gap:6px;font-size:13px;padding:4px 0}
+#f6Viz .feeLine b,#f6Viz .feeLine output{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:880px){#f6Body{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}#f6More summary{padding:11px 13px;font-size:14px;gap:10px}}
+@media(max-width:450px){#f6Body{padding:11px 10px;font-size:13px}#f6More summary .eyebrow{font-size:10px;letter-spacing:.3px}#f6Viz .feeLine{grid-template-columns:76px minmax(25px,1fr) 47px 82px;font-size:12px;gap:3px}#f6Viz .signed{gap:5px;font-size:12px}#f6Viz table{font-size:12px}#f6Viz th{font-size:11px}#f6Viz td,#f6Viz th{padding:6px 1px}#f6Viz .cloud{gap:7px 11px;padding:12px 5px}}
+#f6Trial{width:100%;margin:9px 0;accent-color:#087c70}#f6Search{font-size:13px;font-weight:600;color:#26535a}</style></head><body>
 <div class="shell">
 <header class="bar"><div class="logo"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#0c3846" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#008171" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></div>
 <div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data">Dataset ↗</a><button id="lang">中文</button></div></header>
 <section class="hero split"><div><div class="super" id="super"></div><h1 id="question"></h1></div><div class="meta" id="meta"></div></section>
 <nav class="menu" id="menu" aria-label="Figures"></nav>
 <div class="sub" id="modes"></div>
+<details id="f6More" hidden>
+ <summary><span id="f6Code" class="eyebrow"></span><span id="f6Title"></span></summary>
+ <div id="f6Body"><div id="f6Viz"></div><div><div id="f6Explain"></div><a id="f6Link" rel="noopener" target="_blank"></a></div></div>
+</details>
 <main class="panel">
  <section class="stage"><div class="tools"><span id="axis" class="eyebrow"></span><div class="group"><button id="paperBtn" aria-controls="paper" aria-pressed="false" hidden>Paper view</button><button id="flat">2D</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">Reset</button></div></div>
  <div class="visual"><canvas id="plot" tabindex="0" role="img" aria-label="Data plot, arrow keys to rotate"></canvas><div id="paper" hidden></div><div id="bubble" role="tooltip"></div></div>
@@ -190,15 +231,123 @@ function scene(){
    v.series=T([['Participation','Fee choice','Response'],['Small order','Cost cap','Feasible?'],['History','Simulator','Validation']],[['参与','费率选择','响应'],['小额交易','成本上限','可行吗'],['历史','模拟器','验证']]);
    v.labels=T(['Specify','Model','Evaluate'],['定义','建模','评估']);v.axis=T('RESEARCH DESIGN  /  NO ESTIMATED POLICY','研究设计  /  无已估计政策');
    tab(T(['Input','Status'],['输入','状态']),T([['Entry counts','Observed'],['Order costs','Needed'],['Policy response','Needed']],[['发行量','已观测'],['订单成本','待补充'],['政策响应','待补充']]));
-   set(T('What should a fee rule optimise?','收费规则应优化什么？'),T('Open','待研究'),T('A choice with distributional consequences','具有分配后果的选择'),T('Consider rewarding participation subject to a ceiling on the cost of a small order. Choose whose outcome matters.','例如，在小额订单成本上限内促进参与。需要先明确谁的结果最重要。'),T('No optimal fee or welfare effect was estimated.','尚未估计最优费率或福利影响。'),T('Why leave the cost ceiling blank?','为何把成本上限留空？'),T('It is a design choice. Evaluation needs order-level costs and a validated response model.','这是政策设计参数。评估需要逐笔订单成本和经过验证的响应模型。'));
+   set(T('How should a platform allocate opportunities?','平台如何分配参与机会？'),T('Open','待研究'),T('A choice with distributional consequences','具有分配后果的选择'),T('Open the Pareto frontier to vary listing caps, then compare the separate fee exercise below. Check whether participation persists.','展开帕累托前沿调整推荐名额，再比较下面的收费练习。需另行检验参与是否持续。'),T('No optimal fee or welfare effect was estimated.','尚未估计最优费率或福利影响。'),T('Why leave the cost ceiling blank?','为何把成本上限留空？'),T('It is a design choice. Evaluation needs order-level costs and a validated response model.','这是政策设计参数。评估需要逐笔订单成本和经过验证的响应模型。'));
   }
   if(mode===1||mode===2||mode===4)src('examples/inquiry.csv','inquiry-cases');
  }
  return v
 }
+// Compact snapshots of the offline calculations in gallery/figure6.
+// Order in b and d is Pump.fun, Clanker, Four.meme. No requests on expand.
+const f6Facts={"terms":{"fee":[25,15,4],"curve":[24,1,5],"creator":[22,0,1],"pool":[11,9,1],"trade":[14,0,4],"creation":[8,3,4],"protocol":[11,1,1],"reserve":[12,0,0],"reward":[6,5,1],"liquidity":[6,4,1],"migration":[7,0,3],"hook":[0,8,0],"tax":[0,0,5]},"co":17,"forecasts":[[0.873879,0.109201,0.109064,0.251157],[0.168308,0.481795,0.697909,0.465612],[0.660085,0.250715,0.266734,0.354314]],"diagnostics":[15.94,-12.99,8.02,9.34],"policy":{"rate":0.01,"floors":[0.001,0.0002]}};
+let orderBNB=0.01;
+function renderFigure6(){
+ const panel=$('f6More');
+ panel.hidden=fig!==6||mode===0;
+ if(panel.hidden){panel.open=false;return}
+ const {terms,co,forecasts,diagnostics,policy}=f6Facts;
+ const title=['',T('Which rules and expectations might matter?','哪些规则与市场预期值得研究？'),T('Does recent activity help forecast the next hour?','近期发行量有助于预测下一小时吗？'),T('Does the estimated gap survive a placebo test?','安慰剂检验也会出现相似差距吗？'),T('How broad and how concentrated is the feed?','推荐覆盖面和机会集中度如何权衡？')][mode];
+ $('f6Code').textContent=T('Figure ','图 ')+['','6b','6d','6e','6f'][mode];
+ $('f6Title').textContent=title;
+ $('f6Link').href=G+'/tree/main/gallery/figure6';
+ $('f6Link').textContent=T('Figure 6 calculations ↗','图 6 计算代码 ↗');
+ const viz=$('f6Viz'),sub=s=>'<div class="subtext">'+s+'</div>';
+ let explanation=[];
+ if(mode===1){
+  const total=sum(terms.fee);
+  viz.innerHTML='<div class="cloud" lang="en" role="list">'+Object.entries(terms).map(([term,values])=>{
+   const n=sum(values);
+   return `<span role="listitem" style="font-size:${13+Math.round(23*n/total)}px;color:${n>=30?"#86e6ce":n>=15?"#b8e3f3":"#cfdbef"}">${term} <b>${n}</b></span>`;
+  }).join('')+'</div>'+sub(T('Across platforms · Number of statements containing each selected term','三个平台合计 · 每个英文词项出现于多少条规则'));
+  explanation=[
+   T('Polymarket links 22 chain outcomes, one platform outcome and five shared outcomes to their intended scope. Nine linkage tables preserve pre-launch and midnight context. Outcome prices describe the specified events, not the new tokens. The five shared markets concern Fed decisions. Neither CPI nor the Base notice has a direct match. Of 6,156,902 launch pairs, 5,856,212 meet the time and validity rules.','Polymarket 有 22 条链级映射、1 条平台映射和 5 条共同事件映射。九张关联表保留发行前与每日 UTC 零时的预期信息。价格针对合约所指事件，不是新代币价格。五项共同预期均涉及美联储决策，没有 CPI 或 Base 提款公告的直接合约。6,156,902 组候选配对中，5,856,212 组满足时间和有效期规则。'),
+   T('The 121 statements cover Pump.fun (70), Clanker (29) and Four.meme (22). Documentary dates start in 2024. Repetitions within one statement count once. A statement may contain several terms.','121 条规则来自 Pump.fun（70 条）、Clanker（29 条）和 Four.meme（22 条）。文献日期最早可追溯至 2024 年。同一条中每个词项只计一次，一条可包含多个词项。'),
+   T('Of the '+terms.fee[0]+' Pump.fun statements mentioning fees, '+co+' also mention creators. Read these together to identify possible incentives. The wording alone cannot establish which fee applied at a launch.','Pump.fun 提及费用的 '+terms.fee[0]+' 条规则中，'+co+' 条也提及创建者。两者共现可为研究激励机制提供线索。要判断某次发行适用的费率，还须核实生效版本。')
+  ];
+ }else if(mode===2){
+  const heads=T(['Chain','ACF(1)','AR(1)','Last hour','Mean'],['链','ACF(1)','AR(1)','上小时','历史均值']);
+  viz.innerHTML='<table><caption>'+T('Hourly issuance · Lag-one correlation and three forecast errors','每小时发行量 · 一阶自相关与三种预测误差')+'</caption><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+forecasts.map(([acf,...scores],i)=>{
+   const best=Math.min(...scores);
+   return '<tr><th scope="row">'+cn[i]+'<small>'+names[i]+'</small></th><td>'+acf.toFixed(3)+'</td>'+scores.map(v=>'<td'+(v===best?' class="best"':'')+'>'+v.toFixed(4)+'</td>').join('')+'</tr>';
+  }).join('')+'</tbody></table>'+sub(T('Last three columns show mean absolute error in log units. Bold indicates the lowest error in each row.','后三列为对数尺度的平均绝对误差，各行最低值以粗体标出。'));
+  explanation=[
+   T('Can a new market sustain trading? Of 84 pilot tokens with a separate trade on day one, 14 traded on day two, versus 0 of the other 126. A holdout of 90 launches has seven day-two positives. The day-one signal gives a Brier score of 0.0635 versus 0.0719 for a constant forecast. Use 8–10 October for training, omit the 11th and test on the 12th–14th. Returns would require comparable execution prices.','新市场能否持续交易？首日有创建交易以外成交的 84 个样本中，次日仍有成交的有 14 个，其余 126 个中有 0 个。用 10 月 8–10 日训练，留出 11 日等待标签成熟，12–14 日测试。90 个测试样本中次日有 7 个成交，首日信号的 Brier 分数为 0.0635，常数基准为 0.0719。预测收益率还需可比的成交价。'),
+   T('For hourly launches, use log(1 + count). ACF(1) measures how successive hours move together over 168 hours. AR(1) regresses each hour on the previous hour with an intercept. Start with 96 hours, then update after every observation for 72 one-hour forecasts on 12–14 October.','对每小时发行量取 log(1 + 数量)。ACF(1) 衡量 168 小时内相邻两小时的相关程度。AR(1) 用上一小时的值和截距预测下一小时。从前 96 小时开始，每新增一小时就重新拟合，在 10 月 12–14 日进行 72 次提前一小时预测。'),
+   T('Compare with repeating the last hour or using the expanding historical mean. On Solana, AR(1) nearly ties the last hour despite high autocorrelation. On Base, the historical mean has the smallest error. The chart below tests a separate token cohort split.','对照方法是沿用上一小时的值或使用截至当时的历史均值。Solana 自相关很高，但 AR(1) 与沿用上一小时的误差几乎相同。Base 上历史均值误差最低。下方图表另行比较两批代币。')
+  ];
+ }else if(mode===3){
+  const labels=T(['Equal-weight DiD','Detrended DiD','Synthetic DiD','SDID placebo (−6 h)'],['等权双重差分','去趋势双重差分','合成双重差分','安慰剂（提前 6 h）']);
+  viz.innerHTML=diagnostics.map((v,j)=>{
+   const len=Math.abs(v)*2.5,col=j===3?'#67589c':v<0?'#b66020':'#007b70';
+   return `<div class="signed${j===3?' placebo':''}"><span>${labels[j]}</span><div aria-hidden="true" class="track"><span style="background:${col};left:${v<0?50-len:50}%;width:${len}%"></span></div><b>${v<0?'−':'+'}${Math.abs(v).toFixed(2)}</b></div>`;
+  }).join('')+sub(T('Launch index points · Each pre-period mean = 100 · Zero at centre','发行指数点数 · 各序列事前均值为 100 · 中线为零'));
+  explanation=[
+   T('On 9 October at 13:48 UTC, Base reported a proposal stall that could delay bridge withdrawals. Compare Clanker on Base with two candidate donors, Pump.fun on Solana and Four.meme on BSC, over 24 hours on each side.','10 月 9 日 13:48 UTC，Base 通报提案停滞，跨链桥提款可能延迟。比较前后各 24 小时的发行量，以 Base 上的 Clanker 为研究对象，Solana 上的 Pump.fun 和 BSC 上的 Four.meme 为候选对照。'),
+   T('Removing a linear pre-trend reverses the equal-weight difference-in-differences (DiD). Synthetic DiD (SDID) reweights donors and hours. A placebo six hours before the notice gives a larger gap using only earlier data. These comparisons cannot establish a causal effect. All three chains share the 14 October US CPI release, leaving no unexposed comparison.','去除事前线性趋势后，等权双重差分变号。合成双重差分对候选对照和时段重新赋权。仅用公告前数据，将时点提前六小时做安慰剂检验，差距反而更大。因此无法确定因果效应。10 月 14 日美国 CPI 发布涉及三条链，缺少未受影响的对照。')
+  ];
+ }else{
+  const captions=T(['Guide','Revised'],['指南基准','调整后']);
+  viz.innerHTML=`<label class="amount" for="f6Order">${T('Hypothetical order','假设订单金额')}<output id="f6Value" for="f6Order"></output></label><input type="range" id="f6Order" min="0.01" max="0.10" step="0.001" value="${orderBNB}">`+
+   captions.map((s,j)=>`<div class="feeLine"><span>${s}</span><div class="track" aria-hidden="true"><span id="f6Bar${j}" style="left:0;background:${j?'#007b70':'#7661ab'}"></span></div><b id="f6Share${j}"></b><output id="f6Fee${j}" for="f6Order" aria-label="${s}"></output></div>`).join('')+
+   sub(T('Order range 0.01–0.10 BNB · Bars show fees as a share of the order (0–10%).','订单范围 0.01–0.10 BNB · 条形长度表示费用占比（0–10%）。'));
+  const slider=$('f6Order');
+  slider.oninput=()=>{
+   orderBNB=+slider.value;const amount=orderBNB.toFixed(3)+' BNB';
+   $('f6Value').textContent=amount;slider.setAttribute('aria-valuetext',amount);
+   policy.floors.forEach((floor,j)=>{
+    const fee=Math.max(orderBNB*policy.rate,floor),share=fee/orderBNB*100;
+    $('f6Share'+j).textContent=share.toFixed(2)+'%';
+    $('f6Bar'+j).style.width=(share*10).toFixed(3)+'%';
+    $('f6Fee'+j).textContent=fee.toFixed(5)+' BNB';
+   });
+   };slider.oninput();
+  const checkpoints=[{"t":1,"bisection":1800,"median":1800,"p10":1800,"p90":1800,"optimal_runs":0},{"t":3,"bisection":1825,"median":1800,"p10":1800,"p90":1800,"optimal_runs":0},{"t":10,"bisection":1900,"median":1800,"p10":1800,"p90":1851,"optimal_runs":2},{"t":30,"bisection":1900,"median":1808,"p10":1800,"p90":1882,"optimal_runs":2},{"t":100,"bisection":1900,"median":1856,"p10":1800,"p90":1892,"optimal_runs":3},{"t":300,"bisection":1900,"median":1888,"p10":1862,"p90":1898,"optimal_runs":7},{"t":1000,"bisection":1900,"median":1897,"p10":1889,"p90":1900,"optimal_runs":21},{"t":3000,"bisection":1900,"median":1899,"p10":1897,"p90":1900,"optimal_runs":43},{"t":10000,"bisection":1900,"median":1900,"p10":1899,"p90":1900,"optimal_runs":85}];
+  const search=document.createElement('div');viz.appendChild(search);
+  search.style.marginTop='16px';
+  search.innerHTML='<label class="amount" for="f6Trial">'+T('Simulated search','模拟策略搜索')+'<output id="f6N"></output></label><input id="f6Trial" type="range" min="0" max="8" step="1" value="6">'+
+   '<div role="status" id="f6Search"></div>'+sub(T('Best feasible basket fees in millionths of a BNB. The four order sizes stay fixed as the upper slider moves.','单位为百万分之一 BNB。下方搜索固定使用四笔订单，不随上方单笔金额变化。'));
+  const trial=$('f6Trial');
+  trial.oninput=()=>{
+   const r=checkpoints[+trial.value];
+   $('f6N').textContent=nums(r.t)+T(' trials',' 次试探');
+   $('f6Search').textContent=T('Bisection ','二分搜索 ')+nums(r.bisection)+T(' · Bandit median ',' · 多臂老虎机中位数 ')+nums(r.median)+T(' · Optimum found in ',' · 找到最优解的模拟次数 ')+r.optimal_runs+'/101';
+   trial.setAttribute('aria-valuetext',$('f6N').textContent+' '+$('f6Search').textContent)
+  };trial.oninput();
+  explanation=[
+   T('Four.meme’s guide (F05) states 1% with a 0.001 BNB minimum. Hold 1% fixed and cap the fee at 2% for orders of at least 0.01 BNB. At 0.01 BNB, that cap allows a minimum fee of at most 0.0002 BNB.','Four.meme 指南（F05）列出 1% 费率，最低收费 0.001 BNB。保持费率不变，对金额至少 0.01 BNB 的订单设置 2% 费用上限。由最小受保护订单可算出，最低收费最多可设为 0.0002 BNB。'),
+   T('With order sizes fixed, this choice maximises fees under the cap. For one order each of 0.01, 0.02, 0.05 and 0.10 BNB, total fees fall 52.5%. The scenario excludes gas, taxes and extra fees. Actual charges and participation effects remain unknown.','在订单固定且满足上限时，该选择保留的费用最多。假设 0.01、0.02、0.05、0.10 BNB 各一笔，总费用减少 52.5%。情景未计入链上交易成本、税和附加费。实际收费和参与变化仍待核实。')
+  ];
+ }
+ if(mode===3){
+  const b=document.createElement('div');viz.prepend(b);
+  const heads=T(['Event','Launches','Roles','HHI','1 h¹'],['事件','发行量','地址数','集中度','首小时¹']);
+  const row=[['Base','205→249','73→74','.145→.126','16→6'],['CPI','102→97','14→19','.379→.481','2→5']];
+  b.innerHTML='<table><caption>'+T('Clanker on Base · Entry, structure and dynamics','Base 上的 Clanker · 进入、结构和动态')+'</caption><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+row.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+sub(T('Before → after, 24 h per side for Base and 10 h for CPI. Roles count distinct tokenAdmin addresses. ¹Previous day at the same time → first hour of the event. Below, only the Base notice enters the comparison.','前后各 24 小时（Base）或 10 小时（CPI）。按不同管理地址计数。¹前一天同一小时 → 事件首小时。下方仅计算 Base 公告的差分。'));
+  explanation.push(T('To test an option to defer launch, give everyone the same essential warning and vary only the scheduling tool. Record plans, issuer concentration and delayed entry after service resumes.','两个组均及时收到必要的风险提示，比较是否提供自愿延期发行功能。记录原定发行计划、发行集中度和恢复后的补发。'));
+ }
+ if(mode===4){
+  const box=document.createElement('div');viz.prepend(box);
+  const H={"1": 168, "2": 52, "3": 13, "4": 10, "5": 5, "6": 3, "7": 5, "9": 1, "10": 7, "11": 2, "12": 1, "13": 1, "18": 2, "20": 1, "24": 1, "27": 1, "237": 1, "636": 1}, N=1535;
+  const score=k=>{let n=0,q=0;for(const [i,v] of Object.entries(H)){let z=Math.min(k,+i);n+=v*z;q+=v*z*z}return [n,q/n/n]};
+  const x=n=>29+250*(n/N-.15)/.85,y=h=>117-h*490;
+  const path=Array.from({length:636},(_,j)=>score(j+1)).map(([n,h],j)=>(j?'L':'M')+x(n).toFixed(2)+' '+y(h).toFixed(2)).join(' ');
+  box.innerHTML='<b>'+T('Clanker · Pareto frontier','Clanker · 帕累托前沿')+'</b>'+sub(T('Maximise listing coverage and minimise concentration across administrator addresses. Keep all launches on-chain.','最大化推荐覆盖率，同时最小化管理地址的推荐份额集中度。链上发行记录全部保留。'))+
+   '<svg aria-hidden="true" viewBox="0 0 300 143" style="display:block;width:100%;max-height:220px;font:10px sans-serif;fill:currentColor"><path d="M29 17 V117 H279 M29 68 H279 M29 19 H279" stroke="currentColor" stroke-opacity=".32" fill="none"/><text x="0" y="11">HHI</text><text x="2" y="23">0.2</text><text x="2" y="71">0.1</text><text x="16" y="120">0</text><text x="30" y="132">18%</text><text x="123" y="132">50%</text><text x="252" y="132">100%</text><path d="'+path+'" stroke="#26b4ad" stroke-width="2.8" fill="none"/><circle id="capPoint" r="5" stroke="currentColor" fill="#eb8c32"/></svg>'+
+   '<label class="amount" for="f6Cap">'+T('Weekly cap per address','每个地址的周推荐上限')+'<output id="capNum"></output></label><input type="range" id="f6Cap" min="1" max="636" step="1" value="483"><div role="status" id="capText"></div>'+
+   sub(T('Coverage counts eligible listings. The HHI sums squared shares. An address can serve many people. These are policy replays, with no behavioural response.','覆盖率按可推荐发行条目计算，HHI 为各地址份额的平方和。一个地址可能代表多人。模拟沿用观察到的发行记录，未推断行为变化。'))+'<hr><b>'+T('Separate exercise · Small-order fees','独立练习 · 小额订单费用')+'</b>';
+  const slider=$('f6Cap');slider.oninput=()=>{
+    const [n,h]=score(+slider.value);$('capNum').textContent=slider.value;
+    $('capPoint').setAttribute('cx',x(n));$('capPoint').setAttribute('cy',y(h));
+    $('capText').textContent=nums(n)+' / 1,535 · '+(100*n/N).toFixed(2)+'% · HHI '+h.toFixed(5);
+  };slider.oninput();
+ }
+ if(mode===4)explanation.push(T('Move the lower slider to replay a fixed-basket simulation. Bisection uses the monotone cap. A one-state bandit explores at random in 20% of trials across 101 seeds. Neither method measures a change in trader behaviour.','拖动下方滑块回看固定订单组合的模拟。二分搜索利用单调约束，单状态多臂老虎机策略以 20% 的概率随机探索，采用 101 个随机种子。两种方法都未估计交易者的行为反应。'));
+ $('f6Explain').innerHTML=explanation.map(p=>'<p>'+p+'</p>').join('');
+}
+
 function update(reset=true){
  if(reset){vis=[true,true,true];quiz=false;flat=false;resetPose()}
- const figlist=fnames();view=scene();
+ const figlist=fnames();view=scene();renderFigure6();
  if(fig!==4)paperMode=false;
  $('paperBtn').hidden=fig!==4;$('paperBtn').textContent=T('Paper view','论文视图');
  $('paperBtn').setAttribute('aria-pressed',paperMode);

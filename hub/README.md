@@ -4,9 +4,11 @@
 
 **How might programmable rules shape market entry, structure and dynamics?** To explore this question, start with Figure 4. The same market can look active at creation and quiet a day later. A high share of returning issuers can coincide with a low share of launches by regular issuers. The explorer lets readers change the measure and examine why the answer changes.
 
+[Trace all 42 tables by product](dataset/metadata/source_to_products.md) · [Context and expectations](../reproduce/context) · [Rebuild the Figure 6 analyses](../gallery/figure6)
+
 ## One dataset with five routes
 
-Keep each record in one place. The catalogue connects 42 logical tables, including aliases, to 511 source fields. Nineteen source files, ten derived or illustrative tables and four inventories make up the 33 selectable configurations. These totals measure different things. A change in the number of configurations does not change the cohort.
+Keep each record in one place. The catalogue connects 42 logical tables, including aliases, to 511 source fields. Nineteen source files, thirteen derived or illustrative tables and five inventories make up the 37 selectable configurations. These totals measure different things. A change in the number of configurations does not change the cohort.
 
 | Route | Entry point | Rationale |
 |---|---|---|
@@ -28,7 +30,7 @@ The public repository contains the distribution files. The two private Hub desti
 
 | Framework | Evidence supplied | Remaining decision |
 |---|---|---|
-| [Croissant](https://docs.mlcommons.org/croissant/docs/croissant-spec.html) | [Croissant 1.1 JSON-LD](dataset/croissant.json) describes 33 distributions, record sets, fields, data types, column mappings and digests. The [responsible AI notes](dataset/metadata/rai.json) document provenance, missingness, bias, social impact and uses. | Check the hosted files and the Hub-generated metadata separately after each deployment. The hand-authored file is the study record. |
+| [Croissant](https://docs.mlcommons.org/croissant/docs/croissant-spec.html) | [Croissant 1.1 JSON-LD](dataset/croissant.json) describes 37 distributions, record sets, fields, data types, column mappings and digests. The [responsible AI notes](dataset/metadata/rai.json) document provenance, missingness, bias, social impact and uses. | Check the hosted files and the Hub-generated metadata separately after each deployment. The hand-authored file is the study record. |
 | [FAIR](https://www.go-fair.org/fair-principles/) | **Findable** through named configurations and catalogue keys. **Accessible** through documented paths and access conditions. **Interoperable** through CSV, JSON-LD, explicit units, identifiers and UTC. **Reusable** through licences by source, versions, checksums, scripts and examples. | Confirm public access independently, register a persistent identifier for the exact eligible release and retain the metadata if a file is withdrawn. |
 | [CARE](https://doi.org/10.5334/dsj-2020-043) | CARE concerns Indigenous data governance. The study cannot infer Indigenous identity or authority from chain addresses. Public teaching materials support shared learning. The project minimises linkage, documents risks and provides a correction route. | No claim of CARE certification, community consent or delegated authority is made. If an extension concerns Indigenous peoples or community-governed records, engage the appropriate authorities on collective benefit, authority to control, responsibility and ethics before use. |
 
@@ -63,7 +65,7 @@ python3 -m pip install datasets==5.2.0
 HF_HUB_OFFLINE=1 python3 hub/validate_datasets.py
 ~~~
 
-Both readers were tested against all 33 configurations. The 39,244 CSV records include inventories, examples and observations at different resolutions, so this total measures file coverage only.
+Both readers were tested against all 37 configurations. The 52,660 CSV records include inventories, examples and observations at different resolutions, so this total measures file coverage only.
 
 For a browser smoke test, install Playwright with Chromium and run `python3 hub/explorer-source/webtest.py`. Set CHROME_BIN to an existing Chromium executable if needed. Screenshots go to the local proof directory. For an intentional revision, check the source decisions, product digests, figures, card, CSV schema and Croissant record sets first. Run `python3 hub/freeze.py` and review the manifest diff. Do not regenerate a digest merely to silence a mismatch.
 

@@ -1,0 +1,35 @@
+{
+  "scope": "Four.meme V2 launch venues, first 72 hours, transactions held fixed",
+  "source_records": [
+    "F05 (FM01, guide only)",
+    "F22 (FM09, base fee only)"
+  ],
+  "status": "Scenario repricing. Historical minimum and total charges unverified.",
+  "pilot_tokens": 70,
+  "verified_trade_legs": 71,
+  "non_native_excluded": 3,
+  "native_legs": 68,
+  "native_tokens": 51,
+  "native_at_creation": 49,
+  "native_fund_checks": 204,
+  "base_fee_matches_one_percent_integer_truncation": 68,
+  "quote_bnb_counts": {
+    "below_0.01": 55,
+    "0.01_to_below_0.05": 3,
+    "0.05_or_above": 10
+  },
+  "cost_scope": "Quote leg as fee basis, excluding gas, extra fees and taxes.",
+  "basket": {
+    "threshold_bnb": 0.01,
+    "legs": 13,
+    "distinct_tokens": 2,
+    "guide_floor_bnb": 0.001,
+    "scenario_floor_bnb": 0.0002,
+    "guide_within_2pct": 10,
+    "scenario_within_2pct": 13,
+    "guide_total_bnb": 0.02035,
+    "scenario_total_bnb": 0.01804,
+    "change_pct": -11.36
+  },
+  "warning": "Quantities are conditional on the pilot. Do not extrapolate to other tokens or infer behavioural effects."
+}

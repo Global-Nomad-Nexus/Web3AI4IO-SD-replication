@@ -1,0 +1,678 @@
+{
+  "week_utc": "8\u201314 October 2026",
+  "unit": "Eligible listings per protocol role address per week",
+  "rule": "Retain at most k listings per address. Keep on-chain launches fixed.",
+  "objectives": "Maximise eligible listings and minimise HHI of eligible listing shares.",
+  "caution": "Eligibility is a proxy for opportunity. Impressions, ownership, behavioural responses and welfare are unobserved.",
+  "platforms": {
+    "clanker": {
+      "role": "TokenCreated.tokenAdmin",
+      "roles": 275,
+      "tested": 636,
+      "efficient_count": 636,
+      "uncapped": {
+        "k": 636,
+        "retained": 1535,
+        "excluded": 0,
+        "coverage": 1.0,
+        "hhi": 0.1975554117285064,
+        "effective": 5.061870951802958
+      },
+      "minimum_hhi_at_coverage_pct": {
+        "80": {
+          "k": 329,
+          "retained": 1228,
+          "excluded": 307,
+          "coverage": 0.8,
+          "hhi": 0.11222267610266422,
+          "effective": 8.910855049341134
+        },
+        "90": {
+          "k": 483,
+          "retained": 1382,
+          "excluded": 153,
+          "coverage": 0.9003257328990228,
+          "hhi": 0.15407838217646358,
+          "effective": 6.490203141247392
+        },
+        "95": {
+          "k": 560,
+          "retained": 1459,
+          "excluded": 76,
+          "coverage": 0.9504885993485342,
+          "hhi": 0.17597235095347777,
+          "effective": 5.682710917832611
+        }
+      },
+      "selected": [
+        {
+          "k": 1,
+          "retained": 275,
+          "excluded": 1260,
+          "coverage": 0.1791530944625407,
+          "hhi": 0.0036363636363636364,
+          "effective": 275.0,
+          "efficient": true
+        },
+        {
+          "k": 2,
+          "retained": 382,
+          "excluded": 1153,
+          "coverage": 0.2488599348534202,
+          "hhi": 0.004084317864093637,
+          "effective": 244.83892617449663,
+          "efficient": true
+        },
+        {
+          "k": 5,
+          "retained": 511,
+          "excluded": 1024,
+          "coverage": 0.33289902280130296,
+          "hhi": 0.005564470111557477,
+          "effective": 179.7116311080523,
+          "efficient": true
+        },
+        {
+          "k": 10,
+          "retained": 618,
+          "excluded": 917,
+          "coverage": 0.4026058631921824,
+          "hhi": 0.007886385773085744,
+          "effective": 126.800796812749,
+          "efficient": true
+        },
+        {
+          "k": 20,
+          "retained": 691,
+          "excluded": 844,
+          "coverage": 0.4501628664495114,
+          "hhi": 0.010712468140093533,
+          "effective": 93.34916911045943,
+          "efficient": true
+        },
+        {
+          "k": 25,
+          "retained": 710,
+          "excluded": 825,
+          "coverage": 0.46254071661237783,
+          "hhi": 0.011834953382265423,
+          "effective": 84.4954743546765,
+          "efficient": true
+        },
+        {
+          "k": 50,
+          "retained": 762,
+          "excluded": 773,
+          "coverage": 0.49641693811074916,
+          "hhi": 0.016912256046734315,
+          "effective": 59.128716904276985,
+          "efficient": true
+        },
+        {
+          "k": 100,
+          "retained": 862,
+          "excluded": 673,
+          "coverage": 0.5615635179153095,
+          "hhi": 0.03340313628802601,
+          "effective": 29.93730862207897,
+          "efficient": true
+        },
+        {
+          "k": 150,
+          "retained": 962,
+          "excluded": 573,
+          "coverage": 0.6267100977198697,
+          "hhi": 0.05383361932218481,
+          "effective": 18.57575270975512,
+          "efficient": true
+        },
+        {
+          "k": 200,
+          "retained": 1062,
+          "excluded": 473,
+          "coverage": 0.6918566775244299,
+          "hhi": 0.07520543621280958,
+          "effective": 13.296911105871256,
+          "efficient": true
+        },
+        {
+          "k": 237,
+          "retained": 1136,
+          "excluded": 399,
+          "coverage": 0.7400651465798046,
+          "hhi": 0.09078524846260663,
+          "effective": 11.01500537735366,
+          "efficient": true
+        },
+        {
+          "k": 300,
+          "retained": 1199,
+          "excluded": 336,
+          "coverage": 0.7811074918566775,
+          "hhi": 0.10502844669696251,
+          "effective": 9.521230023379186,
+          "efficient": true
+        },
+        {
+          "k": 329,
+          "retained": 1228,
+          "excluded": 307,
+          "coverage": 0.8,
+          "hhi": 0.11222267610266422,
+          "effective": 8.910855049341134,
+          "efficient": true
+        },
+        {
+          "k": 400,
+          "retained": 1299,
+          "excluded": 236,
+          "coverage": 0.8462540716612378,
+          "hhi": 0.13096412767326795,
+          "effective": 7.635678698939766,
+          "efficient": true
+        },
+        {
+          "k": 483,
+          "retained": 1382,
+          "excluded": 153,
+          "coverage": 0.9003257328990228,
+          "hhi": 0.15407838217646358,
+          "effective": 6.490203141247392,
+          "efficient": true
+        },
+        {
+          "k": 500,
+          "retained": 1399,
+          "excluded": 136,
+          "coverage": 0.9114006514657981,
+          "hhi": 0.15889476860067003,
+          "effective": 6.293473402596233,
+          "efficient": true
+        },
+        {
+          "k": 560,
+          "retained": 1459,
+          "excluded": 76,
+          "coverage": 0.9504885993485342,
+          "hhi": 0.17597235095347777,
+          "effective": 5.682710917832611,
+          "efficient": true
+        },
+        {
+          "k": 600,
+          "retained": 1499,
+          "excluded": 36,
+          "coverage": 0.9765472312703583,
+          "hhi": 0.18735594688208862,
+          "effective": 5.337433994712451,
+          "efficient": true
+        },
+        {
+          "k": 636,
+          "retained": 1535,
+          "excluded": 0,
+          "coverage": 1.0,
+          "hhi": 0.1975554117285064,
+          "effective": 5.061870951802958,
+          "efficient": true
+        }
+      ],
+      "two_largest_only": {
+        "k": null,
+        "retained": 873,
+        "excluded": 662,
+        "coverage": 0.5687296416938111,
+        "hhi": 0.6044449168054227,
+        "effective": 1.6544104718179153
+      },
+      "dominating_cap": {
+        "k": 106,
+        "retained": 874,
+        "excluded": 661,
+        "coverage": 0.5693811074918567,
+        "hhi": 0.03572831192497212,
+        "effective": 27.989007767844058
+      }
+    },
+    "pump.fun": {
+      "role": "creator argument",
+      "roles": 98477,
+      "tested": 3140,
+      "efficient_count": 3140,
+      "uncapped": {
+        "k": 3140,
+        "retained": 330061,
+        "excluded": 0,
+        "coverage": 1.0,
+        "hhi": 0.0009307718885249384,
+        "effective": 1074.3770974698994
+      },
+      "minimum_hhi_at_coverage_pct": {
+        "80": {
+          "k": 143,
+          "retained": 264290,
+          "excluded": 65771,
+          "coverage": 0.8007307740084408,
+          "hhi": 0.00015946916136729466,
+          "effective": 6270.8049094004255
+        },
+        "90": {
+          "k": 400,
+          "retained": 297060,
+          "excluded": 33001,
+          "coverage": 0.9000154516892332,
+          "hhi": 0.0003028880044114088,
+          "effective": 3301.5503599862377
+        },
+        "95": {
+          "k": 926,
+          "retained": 313573,
+          "excluded": 16488,
+          "coverage": 0.9500455976319528,
+          "hhi": 0.00047801963239586993,
+          "effective": 2091.9642881358777
+        }
+      },
+      "selected": [
+        {
+          "k": 1,
+          "retained": 98477,
+          "excluded": 231584,
+          "coverage": 0.29836000012118974,
+          "hhi": 1.0154655401768941e-05,
+          "effective": 98477.0,
+          "efficient": true
+        },
+        {
+          "k": 2,
+          "retained": 117103,
+          "excluded": 212958,
+          "coverage": 0.35479199299523423,
+          "hhi": 1.1256014910772035e-05,
+          "effective": 88841.38906417026,
+          "efficient": true
+        },
+        {
+          "k": 5,
+          "retained": 142895,
+          "excluded": 187166,
+          "coverage": 0.43293512411342144,
+          "hhi": 1.5967251235544943e-05,
+          "effective": 62628.18723449936,
+          "efficient": true
+        },
+        {
+          "k": 10,
+          "retained": 164471,
+          "excluded": 165590,
+          "coverage": 0.4983048587988281,
+          "hhi": 2.3646366537505754e-05,
+          "effective": 42289.79528055143,
+          "efficient": true
+        },
+        {
+          "k": 20,
+          "retained": 187354,
+          "excluded": 142707,
+          "coverage": 0.5676344675681162,
+          "hhi": 3.7134629814629886e-05,
+          "effective": 26929.041840240217,
+          "efficient": true
+        },
+        {
+          "k": 25,
+          "retained": 195150,
+          "excluded": 134911,
+          "coverage": 0.5912543438940074,
+          "hhi": 4.3407539310472135e-05,
+          "effective": 23037.472657629973,
+          "efficient": true
+        },
+        {
+          "k": 50,
+          "retained": 221394,
+          "excluded": 108667,
+          "coverage": 0.6707669188422746,
+          "hhi": 7.258333143162114e-05,
+          "effective": 13777.26786958069,
+          "efficient": true
+        },
+        {
+          "k": 100,
+          "retained": 249823,
+          "excluded": 80238,
+          "coverage": 0.7568994822169235,
+          "hhi": 0.00012282568359988397,
+          "effective": 8141.619657152429,
+          "efficient": true
+        },
+        {
+          "k": 143,
+          "retained": 264290,
+          "excluded": 65771,
+          "coverage": 0.8007307740084408,
+          "hhi": 0.00015946916136729466,
+          "effective": 6270.8049094004255,
+          "efficient": true
+        },
+        {
+          "k": 150,
+          "retained": 266180,
+          "excluded": 63881,
+          "coverage": 0.8064569882536864,
+          "hhi": 0.00016502662253044145,
+          "effective": 6059.628347635462,
+          "efficient": true
+        },
+        {
+          "k": 200,
+          "retained": 277190,
+          "excluded": 52871,
+          "coverage": 0.8398144585394821,
+          "hhi": 0.0002018733662870115,
+          "effective": 4953.600459499247,
+          "efficient": true
+        },
+        {
+          "k": 237,
+          "retained": 282892,
+          "excluded": 47169,
+          "coverage": 0.8570900530507997,
+          "hhi": 0.0002248099934209951,
+          "effective": 4448.200832991127,
+          "efficient": true
+        },
+        {
+          "k": 300,
+          "retained": 289693,
+          "excluded": 40368,
+          "coverage": 0.8776953351047231,
+          "hhi": 0.00025757015059793515,
+          "effective": 3882.437455110983,
+          "efficient": true
+        },
+        {
+          "k": 400,
+          "retained": 297060,
+          "excluded": 33001,
+          "coverage": 0.9000154516892332,
+          "hhi": 0.0003028880044114088,
+          "effective": 3301.5503599862377,
+          "efficient": true
+        },
+        {
+          "k": 500,
+          "retained": 301979,
+          "excluded": 28082,
+          "coverage": 0.9149187574418062,
+          "hhi": 0.0003413059073463102,
+          "effective": 2929.922918050574,
+          "efficient": true
+        },
+        {
+          "k": 600,
+          "retained": 305820,
+          "excluded": 24241,
+          "coverage": 0.9265560002544984,
+          "hhi": 0.00037780936005468366,
+          "effective": 2646.8375475273065,
+          "efficient": true
+        },
+        {
+          "k": 926,
+          "retained": 313573,
+          "excluded": 16488,
+          "coverage": 0.9500455976319528,
+          "hhi": 0.00047801963239586993,
+          "effective": 2091.9642881358777,
+          "efficient": true
+        },
+        {
+          "k": 3140,
+          "retained": 330061,
+          "excluded": 0,
+          "coverage": 1.0,
+          "hhi": 0.0009307718885249384,
+          "effective": 1074.3770974698994,
+          "efficient": true
+        }
+      ],
+      "two_largest_only": {
+        "k": null,
+        "retained": 6115,
+        "excluded": 323946,
+        "coverage": 0.018526878364908305,
+        "hhi": 0.5003640365333559,
+        "effective": 1.9985449132760296
+      },
+      "dominating_cap": {
+        "k": 1,
+        "retained": 98477,
+        "excluded": 231584,
+        "coverage": 0.29836000012118974,
+        "hhi": 1.0154655401768941e-05,
+        "effective": 98477.0
+      }
+    },
+    "four.meme": {
+      "role": "TokenCreate.creator",
+      "roles": 1359,
+      "tested": 535,
+      "efficient_count": 535,
+      "uncapped": {
+        "k": 535,
+        "retained": 35777,
+        "excluded": 0,
+        "coverage": 1.0,
+        "hhi": 0.0030499485361150545,
+        "effective": 327.87438481626776
+      },
+      "minimum_hhi_at_coverage_pct": {
+        "80": {
+          "k": 68,
+          "retained": 28667,
+          "excluded": 7110,
+          "coverage": 0.8012689716857199,
+          "hhi": 0.001311412849604983,
+          "effective": 762.5363746445025
+        },
+        "90": {
+          "k": 121,
+          "retained": 32222,
+          "excluded": 3555,
+          "coverage": 0.90063448584286,
+          "hhi": 0.0016602281790493079,
+          "effective": 602.3268443573987
+        },
+        "95": {
+          "k": 305,
+          "retained": 33993,
+          "excluded": 1784,
+          "coverage": 0.9501355619532101,
+          "hhi": 0.0021273957925214936,
+          "effective": 470.05827665699724
+        }
+      },
+      "selected": [
+        {
+          "k": 1,
+          "retained": 1359,
+          "excluded": 34418,
+          "coverage": 0.03798529781703329,
+          "hhi": 0.0007358351729212656,
+          "effective": 1359.0,
+          "efficient": true
+        },
+        {
+          "k": 2,
+          "retained": 2403,
+          "excluded": 33374,
+          "coverage": 0.0671660564049529,
+          "hhi": 0.0007777419299533511,
+          "effective": 1285.7735470941884,
+          "efficient": true
+        },
+        {
+          "k": 5,
+          "retained": 5233,
+          "excluded": 30544,
+          "coverage": 0.14626715487603767,
+          "hhi": 0.0008847043646084804,
+          "effective": 1130.3210880422669,
+          "efficient": true
+        },
+        {
+          "k": 10,
+          "retained": 9694,
+          "excluded": 26083,
+          "coverage": 0.27095620091119993,
+          "hhi": 0.0009681651564487726,
+          "effective": 1032.8816249368008,
+          "efficient": true
+        },
+        {
+          "k": 20,
+          "retained": 18083,
+          "excluded": 17694,
+          "coverage": 0.5054364535875003,
+          "hhi": 0.001043866468506179,
+          "effective": 957.9769349532284,
+          "efficient": true
+        },
+        {
+          "k": 25,
+          "retained": 21402,
+          "excluded": 14375,
+          "coverage": 0.5982055510523521,
+          "hhi": 0.001068836805166675,
+          "effective": 935.5965243394284,
+          "efficient": true
+        },
+        {
+          "k": 50,
+          "retained": 26941,
+          "excluded": 8836,
+          "coverage": 0.7530256868938144,
+          "hhi": 0.0012073792970549852,
+          "effective": 828.2401416350103,
+          "efficient": true
+        },
+        {
+          "k": 68,
+          "retained": 28667,
+          "excluded": 7110,
+          "coverage": 0.8012689716857199,
+          "hhi": 0.001311412849604983,
+          "effective": 762.5363746445025,
+          "efficient": true
+        },
+        {
+          "k": 100,
+          "retained": 31204,
+          "excluded": 4573,
+          "coverage": 0.8721804511278195,
+          "hhi": 0.0015429680827570827,
+          "effective": 648.1015460884521,
+          "efficient": true
+        },
+        {
+          "k": 121,
+          "retained": 32222,
+          "excluded": 3555,
+          "coverage": 0.90063448584286,
+          "hhi": 0.0016602281790493079,
+          "effective": 602.3268443573987,
+          "efficient": true
+        },
+        {
+          "k": 150,
+          "retained": 32598,
+          "excluded": 3179,
+          "coverage": 0.9111440310814211,
+          "hhi": 0.0017160560868394552,
+          "effective": 582.7315363810451,
+          "efficient": true
+        },
+        {
+          "k": 200,
+          "retained": 33048,
+          "excluded": 2729,
+          "coverage": 0.9237219442658692,
+          "hhi": 0.0018138489874194566,
+          "effective": 551.313812194856,
+          "efficient": true
+        },
+        {
+          "k": 237,
+          "retained": 33381,
+          "excluded": 2396,
+          "coverage": 0.9330296000223607,
+          "hhi": 0.0019084356714196354,
+          "effective": 523.989367300039,
+          "efficient": true
+        },
+        {
+          "k": 300,
+          "retained": 33948,
+          "excluded": 1829,
+          "coverage": 0.9488777706347653,
+          "hhi": 0.0021094162560725918,
+          "effective": 474.06480210873406,
+          "efficient": true
+        },
+        {
+          "k": 305,
+          "retained": 33993,
+          "excluded": 1784,
+          "coverage": 0.9501355619532101,
+          "hhi": 0.0021273957925214936,
+          "effective": 470.05827665699724,
+          "efficient": true
+        },
+        {
+          "k": 400,
+          "retained": 34848,
+          "excluded": 929,
+          "coverage": 0.9740335970036615,
+          "hhi": 0.0025206477181026394,
+          "effective": 396.7234266090652,
+          "efficient": true
+        },
+        {
+          "k": 500,
+          "retained": 35683,
+          "excluded": 94,
+          "coverage": 0.9973726136903597,
+          "hhi": 0.0029898808568984735,
+          "effective": 334.4614878859558,
+          "efficient": true
+        },
+        {
+          "k": 535,
+          "retained": 35777,
+          "excluded": 0,
+          "coverage": 1.0,
+          "hhi": 0.0030499485361150545,
+          "effective": 327.87438481626776,
+          "efficient": true
+        }
+      ],
+      "two_largest_only": {
+        "k": null,
+        "retained": 1066,
+        "excluded": 34711,
+        "coverage": 0.029795678788048188,
+        "hhi": 0.5000070400473091,
+        "effective": 1.9999718402072562
+      },
+      "dominating_cap": {
+        "k": 1,
+        "retained": 1359,
+        "excluded": 34418,
+        "coverage": 0.03798529781703329,
+        "hhi": 0.0007358351729212656,
+        "effective": 1359.0
+      }
+    }
+  }
+}

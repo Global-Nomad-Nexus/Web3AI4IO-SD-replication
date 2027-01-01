@@ -36,9 +36,9 @@ def check():
     require(len(rights)==42 and len(expected)==19 and expected=={f:s for f,s in paths["dataset"].items() if f.startswith('data/')},"Source eligibility or byte mismatch")
     require(len(read("metadata/fields.csv"))==511 and len(read("metadata/table_catalogue.csv"))==42,"Inventory mismatch")
     conf=yaml.safe_load((ROOT/"dataset/README.md").read_text().split("---")[1])["configs"]
-    require(len(conf)==len(set(c["config_name"] for c in conf))==33,"Configurations differ")
+    require(len(conf)==len(set(c["config_name"] for c in conf))==37,"Configurations differ")
     cr=json.loads((ROOT/"dataset/croissant.json").read_text())
-    require(len(cr["recordSet"])==33 and len(cr["distribution"])==33,"Croissant inventory mismatch")
+    require(len(cr["recordSet"])==37 and len(cr["distribution"])==37,"Croissant inventory mismatch")
     for obj in cr["distribution"]:
         require(paths["dataset"][obj["contentUrl"]]==obj["sha256"],"Distribution mismatch")
     for c in conf:
@@ -63,7 +63,7 @@ def check():
     require(sc["sdk"]=="static" and sc["app_file"]=="index.html" and set(paths["space"])=={"README.md","index.html"},"Unexpected Space")
     body=(ROOT/'space/index.html').read_text()
     require(TARGET['dataset'] in body and '__DATA__' not in body and '<script src=' not in body,"Space payload")
-    print("Verified 19 permitted source files, 33 data configurations, 630 token-days, 167,136 links, 12,240 event minutes and the static Space.",flush=True)
+    print("Verified 19 permitted source files, 37 data configurations, 630 token-days, 167,136 links, 12,240 event minutes and the static Space.",flush=True)
     return paths
 def deploy(pathmap,token,api=None):
     from huggingface_hub import HfApi, CommitOperationAdd
