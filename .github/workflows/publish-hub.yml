@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/check-tools"
-          "$RUNNER_TEMP/check-tools/bin/python" -m pip install -q --disable-pip-version-check 'datasets==5.2.0' 'huggingface_hub==2.9.0' 'PyYAML==6.0.3' 'playwright==1.62.0'
+          "$RUNNER_TEMP/check-tools/bin/python" -m pip install -q --disable-pip-version-check 'datasets==5.2.0' 'huggingface_hub==2.9.0' 'PyYAML==6.0.3' 'playwright==1.62.0' 'httpx==0.28.1'
       - name: Read back private snapshots and verify the live static page
         id: remote
         if: github.event_name == 'workflow_dispatch' || steps.review.outputs.upload == 'yes' || steps.review.outputs.verify == 'yes'
