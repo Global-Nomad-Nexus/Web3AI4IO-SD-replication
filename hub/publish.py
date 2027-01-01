@@ -87,13 +87,21 @@ def deploy(pathmap,token,api=None):
             info=api.repo_info(repo_id=rid,repo_type=kind)
         require(info.id==rid and info.private is True,"Target must be private and owned by the specified personal account")
         names={v.rfilename for v in (info.siblings or [])}
+        previous = None
+        extras = {}
         if MARKER in names:
             m=json.loads(Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename=MARKER,revision=info.sha)).read_text())
             require(m.get("source")==SOURCE and m.get("target")==rid,"Unrecognised repository provenance")
-            require(names<=set(pathmap[kind])|{MARKER,'.gitattributes'},"Unmanaged paths in a previous release")
+            previous = m
+            extras = m.get("starter_files",{})
+            require(set(extras) <= ({"style.css"} if kind=="space" else set()),"Unknown template files")
+            require(names<=set(pathmap[kind])|{MARKER,'.gitattributes'}|set(extras),"Unmanaged paths in a previous release")
+            for x,expected in extras.items():
+                data=Path(api.hf_hub_download(repo_id=rid, repo_type=kind, filename=x,revision=info.sha,token=token)).read_bytes()
+                require(hashlib.sha256(data).hexdigest()==expected,"Changed template file")
         else:
             simple={'.gitattributes','README.md'}
-            static={'index.html','style.css','styles.css','script.js'}
+            static={'index.html','style.css'}
             bootstrap=bool(info.created_at and first_run[0]<=info.created_at<=first_run[1])
             print("Preflight",kind,"private",info.private,"created in release",fresh or bootstrap,
                   "files",len(names),"starter paths",sorted(names&(simple|static)),
@@ -107,17 +115,26 @@ def deploy(pathmap,token,api=None):
                 default='https://huggingface.co/docs/hub/spaces-config-reference' in prior and len(prior)<700
                 print("Starter card",kind,"static", 'sdk: static' in prior,"default",default,flush=True)
                 require(kind=='space' and 'sdk: static' in prior and default and (fresh or bootstrap),"Existing README requires review")
-        plans.append((kind,rid,info.sha))
+            if "style.css" in names:
+                css=Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename="style.css",revision=info.sha,token=token)).read_bytes()
+                extras["style.css"]=hashlib.sha256(css).hexdigest()
+        plans.append((kind,rid,info.sha,previous,extras))
     revisions={}
-    for kind,rid,old in plans:
+    for kind,rid,old,previous,extras in plans:
         require(api.repo_info(repo_id=rid,repo_type=kind).private is True,"Visibility changed")
         h=os.getenv("GITHUB_SHA","local")
-        marker=json.dumps(dict(source=SOURCE,revision=h,target=rid,sha256=pathmap[kind],uses_dataset_revision=revisions.get("dataset")),indent=2).encode()
-        ops=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(ROOT/kind/f))for f in pathmap[kind]]
-        ops.append(CommitOperationAdd(path_in_repo=MARKER,path_or_fileobj=marker))
-        commit=api.create_commit(repo_id=rid,repo_type=kind,operations=ops,parent_commit=old or None,commit_message="Web3AI4IO paper edition from GitHub "+h[:12],num_threads=3)
+        marker=json.dumps(dict(source=SOURCE,revision=h,target=rid,starter_files=extras,sha256=pathmap[kind],uses_dataset_revision=revisions.get("dataset")),indent=2).encode()
+        if previous and previous.get("sha256")==pathmap[kind] and previous.get("uses_dataset_revision")==revisions.get("dataset"):
+            expected_sha=old
+            marker=Path(api.hf_hub_download(repo_id=rid,repo_type=kind,filename=MARKER,revision=old,token=token)).read_bytes()
+            print("Reusing matching private revision",kind,flush=True)
+        else:
+            ops=[CommitOperationAdd(path_in_repo=f,path_or_fileobj=str(ROOT/kind/f))for f in pathmap[kind]]
+            ops.append(CommitOperationAdd(path_in_repo=MARKER,path_or_fileobj=marker))
+            commit=api.create_commit(repo_id=rid,repo_type=kind,operations=ops,parent_commit=old or None,commit_message="Web3AI4IO paper edition from GitHub "+h[:12],num_threads=3)
+            expected_sha=commit.oid
         info=api.repo_info(repo_id=rid,repo_type=kind,files_metadata=True)
-        require(info.private is True and info.sha==commit.oid,"Remote revision mismatch")
+        require(info.private is True and info.sha==expected_sha,"Remote revision mismatch")
         remote={s.rfilename:s for s in info.siblings}
         for name in [*pathmap[kind],MARKER]:
             data=marker if name==MARKER else (ROOT/kind/name).read_bytes()

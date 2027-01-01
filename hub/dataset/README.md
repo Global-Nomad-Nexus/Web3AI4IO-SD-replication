@@ -2,7 +2,7 @@
 pretty_name: Web3AI4IO · Market entry, structure and dynamics
 license: other
 license_name: source-specific-terms
-license_link: metadata/rights_manifest.csv
+license_link: https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/5ad733fa62294d7c91b2be32c10a35d6267688fa/hub/dataset/metadata/rights_manifest.csv
 language:
 - en
 tags:
