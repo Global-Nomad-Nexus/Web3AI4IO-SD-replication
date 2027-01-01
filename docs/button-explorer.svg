@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="36" viewBox="0 0 120 36" role="img" aria-labelledby="title desc">
+  <title id="title">3D Explorer</title>
+  <desc id="desc">Explore the six interactive figures on Hugging Face</desc>
+  <rect x="0.5" y="0.5" width="119" height="35" rx="9" fill="#0b1e2c" stroke="#365362"/>
+  <g transform="translate(8 8)" fill="none" stroke="#77efda" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m10 1.5 7.5 4.25v8.5L10 18.5l-7.5-4.25v-8.5L10 1.5Zm0 17V10L2.5 5.75M10 10l7.5-4.25"/></g>
+  <text x="33" y="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="14" fill="#77efda">3D Explorer</text>
+</svg>

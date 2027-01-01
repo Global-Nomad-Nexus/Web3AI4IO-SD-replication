@@ -1,0 +1,55 @@
+name: Refresh public Web3AI4IO organisation links
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/refresh-organisation-links.yml]
+
+permissions: {}
+concurrency:
+  group: web3ai4io-org-links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    if: >-
+      github.repository == 'sunshineluyao/Web3AI4IO-SD-replication' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Refresh public Web3AI4IO organisation links')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Prepare exact public source without credentials
+        run: |
+          set -euo pipefail
+          git init -q .
+          git -c credential.helper= fetch -q --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          python3 -m venv "$RUNNER_TEMP/links"
+          "$RUNNER_TEMP/links/bin/python" -m pip install -q --disable-pip-version-check 'huggingface_hub==1.33.0' 'httpx==0.28.1'
+      - name: Update links in the two existing public repositories
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: '"$RUNNER_TEMP/links/bin/python" -I tools/organisation_links.py update'
+      - name: Verify anonymous access and live app
+        if: always()
+        run: '"$RUNNER_TEMP/links/bin/python" -I tools/organisation_links.py verify'
+      - name: Test published data and all six interactive figures without credentials
+        if: always()
+        run: |
+          set -euo pipefail
+          CHECK="$RUNNER_TEMP/public-check"
+          test -f "$CHECK/space/index.html"
+          python3 -m venv "$RUNNER_TEMP/test"
+          py="$RUNNER_TEMP/test/bin/python"
+          "$py" -m pip install -q --disable-pip-version-check 'datasets==5.2.0' 'huggingface_hub==2.9.0' 'PyYAML==6.0.3' 'playwright==1.62.0'
+          cp hub/validate_datasets.py "$CHECK/validate_datasets.py"
+          export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+          "$py" -I "$CHECK/validate_datasets.py"
+          export CHROME_BIN="$(command -v google-chrome)"
+          "$py" -I hub/explorer-source/ui_check.py "$CHECK/space/index.html" --dataset "$CHECK/dataset"

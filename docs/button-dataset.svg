@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94" height="36" viewBox="0 0 94 36" role="img" aria-labelledby="title desc">
+  <title id="title">Dataset</title>
+  <desc id="desc">Open the public Hugging Face dataset</desc>
+  <rect x="0.5" y="0.5" width="93" height="35" rx="9" fill="#0b1e2c" stroke="#365362"/>
+  <g transform="translate(8 8)" fill="none" stroke="#77efda" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="10" cy="4.5" rx="7" ry="2.8"/><path d="M3 4.5v11c0 3.7 14 3.7 14 0v-11M3 10c0 3.7 14 3.7 14 0"/></g>
+  <text x="33" y="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="14" fill="#77efda">Dataset</text>
+</svg>

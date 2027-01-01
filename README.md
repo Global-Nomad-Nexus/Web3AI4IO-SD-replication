@@ -4,17 +4,22 @@
 </picture>
 
 <p align="center">
-  <a href="https://colab.research.google.com/github/sunshineluyao/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb"><img height="36" alt="Open in Colab" src="docs/button-colab.svg"></a>
-  <a href="docs/REPRODUCE.md"><img height="36" alt="Reproduce" src="docs/button-run.svg"></a>
-  <a href="gallery/FIGURES.md"><img height="36" alt="Figure gallery" src="docs/button-figures.svg"></a>
-  <a href="release/governance.md"><img height="36" alt="Data governance" src="docs/button-rights.svg"></a>
+  <a href="https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd"><img src="docs/button-dataset.svg" width="94" height="36" alt="Dataset" title="Open the public Hugging Face dataset"></a>
+  <a href="https://huggingface.co/spaces/global-nomad-nexus/web3ai4io-explorer"><img src="docs/button-explorer.svg" width="120" height="36" alt="3D Explorer" title="Explore the six interactive figures on Hugging Face"></a>
+  <a href="#reproduce"><img src="docs/button-run.svg" width="112" height="36" alt="Reproduce" title="Run the offline checks and rebuild the figures"></a>
+  <a href="https://colab.research.google.com/github/Global-Nomad-Nexus/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb"><img src="docs/button-colab.svg" width="77" height="36" alt="Colab" title="Open the archived reproduction notebook in Colab"></a>
+  <a href="gallery/FIGURES.md"><img src="docs/button-figures.svg" width="90" height="36" alt="Figures" title="Browse the figure gallery and source files"></a>
+  <a href="#data-governance"><img src="docs/button-rights.svg" width="89" height="36" alt="Rights" title="Review source permissions and responsible use"></a>
+  <a href="#cite"><img src="docs/button-cite.svg" width="70" height="36" alt="Cite" title="Get the six-author citation in BibTeX and CFF"></a>
 </p>
 
 # A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms
 
+Shilin&nbsp;Ou · Yutian&nbsp;Wang · Luyao&nbsp;Zhang · Xuewen&nbsp;Yu · Lingfang&nbsp;Li · Lin&nbsp;William&nbsp;Cong
+
 **How might programmable rules shape market entry, structure and dynamics?**
 
-[Five routes into the data](hub/README.md) · [Data card](hub/dataset/README.md) · [Teaching explorer](hub/space) · [Figure 4](gallery/figure4) · [Offline checks](reproduce/token_age)
+[Five routes into the data](hub/README.md) · [Data dictionary](hub/dataset/metadata/fields.csv) · [Croissant](hub/dataset/croissant.json) · [Offline checks](reproduce/token_age) · [Citation files](#cite)
 
 Five layers connect each launch to its token information, economic context, public reports, platform rules and macroeconomic environment. Two panels and temporal networks let researchers change the unit of analysis. The [table guide](hub/dataset/metadata/source_to_products.md) traces all 33 layer tables and nine Polymarket linkage tables to their roles. [Context companions](reproduce/context) add information available at defined times and identify retrospective measures.
 
@@ -24,7 +29,7 @@ Five layers connect each launch to its token information, economic context, publ
 | Collective organisation | [Temporal networks](hub/dataset/products/temporal_hours.csv) | Compare 167,136 address–hour links with the 367,373 launches they represent. [Rebuild the network locally](reproduce/token_age/README.md). |
 | Environmental change | [Calendar-event panel](hub/dataset/products/calendar_event.csv) | Compare 12,240 minute counts around a bridge notice and an inflation announcement. |
 
-Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Replay 168 hours of issuance, switch to issuing addresses and open any of [six interactive figures](hub/README.md#six-figures-as-a-teaching-sequence) in English or Chinese. Choose **3D & data** for tables and CSV exports. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
+Open the [3D Explorer](https://huggingface.co/spaces/global-nomad-nexus/web3ai4io-explorer) or save the [standalone HTML](https://raw.githubusercontent.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication/main/hub/space/index.html) and open it locally. Replay 168 hours of issuance and switch to issuing addresses. The six interactive figures include English and Chinese labels, 2D views and CSV exports. [Load the public dataset](hub/README.md#load-the-public-dataset).
 
 **A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
@@ -53,13 +58,13 @@ Choose how much of the evidence you want to rebuild. No wallet or API key is nee
 | Goal | First step | Expected result |
 |---|---|---|
 | Check two comparisons offline | Run the commands below after cloning | Platform concentration of 0.816688 and nine comparisons of network breadth and depth |
-| Redraw the figures | [Run all cells in Colab](https://colab.research.google.com/github/sunshineluyao/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb) or [run locally](gallery/current/README.md) | Two archived tables, saved figure inputs, 10 derived views, 12 vector sheets and 57 components. First data download is about 105 MB |
+| Redraw the figures | [Run all cells in Colab](https://colab.research.google.com/github/Global-Nomad-Nexus/Web3AI4IO-SD-replication/blob/main/notebooks/reproduce_all_figures.ipynb) or [run locally](gallery/current/README.md) | Two archived tables, saved figure inputs, 10 derived views, 12 vector sheets and 57 components. First data download is about 105 MB |
 | Restore all source tables | [Reconstruction guide](docs/REPRODUCE.md) | 15 core and 27 ecosystem CSVs from the frozen edition |
 | Audit the evidence independently | [Native replay and original panel checks](reproduce/REBUILD.md) | A 1.89 GB evidence archive, six preserved inputs and 74 original chart values |
 | Study a later event | [Plan a new week](docs/WORKFLOW.md#another-event-week) | Identify verified dates to reuse and the gaps needing acquisition |
 
 ~~~bash
-git clone --depth 1 https://github.com/sunshineluyao/Web3AI4IO-SD-replication.git
+git clone --depth 1 https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication.git
 cd Web3AI4IO-SD-replication
 python3 reproduce/compare_issuance.py
 python3 reproduce/check_network.py
@@ -97,7 +102,7 @@ A launch records a successful token creation. The separate [210-launch pilot](re
 
 The [rights register](release/rights_manifest.csv) applies to the 15 + 27 edition at [379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8). The earlier 15 + 31 inventory included six one-second Parquet products and uses different groupings. Keep those editions separate.
 
-- **Distribution.** Seven source tables and twelve research derivatives are eligible under their stated terms. Six require narrower derivatives and review. Seventeen use code and documentation only. The [MIT licence](LICENSE) covers repository code. Data rights follow the source. The [paper edition](hub/dataset) contains the distribution files. The [release log](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/actions/workflows/publish-hub.yml) records separate Hub deployments.
+- **Distribution.** Seven source tables and twelve research derivatives are eligible under their stated terms. Six require narrower derivatives and review. Seventeen use code and documentation only. The [MIT licence](LICENSE) covers repository code. Data rights follow the source. The [paper edition](hub/dataset) contains the distribution files. The [public dataset](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd) provides the hosted tables. [Report a data or reproduction problem](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd/discussions) with the revision and the affected file. Omit identifying records and credentials.
 - **Responsible use.** An address records a protocol role. Avoid identity inference, cross-service profiling or claims about common control. Keep fine-grained histories private. Review applicable community authority and rights before extending the dataset.
 - **Information quality.** Keep publication, reference and retrieval dates distinct. Unknown coverage is missing evidence. An interval has zero activity only when its coverage is established.
 
@@ -105,5 +110,18 @@ The [rights register](release/rights_manifest.csv) applies to the 15 + 27 editio
 
 ## Cite
 
-Shilin Ou, Yutian Wang, Luyao Zhang, Xuewen Yu, Lingfang Li and Lin William Cong. *A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms*. Research software and documentation for a Data Descriptor manuscript. Cite the [source revision](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) and the code commit you ran. [Report a reproducibility issue](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/issues).
+Shilin Ou, Yutian Wang, Luyao Zhang, Xuewen Yu, Lingfang Li and Lin William Cong. *A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms*. [Web3AI4IO replication software](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication).
 
+[BibTeX file](CITATION.bib) · [Citation File Format](CITATION.cff) · [Dataset card](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd)
+
+Record the release tag or commit you ran. For data analyses, also identify the dataset revision and configuration, and credit the [original sources](hub/dataset/metadata/rights_manifest.csv). The [source inventory at 379fa57b](https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-Template/tree/379fa57b7a29d1a69693ab3b8d17f3943933acb8) identifies the underlying 42 tables.
+
+~~~bibtex
+@misc{ou_web3ai4io,
+  author       = {Ou, Shilin and Wang, Yutian and Zhang, Luyao and
+                  Yu, Xuewen and Li, Lingfang and Cong, Lin William},
+  title        = {A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch platforms},
+  howpublished = {{Web3AI4IO} replication software on {GitHub}},
+  url          = {https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication}
+}
+~~~
