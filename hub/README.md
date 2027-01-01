@@ -1,6 +1,6 @@
 # Web3AI4IO paper edition
 
-[Data card](dataset/README.md) · [Six-figure teaching site](space) · [Release manifest](publish-manifest.json) · [Source register](dataset/metadata/rights_manifest.csv) · [Validation code](publish.py)
+[Public dataset](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd) · [3D Explorer](https://huggingface.co/spaces/global-nomad-nexus/web3ai4io-explorer) · [Load in Python](#load-the-public-dataset) · [Release manifest](publish-manifest.json) · [Source register](dataset/metadata/rights_manifest.csv) · [Validation code](publish.py)
 
 **How might programmable rules shape market entry, structure and dynamics?** To explore this question, start with Figure 4. The same market can look active at creation and quiet a day later. A high share of returning issuers can coincide with a low share of launches by regular issuers. The explorer lets readers change the measure and examine why the answer changes.
 
@@ -24,7 +24,25 @@ Keep each record in one place. The catalogue connects 42 logical tables, includi
 2. **Reproduction.** The [offline checks](../reproduce/token_age) rebuild Figure 4 from small CSVs. The [full route](../reproduce/REBUILD.md) starts from authorised inputs. It preserves the network topology locally and checks the event windows minute by minute.
 3. **Governance.** The [rights review](dataset/metadata/rights_review.md) explains eligibility by file. Seven eligible files contain source data and twelve contain the team's derived records. Twenty-three remain documented with instructions. The [product dictionary](dataset/metadata/product_dictionary.csv) describes the additional disclosure limits applied to ten new outputs.
 
-The public repository contains the distribution files. The two private Hub destinations let the authors test the same files before copying them to an organisation. A private Hub destination does not make the GitHub files private. Keep provider responses, original metadata payloads, lookup keys, address histories, the by-token evidence archive and the manuscript out of this repository.
+The public repository contains the distribution files. The personal Hub destinations are for testing. Keep provider responses, original metadata payloads, lookup keys, address histories, the by-token evidence archive and the manuscript out of this repository.
+
+## Load the public dataset
+
+Open the [organisation dataset](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd) to browse 37 configurations. With the Python `datasets` package installed, this example checks the three principal products. Select a dataset revision with `revision=` in `load_dataset` when reproducing a specific analysis.
+
+~~~python
+from datasets import load_dataset
+
+repo = "global-nomad-nexus/web3ai4io-sd"
+age = load_dataset(repo, "token-age", split="observations")
+network = load_dataset(repo, "temporal-networks", split="observations")
+events = load_dataset(repo, "calendar-event", split="observations")
+assert len(age) == 630
+assert len(network) == 504 and sum(network["edges"]) == 167136
+assert len(events) == 12240
+~~~
+
+The 630 rows follow 210 sampled tokens at three ages. The network file reports hourly aggregates across all three platforms. The event file counts launches by platform and minute. See the [field dictionary](dataset/metadata/fields.csv) and [citation instructions](../README.md#cite).
 
 ## Verification and data stewardship
 
@@ -34,11 +52,11 @@ The public repository contains the distribution files. The two private Hub desti
 | [FAIR](https://www.go-fair.org/fair-principles/) | **Findable** through named configurations and catalogue keys. **Accessible** through documented paths and access conditions. **Interoperable** through CSV, JSON-LD, explicit units, identifiers and UTC. **Reusable** through licences by source, versions, checksums, scripts and examples. | Confirm public access independently, register a persistent identifier for the exact eligible release and retain the metadata if a file is withdrawn. |
 | [CARE](https://doi.org/10.5334/dsj-2020-043) | CARE concerns Indigenous data governance. The study cannot infer Indigenous identity or authority from chain addresses. Public teaching materials support shared learning. The project minimises linkage, documents risks and provides a correction route. | No claim of CARE certification, community consent or delegated authority is made. If an extension concerns Indigenous peoples or community-governed records, engage the appropriate authorities on collective benefit, authority to control, responsibility and ethics before use. |
 
-[Report a problem](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/issues) with the configuration, version and affected field. Omit identifying records and credentials. For sensitive concerns, use the corresponding author's institutional contact in the paper.
+[Report a problem](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd/discussions) with the configuration, version and affected field. Omit identifying records and credentials. For sensitive concerns, use the corresponding author's institutional contact in the paper.
 
 ## Six figures as a teaching sequence
 
-Download [space/index.html](space/index.html) and open it locally, or open the [private teaching Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) with access. The bilingual replay shows hourly counts on three independently scaled ridges. Select an hour to read the exact values. Compare **Launches** with **Issuing addresses** at the same hour. Select any of the six figures, then choose **3D & data** to rotate a related comparison, switch to 2D and download its full table of plotted series.
+Download [space/index.html](space/index.html) and open it locally, or open the [public teaching Space](https://huggingface.co/spaces/global-nomad-nexus/web3ai4io-explorer). The bilingual replay shows hourly counts on three independently scaled ridges. Select an hour to read the exact values. Compare **Launches** with **Issuing addresses** at the same hour. Select any of the six figures, then choose **3D & data** to rotate a related comparison, switch to 2D and download its full table of plotted series.
 
 | Figure | Visual method | Classroom question |
 |---|---|---|
@@ -49,7 +67,7 @@ Download [space/index.html](space/index.html) and open it locally, or open the [
 | 5 | Retrieval mosaic, concentration rings, return matrix, volatility traces and grouped network | What does each discipline count, and what is its denominator? |
 | 6 | Coverage timeline, rule word cloud, Polymarket flows, autocorrelations, event contrasts and Pareto frontier | Which results are observations, which are diagnostics and which depend on a policy scenario? |
 
-The site embeds aggregates at build time. The network view pools activity by number of active days and core membership. It omits addresses and individual activity sequences. The calculation of core membership uses the original address–hour graph. Figures 1 and 3 include schematic paths. Figure 2 uses a fee-free illustrative model. Links to the private dataset may require authorisation. No credential runs in the browser.
+The site embeds aggregates at build time. The network view pools activity by number of active days and core membership. It omits addresses and individual activity sequences. The calculation of core membership uses the original address–hour graph. Figures 1 and 3 include schematic paths. Figure 2 uses a fee-free illustrative model. Use the [organisation dataset](https://huggingface.co/datasets/global-nomad-nexus/web3ai4io-sd) for public access. No credential runs in the browser.
 
 ## Rebuild and validate
 

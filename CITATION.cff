@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: Please cite this software and record the release tag or commit you used. For data use, also cite
+  the dataset revision and the original sources.
+type: software
+title: A cross-chain dataset and open framework for interdisciplinary scientific inquiry into token launch
+  platforms
+authors:
+- family-names: Ou
+  given-names: Shilin
+  affiliation: Duke Kunshan University
+- family-names: Wang
+  given-names: Yutian
+  affiliation: Duke Kunshan University
+- family-names: Zhang
+  given-names: Luyao
+  affiliation: Duke Kunshan University
+- family-names: Yu
+  given-names: Xuewen
+  affiliation: Fudan University
+- family-names: Li
+  given-names: Lingfang
+  affiliation: Fudan University
+- family-names: Cong
+  given-names: Lin William
+  affiliation: Nanyang Technological University
+repository-code: https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication
+url: https://github.com/Global-Nomad-Nexus/Web3AI4IO-SD-replication
+license: MIT
+abstract: Web3AI4IO provides code and interactive figures for studying token registration, trading and issuance
+  across three blockchains. The code reproduces comparisons from a token-age panel, temporal networks and
+  a calendar-event panel. Data reuse terms vary by source.
+keywords:
+- token launch platforms
+- market entry
+- market structure
+- market dynamics
+- temporal networks
+- reproducible research

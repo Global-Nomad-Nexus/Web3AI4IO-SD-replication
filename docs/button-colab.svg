@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 159 38" width="159" height="38" role="img" aria-labelledby="title desc"><title id="title">Open in Colab</title><desc id="desc">Repository navigation</desc><rect width="159" height="38" rx="15" fill="#10273F"/>
-<path d="M12 25l7 -13 7 13Z" fill="#FFB84D"/>
-<text x="34" y="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" letter-spacing="0" fill="#FFB84D">Open in Colab</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="36" viewBox="0 0 77 36" role="img" aria-labelledby="title desc">
+  <title id="title">Colab</title>
+  <desc id="desc">Open the archived reproduction notebook in Colab</desc>
+  <rect x="0.5" y="0.5" width="76" height="35" rx="9" fill="#0b1e2c" stroke="#365362"/>
+  <g transform="translate(8 8)" fill="none" stroke="#ffc18d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M7.3 6.5a4.7 4.7 0 1 0 0 7M12.7 6.5a4.7 4.7 0 1 1 0 7M4.1 10a2 2 0 0 0 3.9.65l3.9-2.3a2.2 2.2 0 1 1 0 3.25l-3.8-3A2.2 2.2 0 0 0 4.1 10Z"/></g>
+  <text x="33" y="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="14" fill="#ffc18d">Colab</text>
 </svg>

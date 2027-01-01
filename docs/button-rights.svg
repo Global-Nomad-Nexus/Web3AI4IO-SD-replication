@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 184 38" width="184" height="38" role="img" aria-labelledby="title desc"><title id="title">Data governance</title><desc id="desc">Repository navigation</desc><rect width="184" height="38" rx="15" fill="#10273F"/>
-<rect x="13.5" y="13.5" width="11" height="11" rx="1" fill="#C5ADFF"/>
-<text x="34" y="24" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="16" text-anchor="start" letter-spacing="0" fill="#C5ADFF">Data governance</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="89" height="36" viewBox="0 0 89 36" role="img" aria-labelledby="title desc">
+  <title id="title">Rights</title>
+  <desc id="desc">Review source permissions and responsible use</desc>
+  <rect x="0.5" y="0.5" width="88" height="35" rx="9" fill="#0b1e2c" stroke="#365362"/>
+  <g transform="translate(8 8)" fill="none" stroke="#cbb5ff" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M10 1.5c2 1.6 4.8 2.3 7 2.7v5c0 4.1-2.1 7-7 9.3-4.9-2.3-7-5.2-7-9.3v-5c2.2-.4 5-1.1 7-2.7ZM6.8 10l2.1 2.2 4.5-4.6"/></g>
+  <text x="33" y="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="14" fill="#cbb5ff">Rights</text>
 </svg>
