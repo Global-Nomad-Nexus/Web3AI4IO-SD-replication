@@ -32,10 +32,9 @@
   "fig_reuse_gallery": [
     "5a1",
     "5a2",
-    "5a3-key",
-    "5a3-1",
-    "5a3-2",
-    "5a3-3",
+    "5a3"
+  ],
+  "fig_inquiry_examples": [
     "5b",
     "5c",
     "5d",
@@ -61,6 +60,9 @@
     "A1c-4",
     "A1c-5",
     "A1d"
+  ],
+  "fig_core_timing": [
+    "A2-core"
   ],
   "fig_validation": [
     "V1",

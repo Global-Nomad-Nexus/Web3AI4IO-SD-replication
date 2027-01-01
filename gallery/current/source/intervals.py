@@ -40,50 +40,6 @@ def clocks(out):
     p.txt(0,121,'Zero counts require verified coverage.',7.75,SUB)
     p.finish()
 
-def network(out):
-    """Three equally scaled address–day networks. No strokes for zero-count cells."""
-    p=Panel(out,'5a3-key',FULL,28)
-    p.title('a3','Measurement  /  When did the two busiest addresses issue tokens?','8–14 Oct 2026',TEAL)
-    p.txt(0,25,'A and B rank weekly output. Circles mark UTC dates.',7.85,SUB)
-    p.txt(205,25,'Launches per link',7.85,INK,True)
-    widths=(.8,1.6,2.9,4.9)
-    for x,lab,lw in zip([282,317,360,421],['1–9','10–99','100–999','1,000+'],widths):
-        p.line([(x,22.5),(x+10,22.5)],SUB,lw)
-        p.txt(x+15,25,lab,7.85,TEXT)
-    p.finish()
-    rows=read('address_day_edges')
-    cuts=lambda v:sum(v>=q for q in [10,100,1000])
-    for j,(name,_,col,sh) in enumerate(CHAIN):
-        sub=[r for r in rows if r['platform']==PLATFORMS[j]]
-        p=Panel(out,'5a3-'+str(j+1),152,91)
-        p.box(.25,1,151.5,88.8,mix(col,.046),mix(col,.34),.5,4)
-        p.point(8,8.1,sh,col,2.65)
-        p.txt(15,10.85,name,8.6,INK,True)
-        total=sum(int(r['launches'])for r in sub)
-        p.txt(146,10.85,f'A + B   {total:,}',7.85,SUB,True,'right')
-        # Rank A and B sit on opposite sides of the date row, avoiding any crossing.
-        # Ports divide each rank node into seven chronological destinations.
-        for rank,side in [(1,-1),(2,1)]:
-            rset=sorted([r for r in sub if int(r['rank'])==rank],key=lambda z:z['day'])
-            assert len(rset)==7
-            for i,row in enumerate(rset):
-                n=int(row['launches'])
-                if n==0:continue
-                x=76+5.45*(i-3); dest=76+20.95*(i-3)
-                y=50+side*19.8
-                p.curve([x,y,x,50+side*14.8,dest,50+side*19.8,dest,50+side*9.25],mix(col,.90),widths[cuts(n)])
-        for i in range(7):
-            x=76+20.95*(i-3)
-            p.dot(x,50,8.45,WHITE,col,.85)
-            p.txt(x,52.3,str(8+i),8.05,INK,True,'center')
-        for rank,side in [(1,-1),(2,1)]:
-            wk=next(int(r['week_total'])for r in sub if int(r['rank'])==rank)
-            y=50+side*28.4
-            p.box(50,y-7.7,52,15.4,INK,r=3)
-            p.txt(76,y+2.45,('A' if rank==1 else 'B')+f'   {wk:,}',8.25,WHITE,True,'center')
-        p.finish()
-
-
 def validate(out):
     with (BASE.parent/'pilot/observed/coverage.json').open() as f:pilot=json.load(f)
     ext=data('external-check.json')

@@ -1,7 +1,7 @@
 """Measurement and explanation use the archived cohort. Prediction and event contrasts use observed pilot or cohort records."""
 from datetime import datetime
 from visual import *
-import intervals
+import intervals, shutil, tempfile, subprocess, sys
 
 def clock(out):
     p=Panel(out,'5a1',FULL,102)
@@ -232,11 +232,44 @@ def rl(out):
     p.txt(234,73,'Next interval’s liquidity and the chosen measure of participation',7.8,SUB,False,'center')
     p.finish()
 
+def networks(out):
+    """Render the full registry in two linked vector panels and save their component boards."""
+    src=BASE/'temporal'
+    if not (src/'sample.json').exists():
+        raise RuntimeError("Run source/temporal/rebuild.py on the restored registry and derived directory before rendering.")
+    with tempfile.TemporaryDirectory() as scratch:
+        scratch=Path(scratch)/'temporal'
+        shutil.copytree(src,scratch,ignore=shutil.ignore_patterns('__pycache__','art'))
+        for script in ['design','timing','assemble','explorer']:
+            subprocess.run([sys.executable,str(scratch/(script+'.py'))],check=True,cwd=scratch)
+        work=scratch/'art'
+        for name,component in [('Core-and-concentration','5a3'),('Core-through-time','A2-core')]:
+            for ext in ['.pdf','.svg']:
+                shutil.copyfile(work/(name+ext),out/'panels'/(component+ext))
+        dest=out/'network'
+        shutil.copytree(work,dest,dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.png'))
+        assert len(list((dest/'panels').glob('*.svg')))==23
+        for item in ['rewired.csv','within.csv','dictionary.csv']:
+            shutil.copyfile(src/item,dest/item)
+
+def assemble_sheet(out,stem,parts):
+    entries=[]
+    for name,x,y,width in parts:
+        with pdf.open(out/'panels'/(name+'.pdf')) as doc:
+            height=doc[0].rect.height*width/doc[0].rect.width
+        assert x>=0 and x+width<=504 and all(y>=p[2]+p[4] for p in entries)
+        entries.append((name,x,y,width,height))
+    board=out/'layouts'/(stem+'.drawio')
+    layout(out/'panels',(504,y+height),entries,board)
+    plate=out/'plates'/(stem+'.pdf')
+    export(board,out/'panels',plate)
+    vector_svg(plate)
+
 def build(out):
     g=data('gallery_data.json')
     evidence=data('gallery-extension.json')
-    clock(out);measure(out);intervals.network(out);language(out,g);network(out,g)
+    clock(out);measure(out);networks(out);language(out,g);network(out,g)
     calibration(out,evidence);did(out,evidence);rl(out)
-    place(out,'fig_reuse_gallery',[('5a1',0,0),('5a2',0,104),('5a3-key',0,207),
-        ('5a3-1',0,235),('5a3-2',158,235),('5a3-3',316,235),
-        ('5b',0,329),('5c',242,329),('5d',0,430),('5e',242,430),('5f',0,555)])
+    assemble_sheet(out,'fig_reuse_gallery',[('5a1',18,0,468),('5a2',18,104,468),('5a3',0,205,504)])
+    place(out,'fig_inquiry_examples',[('5b',0,0),('5c',242,0),('5d',0,101),('5e',242,101),('5f',0,226)])
+    assemble_sheet(out,'fig_core_timing',[('A2-core',0,0,504)])

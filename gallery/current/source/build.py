@@ -1,4 +1,4 @@
-"""Draw all five main figures and five appendix pages. No API calls."""
+"""Draw five numbered main figures on six sheets and six appendix sheets. No API calls."""
 from pathlib import Path
 import hashlib,shutil,subprocess,sys,csv,json,base64,tempfile
 import pymupdf as pdf
@@ -24,7 +24,7 @@ def existing(out):
 
 def verify(out):
     info={}
-    for stem in ['figure1','figure2','fig_address_activity','fig_coverage_gallery','fig_reuse_gallery','fig6_research_roadmap','fig_inquiry_matrix','fig_validation','fig2_six_table_relations','fig3_overview']:
+    for stem in ['figure1','figure2','fig_address_activity','fig_coverage_gallery','fig_reuse_gallery','fig_inquiry_examples','fig6_research_roadmap','fig_inquiry_matrix','fig_core_timing','fig_validation','fig2_six_table_relations','fig3_overview']:
         board=decoded_model(out/'layouts'/(stem+'.drawio'))
         names=[]
         for ob in board.findall('root/object'):
@@ -45,17 +45,17 @@ def verify(out):
     with (out/'inquiry-matrix.csv').open(encoding='utf8') as f: questions=list(csv.DictReader(f))
     assert len(questions)==len({(a['discipline'],a['mode'])for a in questions})==25
     assert sum(a['status']=='measured' for a in questions)==5
-    for name in ('fig_reuse_gallery','fig_inquiry_matrix'):
+    for name in ('fig_reuse_gallery','fig_inquiry_examples','fig_inquiry_matrix','fig_core_timing'):
         with pdf.open(out/'plates'/(name+'.pdf')) as doc:
             doc[0].get_pixmap(matrix=pdf.Matrix(3,3)).save(out/'plates'/(name+'.png'))
-    n=sum(map(len,info.values()));assert n==56,n
+    n=sum(map(len,info.values()));assert n==54,n
     (out/'figure-index.json').write_text(json.dumps(info,indent=2))
-    print('Verified 10 native vector plates and 56 separately movable PDF/SVG components')
+    print('Verified 12 vector sheets, 54 movable components and 23 nested network objects')
 def run(out):
     out.mkdir(exist_ok=True,parents=True)
     for mod in [address,coverage_art,reuse,roadmap,inquiry]:mod.build(out)
     intervals.validate(out)
     existing(out)
     verify(out)
-if __name__=='__main__':run(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else BASE/'exports')
+if __name__=='__main__':run(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else BASE.parent/'exports')
 

@@ -1,0 +1,34 @@
+file,variable,unit,meaning
+daily,platform,category,Issuer role defined separately on each platform
+daily,october,day,UTC date in October 2026 from 8 to 14 inclusive
+daily,addresses,address,Distinct active addresses on that platform and date
+daily,launches,launch,All successful creations on the date
+daily,weekly_core_active,address,Weekly core members active on the date
+daily,weekly_core_launches,launch,All launches that day by weekly core members including hours outside the core
+daily,weekly_core_share,fraction,weekly_core_launches divided by launches
+daily,top_address_count,launch,Largest daily address count
+daily,top_share,fraction,top_address_count divided by launches
+daily,top_in_core,boolean,Whether the selected daily leader is in the weekly core
+daily,hhi,fraction,Sum of squared daily address shares over all active addresses before multiplication by 10000
+daily,day_core_order,degree,Deepest nonempty minimum degree using only this date
+daily,day_core_addresses,address,Members of the independently recomputed daily core
+daily,day_core_hours,hour,Retained time vertices of the daily core
+daily,day_core_edges,edge,Retained binary edges of the daily core
+daily,day_core_launches,launch,Launches by daily core addresses that date
+daily,day_core_retained,address,Members shared with the previous daily core. Blank on 8 October
+sensitivity,platform,category,Platform restricted to one observed role
+sensitivity,minutes,minute,Width of time bins aligned to UTC midnight
+sensitivity,k,degree,Deepest nonempty minimum degree over the whole week
+sensitivity,addresses,address,Addresses in this core
+sensitivity,time_bins,interval,Time vertices in this core
+sensitivity,links,edge,Binary address and time edges in the induced core
+sensitivity,active_bins,interval,Nonempty intervals observed across the platform
+sensitivity,share,fraction,All weekly launches by these addresses divided by all platform launches
+sensitivity,jaccard_hour,fraction,Intersection over union of these members with those for 60 minute bins
+sensitivity,core_intersection,address,Members also in the 60 minute core
+rewired and within,platform,index,0 Pump.fun / 1 Clanker / 2 Four.meme
+rewired and within,replicate,index,0 observed and 1 to 99 seeded runs. Within restricts both edges to one UTC date
+rewired and within,proposals_per_edge,count,0 observed / 5 intermediate / 20 reported
+rewired and within,successful_swaps,count,Accepted two-edge switches since the start of the replicate
+rewired and within,k,degree,Deepest nonempty minimum degree at this checkpoint
+rewired and within,core_addresses,address,Number of members at the deepest level
