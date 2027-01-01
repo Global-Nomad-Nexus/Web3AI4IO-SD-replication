@@ -90,7 +90,7 @@ summary{font-weight:600;cursor:pointer;font-size:15px}.lower p{margin:7px 0;font
 #f6Trial{width:100%;margin:9px 0;accent-color:#087c70}#f6Search{font-size:13px;font-weight:600;color:#26535a}</style></head><body>
 <div class="shell">
 <header class="bar"><div class="logo"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path fill="#0c3846" d="M0 8 16 0 33 8 16 16Z"/><path stroke="#008171" fill="none" stroke-width="3" d="m1 15 15 8 16-8M1 22l15 8 16-8"/></svg><b>Web3AI4IO</b><span>Market Observatory</span></div>
-<div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data">Dataset ↗</a><button id="lang">中文</button></div></header>
+<div class="links"><a id="repo" target="_blank" rel="noopener" href="https://github.com/sunshineluyao/Web3AI4IO-SD-replication">GitHub ↗</a><a id="dataset" target="_blank" rel="noopener" href="https://huggingface.co/datasets/zlysunshine/web3ai4io-sd">Dataset ↗</a><button id="lang">中文</button></div></header>
 <section class="hero split"><div><div class="super" id="super"></div><h1 id="question"></h1></div><div class="meta" id="meta"></div></section>
 <nav class="menu" id="menu" aria-label="Figures"></nav>
 <div class="sub" id="modes"></div>

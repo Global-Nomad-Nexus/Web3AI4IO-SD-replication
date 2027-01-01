@@ -231,7 +231,7 @@ The **12,240 rows** count creations around a 9 October Base bridge notice (24 ho
 ~~~python
 from datasets import load_dataset
 
-repo = "zlysunshine/web3ai4io-scientific-data"
+repo = "zlysunshine/web3ai4io-sd"
 def read(name, split="observations"):
     return load_dataset(repo, name, split=split)
 

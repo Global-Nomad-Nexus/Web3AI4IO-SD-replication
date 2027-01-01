@@ -16,7 +16,7 @@ from huggingface_hub import HfApi
 
 HUB = Path(__file__).resolve().parent
 HOST = "https://zlysunshine-web3ai4io-explorer.hf.space/"
-TARGET = {"dataset": "zlysunshine/web3ai4io-scientific-data", "space": "zlysunshine/web3ai4io-explorer"}
+TARGET = {"dataset": "zlysunshine/web3ai4io-sd", "space": "zlysunshine/web3ai4io-explorer"}
 SOURCE = "sunshineluyao/Web3AI4IO-SD-replication"
 MANIFEST = json.loads((HUB / "publish-manifest.json").read_text())
 DEST = Path(os.environ["RUNNER_TEMP"]) / "checked-hub"

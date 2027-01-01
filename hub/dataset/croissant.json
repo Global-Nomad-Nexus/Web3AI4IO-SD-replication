@@ -54,8 +54,8 @@
   ],
   "name": "Web3AI4IO market formation",
   "description": "A five-layer catalogue with 19 eligible files and separate aggregate or de-identified teaching views. CSV fields are exposed as lexical values. The field dictionary provides units and semantic types.",
-  "url": "https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data",
-  "license": "https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data/blob/main/metadata/rights_review.md",
+  "url": "https://huggingface.co/datasets/zlysunshine/web3ai4io-sd",
+  "license": "https://huggingface.co/datasets/zlysunshine/web3ai4io-sd/blob/main/metadata/rights_review.md",
   "version": "1.0.0",
   "creator": [
     {

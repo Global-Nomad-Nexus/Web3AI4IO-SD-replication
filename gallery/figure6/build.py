@@ -260,7 +260,7 @@ def decision(out,r):
         p.txt(504,yy,f"{pt['hhi']:.3f}",7.95,col,True,'right')
     p.rule(98,357,504)
     p.txt(357,112,'At 90% coverage, the top share',7.9,TEXT)
-    p.txt(357,126,'falls from 41.4% to 35.0%.',8.6,orange,True)
+    p.txt(357,126,f"falls from {raw['k']/N:.2%} to {ch['90']['k']/ch['90']['retained']:.2%}.",8.6,orange,True)
     p.rule(139)
     p.txt(0,152,'What would count as a better market?',8.35,INK,True)
     p.txt(0,165,'Test whether more tokens keep trading on day two and whether exposure reaches a wider range of issuers.',8.1,TEXT)

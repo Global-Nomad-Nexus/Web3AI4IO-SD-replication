@@ -16,7 +16,7 @@
 
 [Five routes into the data](hub/README.md) · [Data card](hub/dataset/README.md) · [Teaching explorer](hub/space) · [Figure 4](gallery/figure4) · [Offline checks](reproduce/token_age)
 
-Five layers connect each launch to its token information, economic context, public reports, platform rules and macroeconomic environment. Two panels and temporal networks let researchers change the unit of analysis.
+Five layers connect each launch to its token information, economic context, public reports, platform rules and macroeconomic environment. Two panels and temporal networks let researchers change the unit of analysis. The [table guide](hub/dataset/metadata/source_to_products.md) traces all 33 layer tables and nine Polymarket linkage tables to their roles. [Context companions](reproduce/context) add information available at defined times and identify retrospective measures.
 
 | Observation dimension | Data product | What to try |
 |---|---|---|
@@ -24,7 +24,7 @@ Five layers connect each launch to its token information, economic context, publ
 | Collective organisation | [Hourly network counts](hub/dataset/products/temporal_hours.csv) | Compare 167,136 address–hour links with the 367,373 launches they represent. [Rebuild the network locally](reproduce/token_age/README.md). |
 | Environmental change | [Calendar-event panel](hub/dataset/products/calendar_event.csv) | Compare 12,240 minute counts around a bridge notice and an inflation announcement. |
 
-Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Explore all six figures in English or Chinese and export the current comparison. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
+Open the [standalone HTML](https://raw.githubusercontent.com/sunshineluyao/Web3AI4IO-SD-replication/main/hub/space/index.html) after saving it locally. Explore all six figures in English or Chinese and export the current comparison. [Hugging Face dataset](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) and [Space](https://huggingface.co/spaces/zlysunshine/web3ai4io-explorer) are personal staging targets with restricted access. Use the GitHub files for public replication.
 
 **A marketplace helps a seller find buyers. A launch platform lets a creator start a market.** When starting a market becomes easier, how widely is the opportunity used, and who keeps coming back?
 
@@ -46,7 +46,7 @@ The cohort includes **367,373 successful creations** on Pump.fun on Solana, Clan
 
 ## Reproduce
 
-Run `python3 reproduce/token_age/summarize.py` to check all three dimensions from the distributed CSVs. [Rebuild Figure 4](gallery/figure4) separately. The existing Colab notebook retains the detailed coverage plate as Appendix Figure A4.
+Run `python3 reproduce/token_age/summarize.py` to check all three dimensions from the distributed CSVs. [Rebuild Figure 4](gallery/figure4) separately. Use the [Figure 6 scripts](gallery/figure6) for the rule vocabulary, forecast tests, event comparisons and Pareto frontier. The archived Colab notebook retains the earlier examples and the detailed coverage plate in Appendix Figure A4.
 
 Choose how much of the evidence you want to rebuild. No wallet or API key is needed for these archived comparisons.
 

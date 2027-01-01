@@ -11,7 +11,7 @@ short_description: Explore entry, trading and participation across three chains
 
 # Web3AI4IO Market Observatory
 
-[Data and dictionaries](https://huggingface.co/datasets/zlysunshine/web3ai4io-scientific-data) · [Source and replication](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/hub) · [Reading guide](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/gallery/FIGURES.md)
+[Data and dictionaries](https://huggingface.co/datasets/zlysunshine/web3ai4io-sd) · [Source and replication](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/tree/main/hub) · [Reading guide](https://github.com/sunshineluyao/Web3AI4IO-SD-replication/blob/main/gallery/FIGURES.md)
 
 Start at Figure 4. Switch on **Paper view** to trace first-day trades, compare hourly issuer profiles and seven-day participation shares, or compare signed changes in launches around each event. Select a chain in the legend to filter the chart. The CSV download retains all series. Switch back to rotate the 3D chart. Explore market structure through collective organisation by switching between launches and address–hour links. Compare weekly issuance concentration across platforms. For market entry, follow individual evolution by excluding creation transactions. For market dynamics, connect environmental change to launch counts around two announcements. Use the 2D view for accurate comparisons and read the underlying table. Each view has a classroom question and CSV export. 中文按钮切换到中文，图例可隐藏和恢复序列。
 
